@@ -1,4 +1,4 @@
-"""Run from the repository root with python -m unittest discover -s tests."""
+"""Run from the skill directory with python -m unittest discover -s tests."""
 import json
 import subprocess
 import unittest

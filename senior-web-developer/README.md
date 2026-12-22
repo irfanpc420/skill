@@ -1,0 +1,50 @@
+# Senior Web Developer
+
+A full-stack engineering skill for Hermes Agent and compatible assistants. Use it to take a feature from a product brief through interface design, implementation, testing and release planning. It adapts to the project's existing language, framework and database.
+
+[Agent instructions](SKILL.md) · [Frontend](references/frontend.md) · [Backend](references/backend.md) · [Verification](references/delivery.md) · [Worked example](references/booking.md)
+
+## Install
+
+Extract the [Skill Hub ZIP](https://github.com/irfanpc420/skill/archive/refs/heads/main.zip) and copy the entire `senior-web-developer` folder to your agent's skills directory. For the default Hermes profile, check that `~/.hermes/skills/senior-web-developer/SKILL.md` exists. Start a fresh session and ask the agent to load `senior-web-developer`. The guides need no additional packages.
+
+## Try a task
+
+| Goal | Example request |
+| --- | --- |
+| Build a site | “Create a responsive portfolio for a furniture studio using our existing images. Make the project gallery keyboard accessible and verify the inquiry form.” |
+| Ship a feature | “Add workshop reservations to this app. Two people may try to book the last seat. Implement the API, UI and database tests.” |
+| Improve an interface | “Review our checkout on a small phone, fix the biggest obstacle to completing payment and show how you tested it.” |
+| Diagnose a backend issue | “Reproduce the slow order list with representative local data. Measure the queries before and after your change.” |
+
+The [booking walkthrough](references/booking.md) shows how a single requirement affects the interface, transaction, retry policy and tests. The assistant should adapt these decisions to the actual product.
+
+## Optional browser check
+
+Use this for a trusted local development site. The page runs its own JavaScript and may contact external services or redirect. Use test data and sandbox provider accounts. The checker opens a fresh Chromium page at 360, 768 and 1440 CSS pixels and reports HTTP status, horizontal overflow, missing title, language or viewport metadata, broken loaded images and uncaught page errors.
+
+From this skill directory, use Python 3.10+ in a virtual environment. On Windows use `py -3` in place of `python3` outside an activated environment. The installation downloads Playwright and Chromium.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+```
+
+Start your application in a separate terminal. Replace the port and selector below with your app's actual HTTP loopback URL and a visible element that appears when the page is ready.
+
+```sh
+python3 scripts/check_page.py http://127.0.0.1:3000/ --ready "main" --screenshots review-01
+```
+
+- Omit `--screenshots` for JSON only. Otherwise choose a new directory each run. Keep screenshots containing private data out of source control.
+- Omit `--ready` to check after page load and font readiness. For client-rendered pages choose a selector that signals content has arrived.
+- A compatible system browser can be selected with `--chromium /path/to/chromium`.
+- Exit code `0` means the listed checks passed, `1` indicates page findings and `2` indicates a setup or execution failure.
+
+These are viewport checks in Chromium. They do not establish accessibility compliance, visual quality, real-device behavior, authentication, API correctness or production performance. Run the project's own test suite and manually verify the main journey.
+
+## Test the checker
+
+Run `python3 -m unittest discover -s tests -v` from this skill directory with Playwright and Chromium installed. To use a compatible system Chromium for tests, set `SKILL_CHROMIUM` to its executable path. [The tests](tests/test_check_page.py) intercept requests and serve in-memory pages, so a running app is unnecessary.
+
+[MIT License](LICENSE)
