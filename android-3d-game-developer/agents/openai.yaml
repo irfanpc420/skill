@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android 3D Game Developer"
+  short_description: "Build and profile realistic 3D Android games"
+  default_prompt: "Use $android-3d-game-developer to build a playable Android 3D game and verify its performance."
