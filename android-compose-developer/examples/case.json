@@ -1,0 +1,43 @@
+{
+  "states": [
+    "Idle",
+    "Loading",
+    "Ready",
+    "Failed"
+  ],
+  "initial": "Idle",
+  "transitions": [
+    [
+      "Idle",
+      "Load",
+      "Loading"
+    ],
+    [
+      "Loading",
+      "Success",
+      "Ready"
+    ],
+    [
+      "Loading",
+      "Failure",
+      "Failed"
+    ],
+    [
+      "Failed",
+      "Retry",
+      "Loading"
+    ],
+    [
+      "Ready",
+      "Refresh",
+      "Loading"
+    ]
+  ],
+  "trace": [
+    "Load",
+    "Load",
+    "Failure",
+    "Retry",
+    "Success"
+  ]
+}

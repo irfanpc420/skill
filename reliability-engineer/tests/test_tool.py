@@ -1,0 +1,25 @@
+import json
+from pathlib import Path
+import unittest
+
+from scripts import tool
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.case = json.loads(Path("examples/case.json").read_text(encoding="utf-8"))
+
+    def test_overlap(self):
+        result = tool.run(self.case)
+        self.assertEqual(result["total"]["bad"], 2)
+        self.assertEqual(result["total"]["burn"],40)
+        self.assertEqual(next(iter(result["operations"])), "save")
+
+    def test_exact_boundary(self):
+        self.case["events"] = [["get",350,200]]
+        self.assertEqual(tool.run(self.case)["total"]["bad"],0)
+
+    def test_empty(self):
+        self.case["events"] = []
+        with self.assertRaises(ValueError):
+            tool.run(self.case)

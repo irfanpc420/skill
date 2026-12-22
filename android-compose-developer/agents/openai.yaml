@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Compose Developer"
+  short_description: "Build native Kotlin and Jetpack Compose screens"
+  default_prompt: "Use $android-compose-developer to help with this task. Implement a retryable offline screen with a state reducer. Test rotation while loading and duplicate taps."

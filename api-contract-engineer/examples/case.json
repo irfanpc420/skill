@@ -1,0 +1,76 @@
+{
+  "before": {
+    "openapi": "3.0.3",
+    "info": {
+      "title": "Orders",
+      "version": "1"
+    },
+    "paths": {
+      "/orders": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Created"
+            }
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "openapi": "3.0.3",
+    "info": {
+      "title": "Orders",
+      "version": "1"
+    },
+    "paths": {
+      "/orders": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "currency": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "total",
+                    "currency"
+                  ]
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Created"
+            }
+          }
+        }
+      }
+    }
+  }
+}

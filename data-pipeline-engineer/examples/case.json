@@ -1,0 +1,12 @@
+{
+  "schema": {
+    "order": "text",
+    "qty": "int",
+    "price": "decimal",
+    "day": "date"
+  },
+  "key": [
+    "order"
+  ],
+  "csv": "order,qty,price,day\n002,2,1.05,2026-05-01\n002,1,5,2026-05-01\n004,4,NaN,2026-05-02\n005,3,9.49,2026-05-02"
+}

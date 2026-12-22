@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Evaluation Engineer"
+  short_description: "Evaluate assistant changes with paired cases and regressions"
+  default_prompt: "Use $ai-evaluation-engineer to help with this task. Compare matched evaluation runs, find regressions and separate critical failures from average improvements."

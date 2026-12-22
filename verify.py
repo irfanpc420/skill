@@ -17,7 +17,7 @@ RE = ROOT / "web-android-reverse-engineering"
 DRIVER = ROOT / "rooted-android-driver-engineer"
 GAME = ROOT / "android-3d-game-developer"
 ANDROID = ROOT / "android-root-guide"
-SKILLS = [ANDROID, DRIVER, RE, GAME, WEB]
+SKILLS = sorted(path.parent for path in ROOT.glob("*/SKILL.md"))
 
 
 def require(condition, message):
@@ -46,7 +46,25 @@ def structure():
                     continue
                 target = (page.parent / link.partition("#")[0]).resolve()
                 require(target.is_file() and target.is_relative_to(skill), f"{page} {link}")
-    return "five independent packages"
+    require({ANDROID, DRIVER, RE, GAME, WEB} <= set(SKILLS), "Missing original package")
+    for skill in SKILLS:
+        require((skill/"agents/openai.yaml").is_file(), skill.name)
+        require(f"]({skill.name}/)" in (ROOT/"README.md").read_text(encoding="utf-8"), skill.name)
+    return f"{len(SKILLS)} independent packages"
+
+
+def demos(folder):
+    from hub import install
+    for skill in SKILLS:
+        run(ROOT, PY + ["hub.py", "demo", skill.name])
+        target = install(skill, folder / "installed")
+        require((target / "SKILL.md").read_bytes() == (skill / "SKILL.md").read_bytes(), "Copy failure")
+        try:
+            install(skill, folder / "installed")
+        except ValueError:
+            continue
+        raise ValueError("Existing installation overwritten")
+    return f"{len(SKILLS)} demos and protected installs"
 
 
 def suite(skill):
@@ -98,6 +116,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         checks = {"structure": structure, **{s.name: (lambda s=s: suite(s)) for s in SKILLS},
+                  "demos_and_install": lambda: demos(folder),
                   "profile_to_zip": lambda: module_check(folder),
                   "browser_to_analyzer": lambda: routes(folder),
                   "godot_gameplay": lambda: game(folder)}

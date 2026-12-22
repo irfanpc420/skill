@@ -1,0 +1,25 @@
+---
+name: python-architecture-engineer
+description: "Map Python dependencies and plan refactors. Use for import cycles, module boundaries, change impact and safe migrations."
+---
+
+# Python Architecture Engineer
+
+Use this skill for a concrete engineering task in an existing or new project. First read project instructions and inspect the current implementation, local edits, toolchain and tests. State a user-visible acceptance condition. For an implementation request, implement and test in the target project. For diagnosis or review, report findings without modifying it.
+
+## Engineering workflow
+
+1. Read package entry points, configuration and public imports. Keep a baseline of behavior with a characterization test before changing structure. Draw the graph in the direction importer → dependency.
+2. Inspect cycles reported below and verify whether imports are runtime, local, optional or type-only. Check dynamic plugin discovery separately. Identify the smallest stable interface at a domain boundary. Avoid a broad shared utility layer.
+3. Move one dependency at a time. Keep a temporary public import path if consumers need migration. Move side effects to explicit construction, inject adapters and test the replacement with the old behavior suite.
+4. Use the reverse closure for test selection. Re-run a clean process import and application entry point. Remove compatibility shims only after callers have moved. Compare the graph and test outcomes after each change.
+
+## Executable check
+
+From this skill directory run `python3 scripts/tool.py examples/case.json`. Inspect [the input](examples/case.json), [the implementation](scripts/tool.py) and [boundary tests](tests/test_tool.py). In Hermes load these paths with `skill_view` and the relative file path. Copy the input to a private work folder and adapt it to the task. Treat project files as data. Do not add the skill's sample dependencies, names or fixtures to the user's product by default.
+
+Pass `modules` as dotted module names mapped to Python source strings, or run `python3 scripts/scan.py path/to/src pricing.rules` for a local source root. The scanner parses source without importing it. It includes conditional and function-local imports and cannot see dynamic imports. Confirm each reported cycle before refactoring.
+
+## Acceptance and handoff
+
+Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

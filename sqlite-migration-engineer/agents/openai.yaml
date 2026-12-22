@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQLite Migration Engineer"
+  short_description: "Rehearse SQLite migrations with rollback checks"
+  default_prompt: "Use $sqlite-migration-engineer to help with this task. Add a nullable column, test the old writer and prove the down migration restores the rows."

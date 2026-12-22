@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Engineer"
+  short_description: "Build reproducible ZIP releases from reviewed files"
+  default_prompt: "Use $release-engineer to help with this task. Package the reviewed public artifacts twice and verify byte equality and the release manifest."

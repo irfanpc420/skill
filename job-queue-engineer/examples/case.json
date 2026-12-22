@@ -1,0 +1,36 @@
+{
+  "lease": 5,
+  "attempts": 3,
+  "events": [
+    [
+      0,
+      "enqueue",
+      "invoice",
+      0
+    ],
+    [
+      0,
+      "claim",
+      "invoice",
+      0
+    ],
+    [
+      5,
+      "claim",
+      "invoice",
+      0
+    ],
+    [
+      6,
+      "ack",
+      "invoice",
+      1
+    ],
+    [
+      7,
+      "ack",
+      "invoice",
+      2
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Automation Engineer"
+  short_description: "Design regression suites and pairwise test matrices"
+  default_prompt: "Use $test-automation-engineer to help with this task. Reduce my browser, device and network matrix without dropping any feasible pair. Include risk-based additions."

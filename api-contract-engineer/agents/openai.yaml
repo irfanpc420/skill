@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Contract Engineer"
+  short_description: "Review OpenAPI changes and implement compatible HTTP APIs"
+  default_prompt: "Use $api-contract-engineer to help with this task. Compare two orders API versions, retain existing clients and add contract tests."

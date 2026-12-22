@@ -1,0 +1,4 @@
+interface:
+  display_name: "Job Queue Engineer"
+  short_description: "Implement reliable background workers and retry policies"
+  default_prompt: "Use $job-queue-engineer to help with this task. Reproduce a worker crash during a lease, reject its stale completion and cap retries."

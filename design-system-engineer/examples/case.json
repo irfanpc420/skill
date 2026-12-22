@@ -1,0 +1,20 @@
+{
+  "colors": {
+    "ink": "#142F32",
+    "paper": "#FFFFF3",
+    "surface": "@paper",
+    "accent": "#A9CDAB"
+  },
+  "pairs": [
+    [
+      "ink",
+      "surface",
+      4.5
+    ],
+    [
+      "accent",
+      "paper",
+      3
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "axes": {
+    "browser": [
+      "Chromium",
+      "WebKit",
+      "Firefox"
+    ],
+    "device": [
+      "desktop",
+      "phone"
+    ],
+    "network": [
+      "offline",
+      "online"
+    ],
+    "language": [
+      "en",
+      "bn"
+    ]
+  },
+  "exclude": [
+    {
+      "browser": "Firefox",
+      "device": "phone"
+    }
+  ]
+}

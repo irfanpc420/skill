@@ -1,62 +1,105 @@
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 17 developer skills for Codex and Hermes Agent"></p>
+
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> ·
+  <a href="#catalog"><strong>Skill catalog</strong></a> ·
+  <a href="#combine-skills"><strong>Workflows</strong></a> ·
+  <a href="EVALUATION.md"><strong>Verification</strong></a> ·
+  <a href="https://github.com/irfanpc420/skill/archive/refs/heads/main.zip"><strong>Download ZIP</strong></a>
+</p>
+
 # Skill Hub
 
-Independent skills for [Hermes Agent](https://github.com/NousResearch/hermes-agent) and other assistants that read `SKILL.md`. Each folder contains one complete skill, its instructions and its supporting files.
+Build Android apps, ship web services, test releases and investigate failures with an AI coding agent. Each folder is an independent English-language skill with instructions, source and tests. Try the tools locally before installing them.
 
-[Download the collection](https://github.com/irfanpc420/skill/archive/refs/heads/main.zip) · [Installation](#installation) · [Adding a skill](#adding-a-skill)
+## Quick start
+
+Use Python 3.10+ in a trusted checkout. These commands search for Android skills, run a local sample and install just the Compose skill for Codex.
+
+```sh
+git clone https://github.com/irfanpc420/skill.git
+cd skill
+python3 hub.py list android
+python3 hub.py demo android-compose-developer
+python3 hub.py install android-compose-developer --to ~/.agents/skills
+```
+
+For Hermes use `--to ~/.hermes/skills` or the active profile's skills directory. For project-only Codex use `--to /path/to/project/.agents/skills`. On Windows use `py -3` and an explicit destination. The [installer](hub.py) preserves existing installations. Back up local edits and move the previous copy aside before upgrading.
+
+Start a fresh session in your project and try a specific request.
+
+> $android-compose-developer Inspect this app's navigation. Add a retryable loading screen, keep its state across rotation and run the matching tests. Tell me what still needs a physical device.
 
 ## Catalog
 
-| Skill | Use it for | Start here |
+### Product and interface
+
+| Skill | Use it when | Working example |
 | --- | --- | --- |
-| [Android Root Guide](android-root-guide/) | OnePlus 11 and other Android devices. Check firmware, unlock or relock, install a root manager and recover from failed boots. | [Agent instructions](android-root-guide/SKILL.md) · [Device checks](android-root-guide/references/host.md) |
-| [Senior Web Developer](senior-web-developer/) | Build and verify full-stack sites. Run browser journeys, visual regressions and transactional database tests. | [Agent instructions](senior-web-developer/SKILL.md) · [Engineering playbook](senior-web-developer/references/engineering.md) |
-| [Web & Android Reverse Engineering](web-android-reverse-engineering/) | Trace minified frames, compare HAR captures and APKs, and reconstruct cross-platform behavior from authorized artifacts. | [Agent instructions](web-android-reverse-engineering/SKILL.md) · [Offline labs](web-android-reverse-engineering/README.md#run-the-labs) |
-| [Android 3D Game Developer](android-3d-game-developer/) | Build realistic mobile 3D games in Godot, Unity or Unreal. | [Codex setup](android-3d-game-developer/README.md) · [Gameplay](android-3d-game-developer/references/production.md) |
-| [Rooted Android Driver Engineer](rooted-android-driver-engineer/) | Develop KernelSU Next and KernelSU action modules, native helpers and Linux platform drivers. | [Build tools](rooted-android-driver-engineer/README.md) · [Driver lab](rooted-android-driver-engineer/references/lab.md) |
+| [Android Compose Developer](android-compose-developer/) | Build Kotlin UI state, retry and lifecycle handling | [Reducer trace](android-compose-developer/examples/case.json) |
+| [Senior Web Developer](senior-web-developer/) | Connect responsive UI, API and persistent storage | [Lost booking response](senior-web-developer/examples/workshop.py) |
+| [Design System Engineer](design-system-engineer/) | Share semantic colors across web and Android | [Contrast and theme export](design-system-engineer/examples/case.json) |
+| [Android 3D Game Developer](android-3d-game-developer/) | Prototype gameplay and measure frame pacing | [Play Tide Relay](android-3d-game-developer/README.md#play-tide-relay) |
 
-## Try the executable workflows
+### Android systems
 
-| Start with | What to run | Evidence |
+| Skill | Use it when | Working example |
 | --- | --- | --- |
-| A phone report and a current-build OTA | [OTA comparison](android-root-guide/README.md#check-an-ota-file) | Discrepancies and remaining checks before image selection |
-| A custom KernelSU measurement profile | [Profile compiler](rooted-android-driver-engineer/README.md#measurement-profiles) | Editable source and a manager ZIP with two entries |
-| A game idea | [Tide Relay](android-3d-game-developer/README.md#play-tide-relay) | Playable Godot project with a physics regression test |
-| A failed booking response | [Two-browser workshop](senior-web-developer/README.md#live-workshop) | Actual HTTP requests and final SQLite state |
-| A larger Android release | [Release attribution](web-android-reverse-engineering/README.md#release-attribution) | A byte breakdown including archive overhead |
+| [Android Root Guide](android-root-guide/) | Check a device build, troubleshoot boot or compare firmware | [OTA comparison](android-root-guide/scripts/ota_check.py) |
+| [Rooted Android Driver Engineer](rooted-android-driver-engineer/) | Create KernelSU actions and develop platform drivers | [Profile compiler](rooted-android-driver-engineer/scripts/profile.py) |
+| [Web & Android Reverse Engineering](web-android-reverse-engineering/) | Analyze authorized builds and resolve source positions | [APK size changes](web-android-reverse-engineering/scripts/apk_delta.py) |
 
-Run `python3 -B verify.py` to check the collection. See [setup and evaluation tasks](EVALUATION.md) for prerequisites and what these results mean.
+### APIs, services and data
 
-## Installation
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [API Contract Engineer](api-contract-engineer/) | Evolve endpoints while supporting older clients | [OpenAPI diff](api-contract-engineer/examples/case.json) |
+| [SQLite Migration Engineer](sqlite-migration-engineer/) | Test schema changes on a disposable database | [Up, down, up](sqlite-migration-engineer/examples/case.json) |
+| [Job Queue Engineer](job-queue-engineer/) | Debug retries and competing workers | [Expired lease replay](job-queue-engineer/examples/case.json) |
+| [Data Pipeline Engineer](data-pipeline-engineer/) | Validate CSV imports and reconcile rejected records | [Typed order import](data-pipeline-engineer/examples/case.json) |
 
-1. Extract the ZIP above, or run `git clone https://github.com/irfanpc420/skill.git skill-hub` outside your agent's skills directory.
-2. Copy each desired skill folder into `~/.agents/skills/` for personal Codex use or the active Hermes profile's `skills` directory. Preserve any local edits before updating an existing installation. Keep each folder's full contents together.
-3. Start a new session. Ask the agent to load the skill by its folder name and describe which reference it would use for your task.
+### Tooling and architecture
 
-With all five skills installed, the default Hermes layout looks like this.
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Python Architecture Engineer](python-architecture-engineer/) | Untangle modules and estimate change impact | [Local AST scanner](python-architecture-engineer/scripts/scan.py) |
+| [CLI Tool Developer](cli-tool-developer/) | Implement streaming commands and predictable exits | [JSONL projection](cli-tool-developer/scripts/filter_rows.py) |
+| [Release Engineer](release-engineer/) | Package reviewed files into reproducible builds | [ZIP packer](release-engineer/scripts/pack.py) |
 
-```text
-~/.hermes/skills/
-├── android-3d-game-developer/
-│   ├── SKILL.md
-│   └── …
-├── android-root-guide/
-│   ├── SKILL.md
-│   └── …
-├── rooted-android-driver-engineer/
-│   ├── SKILL.md
-│   └── …
-├── senior-web-developer/
-│   ├── SKILL.md
-│   └── …
-└── web-android-reverse-engineering/
-    ├── SKILL.md
-    └── …
+### Quality and operations
+
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Test Automation Engineer](test-automation-engineer/) | Reduce device and browser combinations | [Pairwise matrix](test-automation-engineer/examples/case.json) |
+| [Reliability Engineer](reliability-engineer/) | Explain latency and service-level objective misses | [Request budget](reliability-engineer/examples/case.json) |
+| [AI Evaluation Engineer](ai-evaluation-engineer/) | Check whether an assistant change hurt critical tasks | [Paired evaluation](ai-evaluation-engineer/examples/case.json) |
+
+## Combine skills
+
+| Goal | Suggested order | Acceptance check |
+| --- | --- | --- |
+| Build an offline Android app | Design system → Compose → SQLite → Test automation | Restore a draft after restart and verify a migration round trip |
+| Ship a booking service | API contract → Web → Job queue → Reliability | Lose a reply after commit and prove one booking and one job remain |
+| Maintain a Python CLI | Architecture → CLI → Release | Trace affected imports, exercise stdin and compare two builds |
+| Review a mobile release | Reverse engineering → Test automation → Release | Reconcile APK size changes and select representative devices |
+
+## Verify your installation
+
+```sh
+python3 hub.py list
+python3 hub.py test job-queue-engineer
+python3 verify.py --report results.json
 ```
 
-**Upgrading an older Android installation** — If you cloned this repository directly into `~/.hermes/skills/android-root-guide`, move that clone outside the skills directory first. Preserve any local edits. Update your clone there, then copy its inner `android-root-guide` folder into the skills directory. This keeps the catalog and other skills out of the Android installation.
+The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium and Godot 4. Read [setup and evaluation tasks](EVALUATION.md) first. The twelve new JSON tools need only Python's standard library. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
 
-## Adding a skill
+<details>
+<summary><strong>Adding a skill or upgrading the original Android installation</strong></summary>
 
-Create a top-level directory with a lowercase, hyphenated name. Match it to the `name` in the skill's YAML front matter. Include a short README with examples and prerequisites. Keep all links required by the agent inside that directory, check the examples and add a row to the catalog. Leave the hub root free of `SKILL.md` so agents can discover each skill separately.
+Create one top-level folder using the same name as the YAML metadata. Include `SKILL.md`, `README.md`, `agents/openai.yaml`, self-contained examples and tests. Add a catalog row and ensure `hub.py demo` works without external credentials. Keep the hub root free of `SKILL.md`.
 
-[MIT License](LICENSE)
+If the original single-skill repository is still cloned inside your agent's skills directory, move that checkout outside the directory first. Preserve local edits, update your clone and install individual folders from the current hub.
+
+</details>
+
+[MIT License](LICENSE) · [Report an issue](https://github.com/irfanpc420/skill/issues)

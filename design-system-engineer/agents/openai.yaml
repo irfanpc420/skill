@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design System Engineer"
+  short_description: "Generate shared CSS and Compose theme tokens"
+  default_prompt: "Use $design-system-engineer to help with this task. Compile one brand palette for CSS and Jetpack Compose, then flag any low-contrast labels."

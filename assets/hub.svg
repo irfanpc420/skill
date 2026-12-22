@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 288" width="1200" height="288" role="img" aria-labelledby="title">
+<title id="title">Skill Hub — developer tools by irfanpc420</title>
+<defs>
+<linearGradient id="ink" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#0b1927"/><stop offset="1" stop-color="#11353c"/></linearGradient>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="28" height="28"><circle cx="2" cy="2" r="1.25" fill="#8ceac5" opacity=".22"/></pattern>
+<linearGradient id="fade"><stop stop-color="#0b1927"/><stop offset="1" stop-color="#0b1927" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="288" rx="20" fill="url(#ink)"/>
+<rect x="555" width="645" height="288" rx="20" fill="url(#grid)"/>
+<g stroke="#4dbfa6" opacity=".24" fill="none"><path d="M600 254 Q710 100 830 175 T1230 70"/>
+<path d="M600 259 Q710 108 830 181 T1230 78"/>
+<path d="M600 264 Q710 116 830 187 T1230 86"/>
+<path d="M600 269 Q710 124 830 193 T1230 94"/>
+<path d="M600 274 Q710 132 830 199 T1230 102"/>
+<path d="M600 279 Q710 140 830 205 T1230 110"/>
+<path d="M600 284 Q710 148 830 211 T1230 118"/>
+<path d="M600 289 Q710 156 830 217 T1230 126"/>
+<path d="M600 294 Q710 164 830 223 T1230 134"/>
+<path d="M600 299 Q710 172 830 229 T1230 142"/>
+<path d="M600 304 Q710 180 830 235 T1230 150"/>
+<path d="M600 309 Q710 188 830 241 T1230 158"/>
+<path d="M600 314 Q710 196 830 247 T1230 166"/>
+<path d="M600 319 Q710 204 830 253 T1230 174"/>
+<path d="M600 324 Q710 212 830 259 T1230 182"/></g>
+<rect x="555" width="180" height="288" fill="url(#fade)"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="18" fill="#91e5c9" letter-spacing="3">
+<path d="M63 44l10 8-10 8m16 0h14" stroke="#ffdc91" stroke-width="4" fill="none"/>
+<text x="110" y="59">IRFANPC420 / DEVELOPER TOOLS</text></g>
+<text x="55" y="167" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="101" letter-spacing="-5" fill="#fff8ea">Skill Hub</text>
+<text x="63" y="230" font-family="DejaVu Sans,sans-serif" font-size="27" fill="#cadfe2">17 skills for Codex and Hermes Agent</text>
+<g transform="translate(935 174)">
+<path d="M-122 0 0 55 122 0v18L0 74-122 18Z" fill="#105257"/>
+<path d="M0 55 122 0v18L0 74Z" fill="#102831" opacity=".45"/>
+<path d="M0-55 122 0 0 55-122 0Z" fill="#268785"/>
+<path d="M-96 0 0-43 96 0 0 43Z" stroke="#092d33" fill="none" stroke-width="1.5" opacity=".55"/>
+</g>
+<g transform="translate(935 129)">
+<path d="M-122 0 0 55 122 0v18L0 74-122 18Z" fill="#147b72"/>
+<path d="M0 55 122 0v18L0 74Z" fill="#102831" opacity=".45"/>
+<path d="M0-55 122 0 0 55-122 0Z" fill="#64d4b1"/>
+<path d="M-96 0 0-43 96 0 0 43Z" stroke="#092d33" fill="none" stroke-width="1.5" opacity=".55"/>
+</g>
+<g transform="translate(935 84)">
+<path d="M-122 0 0 55 122 0v18L0 74-122 18Z" fill="#cfa55b"/>
+<path d="M0 55 122 0v18L0 74Z" fill="#102831" opacity=".45"/>
+<path d="M0-55 122 0 0 55-122 0Z" fill="#ffdc91"/>
+<path d="M-96 0 0-43 96 0 0 43Z" stroke="#092d33" fill="none" stroke-width="1.5" opacity=".55"/>
+</g>
+<path d="M914 74l-26 12 26 11m42-23 26 12-26 11m-12-27-18 31" stroke="#112831" stroke-width="6" fill="none" stroke-linejoin="round"/>
+</svg>

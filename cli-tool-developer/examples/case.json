@@ -1,0 +1,21 @@
+{
+  "select": [
+    "id",
+    "amount"
+  ],
+  "where": {
+    "state": "paid"
+  },
+  "rows": [
+    {
+      "id": "O1",
+      "state": "paid",
+      "amount": 50
+    },
+    {
+      "id": "O2",
+      "state": "waiting",
+      "amount": 99
+    }
+  ]
+}

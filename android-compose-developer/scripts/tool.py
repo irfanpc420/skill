@@ -1,0 +1,59 @@
+"""Generate a deterministic Kotlin UI reducer and run an event trace."""
+import re
+
+
+def run(case):
+    states = case["states"]
+    if not states or len(set(states)) != len(states) or case["initial"] not in states:
+        raise ValueError("Check states and initial state")
+    edges = {}
+    events = set()
+    for start, event, end in case["transitions"]:
+        if start not in states or end not in states or (start, event) in edges:
+            raise ValueError("Unknown state or conflicting transition")
+        events.add(event)
+        edges[start, event] = end
+    if not events or any(not re.fullmatch("[A-Z][A-Za-z0-9]*", v) for v in [*states, *events]):
+        raise ValueError("Use PascalCase names")
+    reachable = {case["initial"]}
+    while True:
+        more = {end for (start, _), end in edges.items() if start in reachable} - reachable
+        if not more:
+            break
+        reachable.update(more)
+    state = case["initial"]
+    history = []
+    for event in case["trace"]:
+        if event not in events:
+            raise ValueError("Unknown replay event")
+        target = edges.get((state, event))
+        history.append([state, event, target or state, target is not None])
+        state = target or state
+    code = ["enum class UiState { " + ", ".join(states) + " }",
+            "enum class UiEvent { " + ", ".join(sorted(events)) + " }",
+            "fun reduce(state: UiState, event: UiEvent): UiState = when (state to event) {"]
+    for (start, event), end in edges.items():
+        code.append(f"    UiState.{start} to UiEvent.{event} -> UiState.{end}")
+    code.extend(["    else -> state", "}"])
+    return dict(final=state, trace=history, unreachable=sorted(set(states)-reachable),
+                kotlin="\n".join(code))
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("case", type=Path)
+    args = parser.parse_args()
+    try:
+        value = json.loads(args.case.read_text(encoding="utf-8-sig"))
+        if not isinstance(value, dict):
+            raise ValueError("Expected a JSON object")
+        print(json.dumps(run(value), ensure_ascii=False, indent=2, allow_nan=False))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

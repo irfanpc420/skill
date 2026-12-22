@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reliability Engineer"
+  short_description: "Investigate latency, error budgets and incidents"
+  default_prompt: "Use $reliability-engineer to help with this task. Find which operation consumed our error budget and separate slow requests from server failures."

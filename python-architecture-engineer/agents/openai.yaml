@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Architecture Engineer"
+  short_description: "Map Python dependencies and plan refactors"
+  default_prompt: "Use $python-architecture-engineer to help with this task. Map package cycles, isolate a dependency seam and test the modules affected by a pricing change."

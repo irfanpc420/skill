@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Pipeline Engineer"
+  short_description: "Build typed CSV ingestion and reconciliation pipelines"
+  default_prompt: "Use $data-pipeline-engineer to help with this task. Build a repeatable sales import. Preserve decimal values and tell me why rows were rejected."

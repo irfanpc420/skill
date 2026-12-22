@@ -1,0 +1,4 @@
+interface:
+  display_name: "CLI Tool Developer"
+  short_description: "Build streaming command-line utilities in Python"
+  default_prompt: "Use $cli-tool-developer to help with this task. Create a JSONL filter for completed orders that emits only the selected fields. Test malformed input and exit codes."

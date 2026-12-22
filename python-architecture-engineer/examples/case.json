@@ -1,0 +1,11 @@
+{
+  "modules": {
+    "pricing.rules": "from billing import totals",
+    "billing.totals": "import pricing.rules",
+    "ui": "import billing.totals",
+    "reports": "import csv"
+  },
+  "changed": [
+    "pricing.rules"
+  ]
+}
