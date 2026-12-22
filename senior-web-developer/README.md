@@ -19,6 +19,20 @@ Extract the [Skill Hub ZIP](https://github.com/irfanpc420/skill/archive/refs/hea
 
 The [booking walkthrough](references/booking.md) shows how a single requirement affects the interface, transaction, retry policy and tests. The assistant should adapt these decisions to the actual product.
 
+## Advanced engineering tools
+
+The [engineering playbook](references/engineering.md) includes rendering decisions, testable UI contracts, concurrency and rollout criteria. Run the [browser journey](scripts/journey.py) to verify actual interactions across three viewports and compare screenshots. Try the [SQLite booking lab](examples/reservations.py) to reproduce races, idempotent retries and rollback with no external database.
+
+```sh
+python3 -m unittest discover -s tests -p "test_reservations.py" -v
+python3 -m pip install playwright pillow
+python3 -m playwright install chromium
+python3 scripts/journey.py --fixture --out first
+python3 scripts/journey.py --fixture --baseline first --out second
+```
+
+Adapt [the fixture scenario](examples/form.json) for your own local app. Use only disposable data. Screenshots and JSON reports stay in the specified output folder.
+
 ## Optional browser check
 
 Use this for a trusted local development site. The page runs its own JavaScript and may contact external services or redirect. Use test data and sandbox provider accounts. The checker opens a fresh Chromium page at 360, 768 and 1440 CSS pixels and reports HTTP status, horizontal overflow, missing title, language or viewport metadata, broken loaded images and uncaught page errors.
@@ -45,6 +59,6 @@ These are viewport checks in Chromium. They do not establish accessibility compl
 
 ## Test the checker
 
-Run `python3 -m unittest discover -s tests -v` from this skill directory with Playwright and Chromium installed. To use a compatible system Chromium for tests, set `SKILL_CHROMIUM` to its executable path. [The tests](tests/test_check_page.py) intercept requests and serve in-memory pages, so a running app is unnecessary.
+Run `python3 -m unittest discover -s tests -v` in this folder with Playwright, Chromium and Pillow installed. Set `SKILL_CHROMIUM` to use a compatible system Chromium. The suite uses in-memory browser responses, generated images and temporary SQLite databases.
 
 [MIT License](LICENSE)

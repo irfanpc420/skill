@@ -9,7 +9,8 @@ Independent skills for [Hermes Agent](https://github.com/NousResearch/hermes-age
 | Skill | Use it for | Start here |
 | --- | --- | --- |
 | [Android Root Guide](android-root-guide/) | OnePlus 11 and other Android devices. Check firmware, unlock or relock, install a root manager and recover from failed boots. | [Agent instructions](android-root-guide/SKILL.md) · [Device checks](android-root-guide/references/host.md) |
-| [Senior Web Developer](senior-web-developer/) | Design responsive sites, connect interfaces to APIs and databases, fix bugs and verify releases. | [Agent instructions](senior-web-developer/SKILL.md) · [Worked example](senior-web-developer/references/booking.md) |
+| [Senior Web Developer](senior-web-developer/) | Build and verify full-stack sites. Run browser journeys, visual regressions and transactional database tests. | [Agent instructions](senior-web-developer/SKILL.md) · [Engineering playbook](senior-web-developer/references/engineering.md) |
+| [Web & Android Reverse Engineering](web-android-reverse-engineering/) | Trace minified frames, compare HAR captures and APKs, and reconstruct cross-platform behavior from authorized artifacts. | [Agent instructions](web-android-reverse-engineering/SKILL.md) · [Offline labs](web-android-reverse-engineering/README.md#run-the-labs) |
 
 ## Installation
 
@@ -17,14 +18,17 @@ Independent skills for [Hermes Agent](https://github.com/NousResearch/hermes-age
 2. Copy the folder for each skill you want into your agent's skills directory. Keep the folder name and its contents together. For Hermes, use the active profile's `skills` directory.
 3. Start a new session. Ask the agent to load the skill by its folder name and describe which reference it would use for your task.
 
-With both skills installed, the default Hermes layout looks like this.
+With all three skills installed, the default Hermes layout looks like this.
 
 ```text
 ~/.hermes/skills/
 ├── android-root-guide/
 │   ├── SKILL.md
 │   └── …
-└── senior-web-developer/
+├── senior-web-developer/
+│   ├── SKILL.md
+│   └── …
+└── web-android-reverse-engineering/
     ├── SKILL.md
     └── …
 ```

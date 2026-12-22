@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Workshop profile</title>
+<style>
+body{font:1.1rem system-ui;background:#f8f4e9;color:#213e35;margin:0}
+main{max-width:32rem;margin:8vh auto;padding:1.5rem}
+input,button{display:block;box-sizing:border-box;font:inherit;padding:.7rem;margin:.6rem 0;width:100%}
+button{background:#164f42;color:white;border:0;border-radius:.4rem}
+</style>
+<main><h1>Workshop profile</h1>
+<form><label for="name">Display name</label>
+<input id="name" maxlength="48" aria-describedby="message">
+<button>Save name</button></form><p role="status" id="message"></p></main>
+<script>
+const field = document.querySelector('#name');
+const statusLine = document.querySelector('#message');
+field.value = localStorage.getItem('display') || '';
+if (field.value) statusLine.textContent = 'Welcome, ' + field.value;
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  if (!field.value.trim()) {
+    statusLine.textContent = 'Enter your name';
+    field.focus();
+    return;
+  }
+  localStorage.setItem('display', field.value.trim());
+  statusLine.textContent = 'Saved';
+};
+</script></html>

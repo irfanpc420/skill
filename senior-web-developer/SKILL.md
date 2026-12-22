@@ -25,6 +25,12 @@ Read the linked guides relevant to this request before implementation. In Hermes
 | Feature spanning client and server | Both guides plus [booking example](references/booking.md) | One complete journey through the real stack |
 | Bug, performance, review or release | [Verification and delivery](references/delivery.md) | Reproduction, measured change, regression test and remaining risk |
 
+## Turn requirements into executable checks
+
+Before nontrivial implementation, use the [engineering playbook](references/engineering.md) to define at least one measurable acceptance criterion and the highest-cost failure. For interactive changes, adapt [the scenario](examples/form.json) to the actual local route, run [the journey runner](scripts/journey.py) before and after, and inspect any image differences. If the project already has equivalent browser tests, extend those tests. Keep the project free of unrelated dependencies.
+
+For competing writes, exercise [the transaction lab](examples/reservations.py), then implement and test the invariant in the actual application's database. A fixture pass demonstrates the technique. Report application results separately. For a review, produce a prioritized issue list with reproduction steps and evidence.
+
 ## Implement in small, testable steps
 
 - Trace one journey from the URL and visible control through the request, server decision and stored result back to the rendered screen. Agree on field names, status codes, loading and failure states before connecting the layers.

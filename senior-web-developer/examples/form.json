@@ -1,0 +1,12 @@
+{
+  "steps": [
+    ["click", "button"],
+    ["text", "#message", "Enter your name"],
+    ["focus", "#name"],
+    ["fill", "#name", "Ada"],
+    ["press", "#name", "Enter"],
+    ["text", "#message", "Saved"],
+    ["reload"],
+    ["text", "#message", "Welcome, Ada"]
+  ]
+}

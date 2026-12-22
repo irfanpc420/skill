@@ -1,0 +1,147 @@
+"""Exercise a local UI contract and compare final viewport images."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops
+from playwright.sync_api import Error, expect, sync_playwright
+
+if __package__:
+    from .check_page import local_url
+else:
+    from check_page import local_url
+
+SIZES = {"phone": (360, 800), "tablet": (768, 1024), "desktop": (1440, 900)}
+OPS = {"click": 1, "fill": 2, "press": 2, "text": 2, "focus": 1,
+       "visible": 1, "count": 2, "reload": 0, "check": 1}
+
+
+def validate(spec):
+    if not isinstance(spec, dict) or set(spec) != {"steps"}:
+        raise ValueError("Expected a steps object")
+    if not isinstance(spec["steps"], list) or not spec["steps"]:
+        raise ValueError("Empty journey")
+    for step in spec["steps"]:
+        if (not isinstance(step, list) or not step or not isinstance(step[0], str)
+                or OPS.get(step[0]) != len(step) - 1):
+            raise ValueError("Invalid step")
+        if step[0] == "count":
+            if type(step[2]) is not int or step[2] < 0 or not isinstance(step[1], str):
+                raise ValueError("Invalid count")
+        elif not all(isinstance(s, str) for s in step):
+            raise ValueError("Expected string arguments")
+
+
+def perform(page, step):
+    op, *args = step
+    if op == "reload":
+        response = page.reload()
+        if not response or not response.ok:
+            raise AssertionError("Reload failed")
+        return
+    element = page.locator(args[0])
+    if op == "text":
+        expect(element).to_have_text(args[1])
+    elif op == "visible":
+        expect(element).to_be_visible()
+    elif op == "focus":
+        expect(element).to_be_focused()
+    elif op == "count":
+        expect(element).to_have_count(args[1])
+    elif op in ("click", "fill", "press", "check"):
+        getattr(element, op)(*args[1:])
+
+
+def compare(reference, current, diff):
+    with Image.open(reference) as before, Image.open(current) as after:
+        if before.size != after.size:
+            raise ValueError("Baseline dimensions differ")
+        delta = ImageChops.difference(before.convert("RGB"), after.convert("RGB"))
+        r, g, b = delta.split()
+        mask = ImageChops.lighter(ImageChops.lighter(r, g), b).point(
+            lambda x: 255 if x > 16 else 0)
+        mask.save(diff)
+        return mask.histogram()[255] / (mask.width * mask.height)
+
+
+def exercise(browser, args, spec, name):
+    width, height = SIZES[name]
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  reduced_motion="reduce", locale="en-US",
+                                  timezone_id="UTC", service_workers="block")
+    page = context.new_page()
+    page.set_default_timeout(6000)
+    errors = []
+    page.on("pageerror", lambda _: errors.append("exception"))
+    page.on("response", lambda r: errors.append("server") if r.status >= 500 else None)
+    phase = "navigation"
+    report = {"viewport": name, "passed": False}
+    try:
+        if args.fixture:
+            html = (Path(__file__).resolve().parents[1] / "examples/form.html").read_text(
+                encoding="utf-8")
+            page.route("**/*", lambda r: r.fulfill(body=html, content_type="text/html"))
+        response = page.goto(args.url)
+        if not response or not response.ok:
+            raise AssertionError("Unexpected HTTP response")
+        for index, step in enumerate(spec["steps"], 1):
+            phase = f"{index} {step[0]}"
+            perform(page, step)
+        phase = "render"
+        page.evaluate("() => document.fonts.ready.then(() => true)")
+        overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        image = args.out / (name + ".png")
+        page.screenshot(path=str(image), animations="disabled", caret="hide")
+        report.update(overflow=overflow, errors=len(errors))
+        ratio = 0
+        if args.baseline:
+            phase = "comparison"
+            ratio = compare(args.baseline / image.name, image, args.out / (name + "-diff.png"))
+            report["changed_fraction"] = round(ratio, 7)
+        report["passed"] = overflow <= 1 and not errors and ratio <= args.tolerance
+    except (Error, AssertionError) as exc:
+        report.update(failed_at=phase, error=type(exc).__name__)
+    finally:
+        context.close()
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--url", type=local_url)
+    group.add_argument("--fixture", action="store_true")
+    parser.add_argument("--spec", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--tolerance", type=float, default=0.001)
+    parser.add_argument("--chromium")
+    args = parser.parse_args()
+    if not 0 <= args.tolerance <= 1:
+        parser.error("Tolerance must be a fraction between 0 and 1")
+    if args.fixture:
+        args.url = "http://127.0.0.1/"
+        args.spec = args.spec or Path(__file__).resolve().parents[1] / "examples/form.json"
+    if not args.spec:
+        parser.error("Provide --spec for an application URL")
+    try:
+        spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        validate(spec)
+        args.out.mkdir(parents=True, exist_ok=False)
+        with sync_playwright() as engine:
+            browser = engine.chromium.launch(executable_path=args.chromium)
+            results = [exercise(browser, args, spec, name) for name in SIZES]
+            browser.close()
+        report = json.dumps(results, indent=2)
+        (args.out / "report.json").write_text(report + "\n", encoding="utf-8")
+        print(report)
+        return 0 if all(row["passed"] for row in results) else 1
+    except (OSError, ValueError, Error) as exc:
+        print(f"{type(exc).__name__}: check spec, browser, baseline and new output folder.",
+              file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
