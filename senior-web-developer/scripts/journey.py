@@ -65,6 +65,27 @@ def compare(reference, current, diff):
         return mask.histogram()[255] / (mask.width * mask.height)
 
 
+def collect_entry(request, entries):
+    """Keep only buckets used by the companion HAR reader, never request content."""
+    response = request.response()
+    if not response:
+        return
+    elapsed = request.timing["responseEnd"]
+    try:
+        size = request.sizes()["responseBodySize"]
+    except Error:
+        size = -1
+    mime = {"document": "text/html", "script": "application/javascript",
+            "stylesheet": "text/css", "image": "image/unknown",
+            "font": "font/unknown"}.get(request.resource_type, "application/octet-stream")
+    if request.resource_type in ("xhr", "fetch"):
+        content_type = response.headers.get("content-type", "").partition(";")[0].lower()
+        if content_type == "application/json" or content_type.endswith("+json"):
+            mime = "application/json"
+    entries.append({"time": elapsed, "response": {"status": response.status,
+                    "bodySize": size, "content": {"mimeType": mime}}})
+
+
 def exercise(browser, args, spec, name):
     width, height = SIZES[name]
     context = browser.new_context(viewport={"width": width, "height": height},
@@ -72,6 +93,9 @@ def exercise(browser, args, spec, name):
                                   timezone_id="UTC", service_workers="block")
     page = context.new_page()
     page.set_default_timeout(6000)
+    entries = []
+    if args.metrics:
+        page.on("requestfinished", lambda request: collect_entry(request, entries))
     errors = []
     page.on("pageerror", lambda _: errors.append("exception"))
     page.on("response", lambda r: errors.append("server") if r.status >= 500 else None)
@@ -104,6 +128,11 @@ def exercise(browser, args, spec, name):
         report.update(failed_at=phase, error=type(exc).__name__)
     finally:
         context.close()
+    if args.metrics:
+        fragment = {"log": {"version": "1.2", "entries": entries}}
+        (args.out / (name + ".metrics.json")).write_text(
+            json.dumps(fragment, indent=2) + "\n", encoding="utf-8")
+        report["finished_requests"] = len(entries)
     return report
 
 
@@ -117,6 +146,7 @@ def main():
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--tolerance", type=float, default=0.001)
     parser.add_argument("--chromium")
+    parser.add_argument("--metrics", action="store_true", help="Write minimal HAR-shaped metrics")
     args = parser.parse_args()
     if not 0 <= args.tolerance <= 1:
         parser.error("Tolerance must be a fraction between 0 and 1")

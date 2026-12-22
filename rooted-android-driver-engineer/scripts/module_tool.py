@@ -21,6 +21,10 @@ def package(profile):
     action = (ROOT / "templates" / (profile + ".sh")).read_text(encoding="utf-8")
     if not action.startswith("#!/system/bin/sh\n") or "\0" in action:
         raise ValueError("Expected an Android shell action")
+    return archive(props, action)
+
+
+def archive(props, action):
     data = io.BytesIO()
     with zipfile.ZipFile(data, "w") as z:
         for path, body, mode in [("module.prop", props, 0o644), ("action.sh", action, 0o755)]:

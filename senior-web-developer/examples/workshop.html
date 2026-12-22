@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes · Studio workshop</title>
+<style>
+body{margin:0;background:#faf6ea;color:#193b35;font:1.1rem/1.5 system-ui}
+main{max-width:36rem;margin:9vh auto;padding:0 6vw}
+small{font-weight:700;letter-spacing:.12em}
+h1{font:normal clamp(3rem,9vw,5rem)/1 Georgia,serif;margin:.5em 0}
+button{padding:1rem 2rem;color:white;background:#225749;border:0;border-radius:.5rem;font:inherit}
+button:focus-visible{outline:3px solid #965221;outline-offset:4px}
+button:disabled{opacity:.7}
+figure{height:8rem;margin:0 0 2rem;background:repeating-radial-gradient(circle at 68% 120%,#fcc971 0 12px,#23463b 13px 18px,#e98059 19px 23px)}
+</style>
+<main>
+<figure aria-hidden="true"></figure>
+<small>FIELD NOTES / STUDIO 01</small>
+<h1>Print a landscape</h1>
+<p>A hands-on introduction to carving and printing a two-color landscape.</p>
+<p role="status" id="status">Checking availability…</p>
+<button disabled>Reserve seat</button>
+</main>
+<script>
+const statusLine = document.querySelector('#status');
+const button = document.querySelector('button');
+const storageKey = 'pending-' + location.pathname;
+function show(data) {
+  sessionStorage.removeItem(storageKey);
+  button.disabled = Boolean(data.booking) || data.seats === 0;
+  statusLine.textContent = data.booking ? 'Confirmed #' + data.booking :
+    (data.seats === 0 ? 'Sold out' : 'One seat available');
+  button.textContent = data.booking ? 'Reserved' : 'Reserve seat';
+}
+function retry() {
+  statusLine.textContent = 'Connection interrupted';
+  button.disabled = false;
+  button.textContent = 'Try again';
+}
+async function refresh() {
+  button.disabled = true;
+  try {
+    const response = await fetch(location.pathname, {headers:{Accept:'application/json'}});
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (!data.booking && data.seats && sessionStorage.getItem(storageKey)) return retry();
+    show(data);
+  } catch { retry(); }
+}
+button.onclick = async () => {
+  button.disabled = true;
+  try {
+    const token = sessionStorage.getItem(storageKey) || crypto.randomUUID();
+    sessionStorage.setItem(storageKey, token);
+    const response = await fetch(location.pathname, {method:'POST',headers:{'Idempotency-Key':token}});
+    if (!response.ok && response.status !== 409) throw Error();
+    await refresh();
+  } catch { retry(); }
+};
+refresh();
+</script></html>

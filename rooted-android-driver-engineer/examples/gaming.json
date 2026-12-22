@@ -1,0 +1,13 @@
+{
+  "id": "gaming_sample",
+  "revision": 1,
+  "samples": 3,
+  "interval_s": 2,
+  "metrics": {
+    "battery_pct": [20, 100],
+    "battery_deci_c": [0, 430],
+    "current_ua": [-50000000, 50000000],
+    "available_kib": [524288, 2147483647],
+    "cpu_policy0_khz": [0, 10000000]
+  }
+}

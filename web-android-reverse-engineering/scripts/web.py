@@ -24,7 +24,9 @@ def vlq(segment):
 
 def lookup(data, line, column):
     """Input/output lines start at 1, columns at 0. Use preceding segment on that line."""
-    if (data.get("version") != 3 or "sections" in data or line < 1 or column < 0
+    if data.get("version") == 3 and "sections" in data:
+        return indexed_lookup(data, line, column)
+    if (data.get("version") != 3 or line < 1 or column < 0
             or not isinstance(data["sources"], list)):
         raise ValueError("expected regular v3 map and valid position")
     src = original_line = original_col = symbol = 0
@@ -59,6 +61,31 @@ def lookup(data, line, column):
         if n == line:
             return {"position": match}
     return {"position": None}
+
+
+def indexed_lookup(data, line, column):
+    """Resolve one level of embedded maps without fetching external sources."""
+    if line < 1 or column < 0 or "mappings" in data or not isinstance(data["sections"], list):
+        raise ValueError("invalid indexed map")
+    chosen = None
+    last = (-1, -1)
+    for i, item in enumerate(data["sections"]):
+        offset = (item["offset"]["line"], item["offset"]["column"])
+        if (any(type(x) is not int or x < 0 for x in offset) or offset <= last
+                or "url" in item or "sections" in item["map"]):
+            raise ValueError("expected ordered inline sections")
+        last = offset
+        if offset <= (line - 1, column):
+            chosen = i, item["map"], offset
+    if chosen is None:
+        return {"position": None}
+    index, inner, (row, col) = chosen
+    shift = col if line - 1 == row else 0
+    match = lookup(inner, line - row, column - shift)["position"]
+    if match:
+        match["section_index"] = index
+        match["generated_segment"] += shift
+    return {"position": match}
 
 
 def summary(data):

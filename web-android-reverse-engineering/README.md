@@ -4,6 +4,12 @@ An English-language skill for reconstructing behavior from authorized release ar
 
 [Agent instructions](SKILL.md) · [Web](references/web.md) · [Android](references/android.md) · [Hybrid apps](references/hybrid.md) · [Evidence](references/evidence.md) · [Report template](templates/report.md)
 
+## Release attribution
+
+Run `python3 scripts/apk_delta.py before.apk after.apk` on two authorized, equivalent APKs. The [tool](scripts/apk_delta.py) ranks the 15 largest changed entries by absolute compressed delta, groups bytes by type and separates ZIP overhead, alignment and signing block changes as a combined residual. Entry matching uses path, CRC, method and sizes. It is a size analysis, not an integrity check. Filenames stay hidden unless you explicitly pass `--show-paths`. Keep that report private.
+
+The source-map reader now handles one level of embedded, ordered indexed maps. It adjusts the column offset only on the section's first line. External section URLs and nested sections are unsupported. A section-relative index needs the section number to identify its source.
+
 ## Install
 
 Extract the [Skill Hub ZIP](https://github.com/irfanpc420/skill/archive/refs/heads/main.zip). Copy the complete `web-android-reverse-engineering` folder into your agent's skills directory. For the default Hermes profile use `~/.hermes/skills/web-android-reverse-engineering/`. Start a fresh session and ask for the skill by name.
@@ -51,7 +57,7 @@ Each JSON report contains a format version, artifact type, SHA-256 and extracted
 
 | Reader | Scope | Limits |
 | --- | --- | --- |
-| [Web](scripts/web.py) | Regular source maps v3 and aggregate HAR timing | 32 MiB per JSON input. No indexed sections, original source recovery from missing maps or end-to-end load measurement |
+| [Web](scripts/web.py) | Regular and inline indexed source maps v3, aggregate HAR timing | 32 MiB per JSON input. No external sections or end-to-end load measurement |
 | [Android](scripts/android.py) | Selected compiled manifest fields, declaration counts, standard DEX 035 and 037–040 headers, packaged ABIs and uncompressed groups | 512 MiB APK, 4 MiB manifest, up to 60,000 entries and 128 DEX files. No AAB decoding, signature validation, resource resolution or full bytecode decompilation |
 
 Use trusted, authorized files and an isolated environment with resource limits for unfamiliar inputs. The readers do not execute package code or extract ZIP contents to disk. These limits do not guarantee safety for malicious files. Keep raw captures, maps, package names, local paths and reports private. Do not commit real artifacts to this hub.

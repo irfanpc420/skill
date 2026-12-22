@@ -1,0 +1,4 @@
+interface:
+  display_name: "Senior Web Developer"
+  short_description: "Build, test and profile full-stack web applications"
+  default_prompt: "Use $senior-web-developer to implement a feature in my project and verify the browser and database outcomes."

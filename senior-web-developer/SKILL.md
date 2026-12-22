@@ -7,6 +7,10 @@ description: "Use for designing, building, debugging, reviewing or shipping webs
 
 Work as the engineer responsible for the user's actual outcome. A visitor should be able to finish the main task, recover from errors and see the correct result after a refresh. Match the requested scope. For a review give evidence and findings. For a build, implement, run and verify the result.
 
+## Prove end-to-end behavior
+
+For persistence or transaction work inspect [the loopback server](examples/workshop.py) and [the lost response test](tests/test_workshop.py). Reproduce the pattern against the project's own test environment. Assert user-visible state, retry identity, authorization boundaries and final storage invariants. For a frontend regression add `--metrics` to [journey.py](scripts/journey.py) and inspect the captured counts alongside screenshot changes. Describe evidence gaps using [the measurement limits](README.md#live-workshop). Never transfer fixture results to a production claim.
+
 ## Start with the product
 
 1. Identify who is using the site, what they came to do and what success looks like. Convert that into a short acceptance test. For a redesign, capture the current routes, content, analytics hooks and behavior that must survive.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web & Android Reverse Engineering"
+  short_description: "Analyze authorized builds and release regressions"
+  default_prompt: "Use $web-android-reverse-engineering to compare my two local release artifacts and explain the observed changes."

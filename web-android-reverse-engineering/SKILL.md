@@ -7,6 +7,10 @@ description: "Reconstruct behavior and architecture from authorized web and Andr
 
 Answer one concrete question about a build or observed behavior. Examples include “Which source module corresponds to this frame?”, “Why did the download grow?” and “Where does a saved draft disappear when Android recreates the screen?” Work from evidence the user owns or has permission to examine.
 
+## Compare release sizes before interpreting behavior
+
+For two equivalent delivery APKs use [ZIP attribution](scripts/apk_delta.py) alongside the manifest report. Reconcile the sum of compressed group changes and container overhead to the total file delta. Check whether the leading change is a resource, DEX or native library. Read the [comparison limits](README.md#release-attribution) before attributing causality. For indexed JavaScript maps, record both section and source indices. For browser journey metrics use the HAR reader and preserve the capture scope.
+
 ## Route the investigation
 
 Read the relevant reference before analysis. In Hermes use `skill_view(name="web-android-reverse-engineering", file_path="references/web.md")` with the appropriate file. Resolve script paths from this skill directory.

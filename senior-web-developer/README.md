@@ -4,6 +4,14 @@ A full-stack engineering skill for Hermes Agent and compatible assistants. Use i
 
 [Agent instructions](SKILL.md) · [Frontend](references/frontend.md) · [Backend](references/backend.md) · [Verification](references/delivery.md) · [Worked example](references/booking.md)
 
+## Live workshop
+
+Run `python3 examples/workshop.py` from this directory. It opens an ephemeral loopback server and prints two private links for synthetic attendees. Open both before claiming the last seat. Refresh and check isolation. Press Enter in the terminal to discard the database. The ticket URLs are local test shortcuts. Do not use this example as an authentication system or expose the server.
+
+The [end-to-end test](tests/test_workshop.py) lets the first POST commit to SQLite, drops its response in Chromium and verifies a retry reuses the same key. It checks that the second attendee sees a full session and exactly one booking and one notification job remain. Run `python3 -m unittest discover -s tests -p "test_workshop.py"` with the dependencies below.
+
+Add `--metrics` to a [browser journey](scripts/journey.py) to emit one minimal HAR-shaped JSON fragment per viewport. It contains coarse response types, status, body sizes and timings for completed requests, omitting URLs, headers and bodies. Unfinished requests and background activity may be absent. These fragments are inputs to the hub's release analyzer. They are not full HAR exports. Keep screenshots private.
+
 ## Install
 
 Extract the [Skill Hub ZIP](https://github.com/irfanpc420/skill/archive/refs/heads/main.zip) and copy the entire `senior-web-developer` folder to your agent's skills directory. For the default Hermes profile, check that `~/.hermes/skills/senior-web-developer/SKILL.md` exists. Start a fresh session and ask the agent to load `senior-web-developer`. The guides need no additional packages.
@@ -59,6 +67,6 @@ These are viewport checks in Chromium. They do not establish accessibility compl
 
 ## Test the checker
 
-Run `python3 -m unittest discover -s tests -v` in this folder with Playwright, Chromium and Pillow installed. Set `SKILL_CHROMIUM` to use a compatible system Chromium. The suite uses in-memory browser responses, generated images and temporary SQLite databases.
+Run `python3 -m unittest discover -s tests -v` in this folder with Playwright, Chromium and Pillow installed. Set `SKILL_CHROMIUM` to use a compatible system Chromium. The suite uses loopback HTTP, in-memory browser responses, generated images and temporary SQLite databases.
 
 [MIT License](LICENSE)

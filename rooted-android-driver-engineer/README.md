@@ -4,6 +4,18 @@ Develop custom modules and drivers for an already rooted Android device. Start w
 
 [Agent workflow](SKILL.md) · [Target intake](references/target.md) · [KernelSU modules](references/modules.md) · [NDK integration](references/native.md) · [Kernel development](references/kernel.md) · [Virtual driver lab](references/lab.md)
 
+## Measurement profiles
+
+Create a custom manager action in a new directory. From this folder run the following.
+
+```sh
+python3 scripts/profile.py examples/gaming.json my-report
+```
+
+Edit a copy of [the profile](examples/gaming.json) to choose a lowercase ID, revision, 1–10 samples, a 1–5 second interval and 1–12 metric ranges. Increase the revision for an update. The [compiler](scripts/profile.py) accepts only known metrics and validated integers. It emits editable source, a canonical profile, a two-entry manager ZIP and the ZIP digest. Review the generated script before installing the **inner** ZIP. The outer skill archive belongs on the computer.
+
+Use `battery_pct`, `battery_deci_c`, `voltage_uv`, `current_ua`, `available_kib`, `cpu_policy0_khz` through `cpu_policy15_khz` or `pulse_count`. Check vendor units, current sign and actual policy indices before interpreting the sample. Example ranges are reporting thresholds, never charging or thermal controls. Each row reports sample index, metric, value and `ok`, `outside` or `missing`. No raw commands or arbitrary paths are accepted. The manager must support on-demand actions.
+
 ## Install in VS Code or Hermes
 
 Extract the [Skill Hub archive](https://github.com/irfanpc420/skill/archive/refs/heads/main.zip). Copy the entire `rooted-android-driver-engineer` folder into one of these locations.

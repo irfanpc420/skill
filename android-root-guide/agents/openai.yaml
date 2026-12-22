@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Root Guide"
+  short_description: "Match Android builds and diagnose root issues"
+  default_prompt: "Use $android-root-guide to compare my current device report with an OTA before selecting a stock image."

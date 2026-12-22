@@ -7,6 +7,10 @@ description: "Guide OnePlus 11 and other Android owners through ADB and Fastboot
 
 Respond in English. Help the owner or authorized operator reach a specific outcome. First distinguish a request for an explanation from a request to change a connected phone. A tutorial can explain the whole sequence. During a live repair, present one decision at a time and wait for the result before the next device change.
 
+## Check a local stock image source
+
+When a user supplies an A/B OTA archive for the current installed build, compare the [device report](scripts/preflight.py) with [OTA metadata](scripts/ota_check.py) before recommending extraction. Follow [the command guide](README.md#check-an-ota-file). A hold means identify the mismatch and stop image selection. A metadata match still needs an authenticated full package and a verified target. This procedure is for extracting images from the current build. A future update will normally have a different target fingerprint.
+
 ## Choose the procedure
 
 Read the relevant linked files before giving commands. In Hermes use `skill_view(name="android-root-guide", file_path="references/host.md")` with the appropriate relative path. Other agents can read the files beside this skill. If a reference is missing, retrieve the matching version from the installed package or ask for that file.

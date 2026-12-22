@@ -9,6 +9,17 @@ A skill for Hermes Agent and other assistants that read [SKILL.md](SKILL.md). It
 > [!WARNING]
 > Unlocking and relocking can each erase the phone. Locking with incompatible firmware can prevent it from booting. Verify a backup and the original hardware variant before changing the bootloader.
 
+## Check an OTA file
+
+From this folder in Bash with one authorized Android phone, capture a fresh local report. Use a new filename and keep it private. In Windows PowerShell use UTF-8 output, for example `py -3 scripts/preflight.py | Set-Content -Encoding utf8 device.json`.
+
+```sh
+python3 scripts/preflight.py > device.json
+python3 scripts/ota_check.py device.json firmware.zip
+```
+
+[The comparator](scripts/ota_check.py) checks A/B text metadata, the payload marker, exact installed fingerprint, device code, patch date, source-build constraints and downgrade or wipe flags. It does not extract images, flash a device, validate signatures or prove payload completeness. Exit 0 means metadata matched only. Exit 1 means hold. Exit 2 means invalid or unsupported input, including protobuf-only metadata. Keep image selection blocked on either failure. The tool targets the current installed build, not an OTA upgrade decision.
+
 ## Start with your goal
 
 | I want to… | Open this guide |

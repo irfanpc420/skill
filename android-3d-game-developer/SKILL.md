@@ -7,6 +7,10 @@ description: "Design, implement, profile and package original realistic 3D Andro
 
 Own the playable result. For implementation requests edit the project, run available tests, inspect the rendered game and build an Android package when the toolchain permits. Keep review-only requests read-only.
 
+## Start with executable behavior
+
+For a new Godot project, copy [Tide Relay](starter/tide-relay/project.godot) into a separate working folder when it fits the requested loop. Keep [its physics test](starter/tide-relay/verify.gd) in sync with changes to mission rules. See [the run commands](README.md#play-tide-relay). Confirm the success marker and inspect a rendered frame. For Unity or Unreal, preserve the user's engine and reproduce the same failure, input ownership and restart checks in its native tests. Describe any engine or device checks still missing.
+
 ## Establish the target
 
 1. Inspect project instructions, local changes, engine version, packages, renderer, scene entry point, input configuration and Android export settings. Preserve existing work. Unity uses ProjectSettings/ProjectVersion.txt, Godot uses project.godot and Unreal uses a .uproject descriptor.

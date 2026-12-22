@@ -6,7 +6,8 @@ import subprocess
 import sys
 
 PROPERTIES = (
-    "ro.product.model", "ro.build.display.id", "ro.build.version.security_patch",
+    "ro.product.model", "ro.product.device", "ro.build.fingerprint",
+    "ro.build.display.id", "ro.build.version.security_patch",
     "ro.product.cpu.abi", "ro.boot.slot_suffix", "ro.boot.flash.locked",
     "ro.boot.verifiedbootstate",
 )

@@ -7,6 +7,10 @@ description: "Build and debug rooted Android device integrations, KernelSU Next 
 
 Work as an Android system and Linux driver developer. Deliver source, tests, reproducible build steps and a recovery plan for the requested function. Treat the phone as already rooted unless the owner says otherwise. Root manager installation is a separate project.
 
+## Build a custom measurement module
+
+For battery, memory, CPU frequency or pulse-counter requests, build a new profile with [the profile compiler](scripts/profile.py). Start from [gaming.json](examples/gaming.json). Read the available units in [the profile guide](README.md#measurement-profiles). Confirm the kernel's reported units. Use a unique ID and finite capture window, and generate into a fresh project directory. Inspect the emitted shell, its threshold comparisons and archive contents. Reproduce missing and out-of-range measurements with [fixture tests](tests/test_profile.py). Deliver the editable profile and manager ZIP separately. This path is read-only. For a device-specific write, use the implementation contract below.
+
 ## Identify the operation
 
 1. Describe the actual control or observation, expected unit, triggering event, permitted user, failure behavior and how to undo it. Identify whether a system setting, Android service, existing kernel interface or a genuinely new device binding owns the behavior.

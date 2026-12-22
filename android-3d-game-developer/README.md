@@ -4,6 +4,17 @@ A Codex skill for building original Android games with realistic materials, ligh
 
 [Instructions](SKILL.md) · [Game production](references/production.md) · [Engine setup and testing](references/android.md)
 
+## Play Tide Relay
+
+[Open the project](starter/tide-relay/project.godot) in Godot 4 or run these commands from the skill folder. Tested in Godot 4.7.2. Work in a copy when customizing the starter.
+
+```sh
+godot --path starter/tide-relay
+godot --headless --fixed-fps 60 --path starter/tide-relay --script verify.gd --quit-after 3600
+```
+
+Use WASD or touch-drag to cross both bridges, collect the radio and bring it home before time runs out. The return trip is slower. Falling and timeouts end the run. Pause clears held input. Restart resets the objective. The [test](starter/tide-relay/verify.gd) actually traverses the [scene](starter/tide-relay/main.gd) with collision physics. Require `TIDE_RELAY failures=0` with no engine errors. This stylized prototype exercises game mechanics. It is neither a photorealistic art pack nor a prebuilt APK.
+
 ## Ubuntu and VS Code
 
 Extract the [hub archive](https://github.com/irfanpc420/skill/archive/refs/heads/main.zip). Copy the entire `android-3d-game-developer` directory to `~/.agents/skills/` for personal use or `.agents/skills/` in your game project for project use. Restart Codex if discovery needs refreshing. Open the project in VS Code, then enter this in Codex.
