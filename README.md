@@ -12,6 +12,7 @@ Independent skills for [Hermes Agent](https://github.com/NousResearch/hermes-age
 | [Senior Web Developer](senior-web-developer/) | Build and verify full-stack sites. Run browser journeys, visual regressions and transactional database tests. | [Agent instructions](senior-web-developer/SKILL.md) · [Engineering playbook](senior-web-developer/references/engineering.md) |
 | [Web & Android Reverse Engineering](web-android-reverse-engineering/) | Trace minified frames, compare HAR captures and APKs, and reconstruct cross-platform behavior from authorized artifacts. | [Agent instructions](web-android-reverse-engineering/SKILL.md) · [Offline labs](web-android-reverse-engineering/README.md#run-the-labs) |
 | [Android 3D Game Developer](android-3d-game-developer/) | Build realistic mobile 3D games in Godot, Unity or Unreal. | [Codex setup](android-3d-game-developer/README.md) · [Gameplay](android-3d-game-developer/references/production.md) |
+| [Rooted Android Driver Engineer](rooted-android-driver-engineer/) | Develop KernelSU Next and KernelSU action modules, native helpers and Linux platform drivers. | [Build tools](rooted-android-driver-engineer/README.md) · [Driver lab](rooted-android-driver-engineer/references/lab.md) |
 
 ## Installation
 
@@ -19,7 +20,7 @@ Independent skills for [Hermes Agent](https://github.com/NousResearch/hermes-age
 2. Copy the folder for each skill you want into your agent's skills directory. Keep the folder name and its contents together. For Hermes, use the active profile's `skills` directory.
 3. Start a new session. Ask the agent to load the skill by its folder name and describe which reference it would use for your task.
 
-With all four skills installed, the default Hermes layout looks like this.
+With all five skills installed, the default Hermes layout looks like this.
 
 ```text
 ~/.hermes/skills/
@@ -27,6 +28,9 @@ With all four skills installed, the default Hermes layout looks like this.
 │   ├── SKILL.md
 │   └── …
 ├── android-root-guide/
+│   ├── SKILL.md
+│   └── …
+├── rooted-android-driver-engineer/
 │   ├── SKILL.md
 │   └── …
 ├── senior-web-developer/

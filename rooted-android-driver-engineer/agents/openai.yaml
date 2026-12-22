@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rooted Android Driver Engineer"
+  short_description: "Build KernelSU actions and Linux driver projects"
+  default_prompt: "Use $rooted-android-driver-engineer to choose the correct integration layer, implement my Android feature and run offline tests before any device changes."

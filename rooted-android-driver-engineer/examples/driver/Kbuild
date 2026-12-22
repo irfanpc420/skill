@@ -1,0 +1,1 @@
+obj-m += irfan_pulse.o
