@@ -17,11 +17,21 @@ def run(case):
     rng = random.Random(772)
     means = sorted(statistics.fmean(rng.choices(changes, k=len(changes))) for _ in range(2000))
     failures = sorted(k for k in critical if diffs[k] < 0 or new[k] < floor)
-    return {"cases":len(old), "mean_delta":statistics.fmean(changes),
+    slices = {}
+    for name, members in case.get("slices", {}).items():
+        if (not isinstance(members, list) or not members or len(set(members)) != len(members)
+                or not set(members) <= old.keys()):
+            raise ValueError("Use unique, matched IDs within each slice")
+        slices[name] = {"cases": len(members),
+                        "mean_delta": statistics.fmean(diffs[k] for k in members),
+                        "losses": sum(diffs[k] < 0 for k in members),
+                        "lowest_delta_id": min(members, key=lambda k: (diffs[k], k))}
+    return {"slices": slices, "cases":len(old), "mean_delta":statistics.fmean(changes),
             "interval95":[means[49], means[1949]], "critical_failures":failures,
             "regressions":sorted(k for k,v in diffs.items() if v < 0),
             "wins":sum(v > 0 for v in changes), "ties":changes.count(0),
             "small_sample":len(old)<20}
+
 
 def main():
     import argparse

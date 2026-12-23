@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Localization Engineer"
+  short_description: "Compare Android translations and format arguments"
+  default_prompt: "Use $android-localization-engineer to help with this task. Repair the Bengali strings for the checkout screen and test plural formatting and RTL layout."

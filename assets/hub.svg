@@ -27,7 +27,7 @@
 <path d="M63 44l10 8-10 8m16 0h14" stroke="#ffdc91" stroke-width="4" fill="none"/>
 <text x="110" y="59">IRFANPC420 / DEVELOPER TOOLS</text></g>
 <text x="55" y="167" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="101" letter-spacing="-5" fill="#fff8ea">Skill Hub</text>
-<text x="63" y="230" font-family="DejaVu Sans,sans-serif" font-size="27" fill="#cadfe2">17 skills for Codex and Hermes Agent</text>
+<text x="63" y="230" font-family="DejaVu Sans,sans-serif" font-size="27" fill="#cadfe2">25 skills for Codex and Hermes Agent</text>
 <g transform="translate(935 174)">
 <path d="M-122 0 0 55 122 0v18L0 74-122 18Z" fill="#105257"/>
 <path d="M0 55 122 0v18L0 74Z" fill="#102831" opacity=".45"/>

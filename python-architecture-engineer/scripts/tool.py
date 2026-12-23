@@ -31,15 +31,14 @@ def run(case):
         for ref in refs:
             reverse[ref].add(source)
 
-    def reach(graph, seeds):
-        seen = set(seeds)
-        stack = list(seen)
-        while stack:
-            for child in graph[stack.pop()]:
-                if child not in seen:
-                    seen.add(child)
-                    stack.append(child)
-        return seen
+    # One hop toward the closest changed dependency per affected module.
+    queue = sorted(set(case["changed"]))
+    next_hop = dict.fromkeys(queue)
+    for current in queue:
+        for caller in sorted(reverse[current]):
+            if caller not in next_hop:
+                next_hop[caller] = current
+                queue.append(caller)
 
     # Iterative Kosaraju avoids recursion limits on long dependency chains.
     finish, seen = [], set()
@@ -68,7 +67,8 @@ def run(case):
         if len(group) > 1:
             groups.append(sorted(group))
     return {"edges":{k:sorted(v) for k,v in edges.items()}, "cycles":sorted(groups),
-            "affected":sorted(reach(reverse, case["changed"]))}
+            "affected":sorted(next_hop), "next_dependency":next_hop}
+
 
 def main():
     import argparse

@@ -17,6 +17,10 @@ python3 -B -m unittest discover -s tests -v
 
 Provide two OpenAPI 3 documents as `before` and `after`. The tool checks removed operations and responses, required JSON request fields, top-level input types and parameter changes. The sample introduces a required currency. References and complex schema changes require review. An empty finding list is not proof of compatibility.
 
+## Protect callers using inherited parameters
+
+Compare inline path and operation parameters by location and name. The checker handles operation overrides, header casing and enum removals. Resolve references locally before comparing. A new required query flag or a removed enum value needs a caller fixture that passed against the previous service. Replay that request against the candidate and preserve a transition period for old clients. Treat review findings separately from confirmed breaks.
+
 ## Install
 
 Copy this entire folder to `~/.agents/skills/api-contract-engineer/` for Codex or your active Hermes profile's `skills/api-contract-engineer/`. Start a fresh session. Keep project work and generated files outside the installed skill.

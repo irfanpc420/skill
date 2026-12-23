@@ -65,4 +65,8 @@ The primary workflow targets the OnePlus 11. Other devices need their own firmwa
 
 Run `python3 -m unittest discover -s tests -v` or `py -3 -m unittest discover -s tests -v` from the skill directory. The [tests](tests/test_preflight.py) simulate device responses. They do not certify a particular phone, build or OS.
 
+## Reconcile ADB and bootloader reports offline
+
+Try `python3 scripts/preflight.py --compare examples/adb.json examples/fastboot.json` on the two synthetic fixtures. Change the slot in a private copy to reproduce a conflict. For real checks use two saved UTF-8 reports from the same A/B phone with no intervening update. This reads files only. Recheck the active slot and lock state if they conflict or a value is missing. Fastbootd is a distinct userspace mode. An unsupported slot stays unknown. Even `consistent_only` does not establish device identity, stock firmware, unlock permission or relock safety.
+
 [MIT License](LICENSE)

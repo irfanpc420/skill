@@ -22,3 +22,13 @@ class WorkflowTests(unittest.TestCase):
         self.case["transitions"].append(["Idle", "Load", "Ready"])
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_minimal_replay(self):
+        item, = tool.run(self.case)["uncovered_transitions"]
+        self.assertEqual(item["trace"], ["Load", "Success", "Refresh"])
+        self.assertEqual(tool.run(dict(self.case, trace=item["trace"]))["final"], item["to"])
+
+    def test_unreachable_edges_excluded(self):
+        self.case["states"].append("Orphan")
+        self.case["transitions"].append(["Orphan", "Load", "Ready"])
+        self.assertNotIn("Orphan", tool.run(self.case)["shortest_traces"])

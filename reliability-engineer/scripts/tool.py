@@ -1,5 +1,6 @@
 """Calculate request-based SLO consumption from sanitized observations."""
 import math
+from fractions import Fraction
 
 
 def run(case):
@@ -17,7 +18,9 @@ def run(case):
         times = sorted(t for t, _ in rows)
         n = len(rows)
         bad = sum(t > limit or s >= 500 for t,s in rows)
-        return dict(requests=n, slow=sum(t > limit for t in times),
+        allowed = int(n * (1 - Fraction(str(target))))
+        return dict(allowed_bad=allowed, remaining_bad=allowed-bad, met=bad <= allowed,
+                    p99_ms=times[math.ceil(n*.99)-1], requests=n, slow=sum(t > limit for t in times),
                     server_errors=sum(s >= 500 for _,s in rows), bad=bad,
                     p95_ms=times[math.ceil(n*.95)-1],
                     burn=round(bad/n/(1-target),4))
@@ -25,6 +28,7 @@ def run(case):
                      key=lambda item:(-item[1]["bad"],item[0]))
     return {"total":summarize([r for rows in groups.values() for r in rows]),
             "operations":dict(ordered)}
+
 
 def main():
     import argparse

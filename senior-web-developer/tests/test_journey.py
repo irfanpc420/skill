@@ -21,3 +21,12 @@ class JourneyTests(unittest.TestCase):
             image.putpixel((1, 0), (0, 17, 0))
             image.save(b)
             self.assertEqual(compare(a, b, diff), 0.5)
+
+    def test_form_assertions(self):
+        validate({"steps": [["accessible_name", "input", "Display name"],
+                            ["enabled", "button"], ["checked", "#consent"],
+                            ["value", "input", "Ada"], ["hidden", ".error"]]})
+
+    def test_reject_malformed_value(self):
+        with self.assertRaises(ValueError):
+            validate({"steps": [["value", "input", 42]]})

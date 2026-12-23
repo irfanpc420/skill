@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 Pass `modules` as dotted module names mapped to Python source strings, or run `python3 scripts/scan.py path/to/src pricing.rules` for a local source root. The scanner parses source without importing it. It includes conditional and function-local imports and cannot see dynamic imports. Confirm each reported cycle before refactoring.
 
+## Explain why a test is affected
+
+Follow `next_dependency` from a caller to a changed module. Each hop is a direct import and the null terminal marks a changed file. Use this shortest chain to select a boundary test in the caller and a unit test at the change. Trace dynamic imports, plugins and package initialization manually before narrowing the full suite.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

@@ -23,3 +23,13 @@ class WorkflowTests(unittest.TestCase):
         self.case["events"] = []
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_spend_exact_budget(self):
+        self.case["events"] = [["save", 1, 200]] * 99 + [["save", 1, 503]]
+        row = tool.run(self.case)["total"]
+        self.assertEqual(row["remaining_bad"], 0)
+        self.assertTrue(row["met"])
+
+    def test_fractional_budget(self):
+        self.case["events"] = [["save", 1, 503]]
+        self.assertEqual(tool.run(self.case)["total"]["remaining_bad"], -1)

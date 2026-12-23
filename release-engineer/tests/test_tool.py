@@ -21,3 +21,14 @@ class WorkflowTests(unittest.TestCase):
     def test_case_collision(self):
         with self.assertRaises(ValueError):
             tool.archive({"A":b"x","a":b"y"})
+
+    def test_shadowed_directories(self):
+        for entries in ({"file": b"", "FILE/a": b""}, {"a/b": b"", "a": b""},
+                        {"café": b"", "cafe\u0301": b""}):
+            with self.assertRaises(ValueError):
+                tool.archive(entries)
+
+    def test_windows_names(self):
+        for path in ("assets/con.txt", "prn", "AUX/a", "Nul .bin", "a.", "file*"):
+            with self.assertRaises(ValueError):
+                tool.check(path)

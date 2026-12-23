@@ -17,6 +17,10 @@ python3 -B -m unittest discover -s tests -v
 
 Input axes are lists of distinct strings. Exclude rows with a matching partial object. A deterministic greedy algorithm covers every feasible pair after exclusions. It caps the input at 4,096 combinations and 12 axes and does not promise the smallest possible suite.
 
+## Always reproduce the original failure
+
+Put a complete, valid combination in the optional `pinned` array. It runs before greedy selection, contributes its pairs and appears once. Pin each confirmed production regression with a stable test identifier in the test runner. Reject a conflict with exclusions and revisit the support matrix. Pair coverage alone cannot guarantee coverage of a three-way interaction.
+
 ## Install
 
 Copy this entire folder to `~/.agents/skills/test-automation-engineer/` for Codex or your active Hermes profile's `skills/test-automation-engineer/`. Start a fresh session. Keep project work and generated files outside the installed skill.

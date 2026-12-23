@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility Engineer"
+  short_description: "Trace label and ARIA relationships in local HTML"
+  default_prompt: "Use $accessibility-engineer to help with this task. Fix the checkout form so its name, validation error and retry are usable with a keyboard."

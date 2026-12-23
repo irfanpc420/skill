@@ -1,0 +1,16 @@
+sample,metric,value,status
+1,available_kib,1130200,ok
+1,battery_deci_c,390,ok
+1,battery_pct,60,ok
+1,cpu_policy0_khz,1400000,ok
+1,current_ua,-400000,ok
+2,available_kib,1090100,ok
+2,battery_deci_c,420,ok
+2,battery_pct,60,ok
+2,cpu_policy0_khz,unknown,missing
+2,current_ua,-450000,ok
+3,available_kib,1090100,ok
+3,battery_deci_c,431,outside
+3,battery_pct,60,ok
+3,cpu_policy0_khz,1500000,ok
+3,current_ua,-480000,ok

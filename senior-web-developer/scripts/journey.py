@@ -14,7 +14,8 @@ else:
 
 SIZES = {"phone": (360, 800), "tablet": (768, 1024), "desktop": (1440, 900)}
 OPS = {"click": 1, "fill": 2, "press": 2, "text": 2, "focus": 1,
-       "visible": 1, "count": 2, "reload": 0, "check": 1}
+       "visible": 1, "count": 2, "reload": 0, "check": 1, "value": 2, "accessible_name": 2,
+       "disabled": 1, "enabled": 1, "hidden": 1, "checked": 1}
 
 
 def validate(spec):
@@ -43,6 +44,18 @@ def perform(page, step):
     element = page.locator(args[0])
     if op == "text":
         expect(element).to_have_text(args[1])
+    elif op == "value":
+        expect(element).to_have_value(args[1])
+    elif op == "accessible_name":
+        expect(element).to_have_accessible_name(args[1])
+    elif op == "hidden":
+        expect(element).to_be_hidden()
+    elif op == "disabled":
+        expect(element).to_be_disabled()
+    elif op == "enabled":
+        expect(element).to_be_enabled()
+    elif op == "checked":
+        expect(element).to_be_checked()
     elif op == "visible":
         expect(element).to_be_visible()
     elif op == "focus":

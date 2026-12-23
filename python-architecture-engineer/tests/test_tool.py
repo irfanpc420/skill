@@ -21,3 +21,13 @@ class WorkflowTests(unittest.TestCase):
     def test_no_execution(self):
         self.case["modules"]["ui"] = "raise RuntimeError()"
         self.assertNotIn("ui", tool.run(self.case)["affected"])
+
+    def test_shortest_import_path(self):
+        case = {"changed": ["d"], "modules": {"a": "import b,c", "b": "import c",
+                                               "c": "import d", "d": ""}}
+        self.assertEqual(tool.run(case)["next_dependency"], {"a": "c", "b": "c", "c": "d", "d": None})
+
+    def test_cycle_has_exit(self):
+        report = tool.run(self.case)
+        self.assertEqual(report["next_dependency"]["ui"], "billing.totals")
+        self.assertIsNone(report["next_dependency"]["pricing.rules"])

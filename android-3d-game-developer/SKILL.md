@@ -31,3 +31,7 @@ For a new Godot project, copy [Tide Relay](starter/tide-relay/project.godot) int
 Measure frame intervals using [the budget tool](scripts/frame_budget.py) as described in [README](README.md). Compare the same scene and camera path before and after optimization. Never equate editor FPS with device throughput.
 
 Report engine version, modified entry scene, launch steps, controls, build path, tested device and measured results. Separate implementation, compilation, device validation and any remaining visual placeholders. Never invent an APK or publish to a store without authorization.
+
+## Locate sustained stutter
+
+Keep frames in capture order. Open the CPU and GPU tracks at `first_frame_of_streak` (one-based, earliest tie) and inspect the next `longest_streak` frames. Compare the same route and thermal state after a single change. `excess_ms` sums positive overruns, so faster frames cannot cancel stutters. This metric cannot identify the bottleneck or count dropped display refreshes.

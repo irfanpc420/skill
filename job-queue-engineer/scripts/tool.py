@@ -37,7 +37,20 @@ def run(case):
         else:
             raise ValueError("Unknown event")
         trace.append([now, key, result, jobs.get(key, {}).get("generation")])
-    return {"trace": trace, "jobs_at_last_event_per_key": jobs}
+    now = case.get("as_of", last)
+    if type(now) is not int or now < last:
+        raise ValueError("Snapshot precedes the last event")
+    backlog = {"leased": [], "dead": [], "delayed": [], "ready": [], "done": []}
+    for key, item in sorted(jobs.items()):
+        state = item["state"]
+        if state == "leased" and item["until"] <= now:
+            state = "dead" if item["generation"] >= limit else "ready"
+        if state == "ready" and item["until"] > now:
+            state = "delayed"
+        backlog[state].append(key)
+    return {"trace": trace, "jobs_at_last_event_per_key": jobs,
+            "as_of": now, "backlog": backlog}
+
 
 def main():
     import argparse

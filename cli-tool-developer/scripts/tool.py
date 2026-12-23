@@ -8,18 +8,37 @@ def validate(spec):
     if len(set(fields)) != len(fields) or not isinstance(spec["where"],dict):
         raise ValueError("Duplicate field or invalid filter")
 
+    rename = spec.get("rename", {})
+    if not isinstance(rename, dict) or not rename.keys() <= set(fields):
+        raise ValueError("Rename selected keys only")
+    names = [rename.get(key, key) for key in fields]
+    if any(not isinstance(x, str) or not x for x in names) or len(set(names)) != len(names):
+        raise ValueError("Ambiguous output names")
+
+
+def equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, list):
+        return len(a) == len(b) and all(equal(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(equal(a[k], v) for k, v in b.items())
+    return a == b
+
 
 def transform(spec, row):
     if not isinstance(row, dict):
         raise ValueError("Expected object")
-    if any(k not in row or type(row[k]) is not type(v) or row[k] != v for k,v in spec["where"].items()):
+    if any(k not in row or not equal(row[k], v) for k,v in spec["where"].items()):
         return None
-    return {k:row[k] for k in spec["select"]}
+    rename = spec.get("rename", {})
+    return {rename.get(k, k): row[k] for k in spec["select"]}
 
 
 def run(case):
     validate(case)
     return [result for record in case["rows"] if (result := transform(case, record)) is not None]
+
 
 def main():
     import argparse

@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 The sample creates an in-memory ZIP from UTF-8 text. For files use `python3 scripts/pack.py public-dir output.zip README.md assets/logo.svg` with explicit relative names. The packer rejects traversal, symlinks, case collisions and overwrites. It is intended for small data releases up to 64 MiB and normalizes files to mode 0644. A checksum alone does not establish publisher identity.
 
+## Check extraction on other filesystems
+
+The builder rejects Windows device names, trailing spaces or dots, normalized case collisions and file versus directory conflicts. If two names collapse, rename the source asset and update every import before rebuilding. Verify the final ZIP in a fresh directory on each target platform. Host path lengths and application naming rules still vary.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

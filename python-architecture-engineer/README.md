@@ -17,6 +17,10 @@ python3 -B -m unittest discover -s tests -v
 
 Pass `modules` as dotted module names mapped to Python source strings, or run `python3 scripts/scan.py path/to/src pricing.rules` for a local source root. The scanner parses source without importing it. It includes conditional and function-local imports and cannot see dynamic imports. Confirm each reported cycle before refactoring.
 
+## Explain why a test is affected
+
+Follow `next_dependency` from a caller to a changed module. Each hop is a direct import and the null terminal marks a changed file. Use this shortest chain to select a boundary test in the caller and a unit test at the change. Trace dynamic imports, plugins and package initialization manually before narrowing the full suite.
+
 ## Install
 
 Copy this entire folder to `~/.agents/skills/python-architecture-engineer/` for Codex or your active Hermes profile's `skills/python-architecture-engineer/`. Start a fresh session. Keep project work and generated files outside the installed skill.

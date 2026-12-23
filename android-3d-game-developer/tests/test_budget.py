@@ -17,3 +17,11 @@ class BudgetTests(unittest.TestCase):
         for sample in ([], [0], [-1], [float("nan")]):
             with self.assertRaises(ValueError):
                 analyze(sample, 60)
+
+    def test_cluster_location(self):
+        report = analyze([25, 20, 40, 21, 20], 50)
+        self.assertEqual((report["longest_streak"], report["first_frame_of_streak"]), (2, 3))
+        self.assertEqual(report["excess_ms"], 26)
+
+    def test_no_streak(self):
+        self.assertIsNone(analyze(iter([20, 19]), 50)["first_frame_of_streak"])

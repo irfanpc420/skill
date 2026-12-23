@@ -14,5 +14,15 @@
   "critical": [
     "b"
   ],
-  "floor": 0.8
+  "floor": 0.8,
+  "slices": {
+    "mobile": [
+      "b",
+      "d"
+    ],
+    "desktop": [
+      "a",
+      "c"
+    ]
+  }
 }

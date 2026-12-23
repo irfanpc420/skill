@@ -1,0 +1,25 @@
+{
+  "base": {
+    "title": "Draft",
+    "tags": [],
+    "info": {
+      "rank": 1
+    }
+  },
+  "local": {
+    "title": "Review",
+    "tags": [],
+    "info": {
+      "rank": 2
+    }
+  },
+  "remote": {
+    "title": "Done",
+    "tags": [
+      "team"
+    ],
+    "info": {
+      "rank": 1
+    }
+  }
+}

@@ -24,13 +24,29 @@ def run(case):
                 raise ValueError("Failed integrity check")
             return hashlib.sha256("\n".join(db.iterdump()).encode()).hexdigest()
 
-        def forward():
-            digest = snapshot(case["up"])
-            for index, (query, expected) in enumerate(case["checks"]):
+        def check_rows(checks):
+            for index, (query, expected) in enumerate(checks):
                 if not query.lstrip().lower().startswith("select "):
                     raise ValueError("Use SELECT for checks")
                 if db.execute(query).fetchmany(2) != [(expected,)]:
                     raise ValueError(f"Invariant {index + 1} failed")
+
+        def forward():
+            digest = snapshot(case["up"])
+            check_rows(case["checks"])
+            # Exercise a new client without committing test data to the rollback.
+            for statement, params, checks in case.get("write_probes", []):
+                if statement.split(None, 1)[0].upper() not in {"INSERT", "UPDATE", "DELETE"}:
+                    raise ValueError("Probe must be a single data change")
+                db.execute("SAVEPOINT probe")
+                try:
+                    db.execute(statement, params)
+                    check_rows(checks)
+                    if db.execute("PRAGMA foreign_key_check").fetchone():
+                        raise ValueError("Probe broke foreign keys")
+                finally:
+                    db.execute("ROLLBACK TO probe")
+                    db.execute("RELEASE probe")
             return digest
 
         try:
@@ -43,7 +59,8 @@ def run(case):
         except sqlite3.Error as error:
             raise ValueError(str(error)) from error
         return {"sqlite": sqlite3.sqlite_version, "rollback": "identical",
-                "reapplied": True, "checks_per_run": len(case["checks"]), "after": first}
+                "reapplied": True, "probes_per_run": len(case.get("write_probes", [])), "checks_per_run": len(case["checks"]), "after": first}
+
 
 def main():
     import argparse

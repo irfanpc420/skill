@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Performance Engineer"
+  short_description: "Measure per-type transfer budgets from HAR captures"
+  default_prompt: "Use $frontend-performance-engineer to help with this task. Find the mobile page weight regression and preserve the existing keyboard flow."

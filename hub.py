@@ -1,11 +1,25 @@
 """Find, try and install individual developer skills from a trusted local checkout."""
 import argparse
+import json
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
+
+
+ENTRYPOINTS = {
+    "android-root-guide": "preflight.py",
+    "android-3d-game-developer": "frame_budget.py",
+    "rooted-android-driver-engineer": "profile.py",
+    "senior-web-developer": "journey.py",
+    "web-android-reverse-engineering": "analyze.py",
+}
+
+
+def entrypoint(skill):
+    return skill / "scripts" / ENTRYPOINTS.get(skill.name, "tool.py")
 
 
 def catalog():
@@ -21,7 +35,7 @@ def catalog():
     return result
 
 
-def install(source, directory):
+def destination(source, directory):
     target = directory.expanduser().resolve() / source.name
     if target.is_relative_to(source.resolve()):
         raise ValueError("Choose a destination outside the source skill")
@@ -29,6 +43,11 @@ def install(source, directory):
         raise ValueError("Symlink in source tree")
     if target.exists() or target.is_symlink():
         raise ValueError(f"Preserving existing installation at {target}")
+    return target
+
+
+def install(source, directory):
+    target = destination(source, directory)
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source, target, ignore=shutil.ignore_patterns(
         ".git", ".godot", "__pycache__", "*.pyc", ".venv", ".env", ".env.*"))
@@ -39,32 +58,54 @@ def main():
     names = catalog()
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("list").add_argument("keywords", nargs="*")
+    listing = commands.add_parser("list", help="Search names and descriptions")
+    listing.add_argument("keywords", nargs="*")
+    listing.add_argument("--json", action="store_true", help="Print a machine-readable catalog")
+    runner = commands.add_parser("run", help="Run a packaged tool on your own files")
+    runner.add_argument("skill", choices=names)
+    runner.add_argument("args", nargs=argparse.REMAINDER, help="Arguments for the skill tool")
     for action in ("test", "install", "demo"):
         sub = commands.add_parser(action)
-        sub.add_argument("skill", choices=names)
+        sub.add_argument("skill", choices=names, nargs="+" if action == "install" else None)
         if action == "install":
             sub.add_argument("--to", type=Path, required=True, help="Parent skills folder")
     args = parser.parse_args()
     if args.action == "list":
-        for name, desc in names.items():
-            if all(term.casefold() in (name+" "+desc).casefold() for term in args.keywords):
-                print(f"{name:<34} {desc}")
+        rows = [{"name": name, "description": desc,
+                 "entrypoint": entrypoint(ROOT / name).relative_to(ROOT).as_posix()}
+                for name, desc in names.items()
+                if all(term.casefold() in (name + " " + desc).casefold() for term in args.keywords)]
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for row in rows:
+                print(f"{row['name']:<34} {row['description']}")
         return 0
-    skill = ROOT / args.skill
     if args.action == "install":
         try:
-            print(install(skill, args.to))
+            selected = [ROOT / name for name in dict.fromkeys(args.skill)]
+            # Check every known conflict before copying the first folder.
+            for source in selected:
+                destination(source, args.to)
+            for source in selected:
+                print(install(source, args.to))
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
         return 0
+    skill = ROOT / args.skill
+    if args.action == "run":
+        tool = entrypoint(skill)
+        if tool.is_symlink() or not tool.is_file() or not tool.resolve().is_relative_to(skill):
+            parser.error("Missing or invalid packaged tool")
+        # Resolve user arguments in the caller's working directory, without a shell.
+        return subprocess.run([sys.executable, "-B", str(tool), *(args.args or ["--help"])]).returncode
     if args.action == "test":
         cmd = ["-m", "unittest", "discover", "-s", "tests", "-v"]
     else:
         commands = {
-            "android-root-guide":["-m","unittest","discover","-s","tests","-p","test_ota.py"],
+            "android-root-guide":["scripts/preflight.py", "--compare", "examples/adb.json", "examples/fastboot.json"],
             "android-3d-game-developer":["scripts/frame_budget.py","examples/frames.csv"],
-            "rooted-android-driver-engineer":["-m","unittest","discover","-s","tests","-p","test_profile.py"],
+            "rooted-android-driver-engineer":["scripts/profile.py", "examples/gaming.json", "--summarize", "examples/samples.csv"],
             "senior-web-developer":["-m","unittest","discover","-s","tests","-p","test_reservations.py"],
             "web-android-reverse-engineering":["scripts/analyze.py","har","examples/before.har","--compare","examples/after.har"],
         }

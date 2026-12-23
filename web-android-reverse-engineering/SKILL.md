@@ -40,3 +40,7 @@ Use this skill for maintenance, compatibility, debugging, performance and docume
 ## What a useful answer contains
 
 Lead with the most defensible finding and its effect. Separate measured changes from causal claims. Include file identifiers or sanitized positions, exact reproduction steps, alternative hypotheses, what remains unknown and one next check. Avoid publishing raw captures, source content, package identifiers or private filenames without permission.
+
+## Explain native library growth
+
+For authorized builds, compare `native_packed_by_abi` within the lib group. A universal build replacing one ABI with another can have zero net growth while device coverage changes. Recheck equivalent splits and build variants. The ABI histogram is a subset of the packed totals. Count it once. Unrecognized native directories are grouped under other to keep names private.

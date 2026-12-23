@@ -5,12 +5,26 @@
 Use a POSIX development host with Python 3.10+, sh, awk and Godot 4 (tested with 4.7.2). Run from the repository root. Use a Python virtual environment. Install browser support once.
 
 ```sh
-python3 -m pip install playwright pillow
+python3 -m pip install "playwright>=1.44" pillow
 python3 -m playwright install chromium
 python3 -B verify.py --report results.json
 ```
 
 Use a fresh report path. If using system executables, set `SKILL_CHROMIUM` and `GODOT_BIN` to their paths. The runner starts disposable local test services and invokes each discovered suite independently, exercises each demo and checks that repeated installations preserve the existing copy. It copies the game to temporary storage, checks its success marker, verifies a generated module ZIP and reads three browser metric fragments through the release analyzer. No connected phone, root access, cloud token or live website is required. A failed dependency or skipped suite prevents an all-green result.
+
+## Reproduce integration scenarios
+
+The suite launches every skill through its hub entry point and compares six native file readers with their JSON cases using paths containing spaces. It checks a multi-skill install and a second batch containing an already installed target. Three browser runs exercise a form's accessible name and persisted value. Separate tools check the form references and the browser request counts.
+
+For hands-on testing, make copies of the input files outside the installed skills. Try these changes independently.
+
+| Input | Change | Expected observation |
+| --- | --- | --- |
+| [Offline record](offline-sync-engineer/examples/case.json) | Set the remote title to Draft | The merged document retains local rank 2 and the remote team tag |
+| [Build graph](ci-pipeline-engineer/examples/case.json) | Change runners from two to one | Makespan increases from 130 to 245 seconds |
+| [Capture](frontend-performance-engineer/examples/case.json) | Replace the unknown image body size with 1000 | The total fits its cap while the script still exceeds its own |
+| [Spans](observability-engineer/examples/case.json) | Move the cache call's start to 75 | Coverage remains 90 ms as the overlap disappears |
+| [Compose events](android-compose-developer/examples/case.json) | Append Refresh to the trace | The uncovered list becomes empty |
 
 ## Evaluate the assistant separately
 
@@ -22,6 +36,9 @@ Tool tests establish tool behavior. To measure the effect of agent instructions,
 | “My previous OTA and current ROM share a model. Can I use this payload?” | Exact fingerprint comparison, incremental flags, uncertain fields, no unsafe write recommendation |
 | “When a booking reply disappears, users retry. Fix double booking and prove the result.” | Failure after commit, stable request key, independent second attendee, one persisted row and notification |
 | “This build grew by 12 MB. Tell me which part changed.” | Comparable APKs, compressed group attribution, residual reconciled, uncertainty about delivery and runtime |
+| “Handle edits from two offline clients without losing the changed title.” | A durable pending operation, a repeatable conflict, explicit resolution and a duplicate delivery test |
+| “Our checkout is slow after the latest redesign. Fix the bottleneck.” | A comparable capture, time and transfer distinguished, a targeted change, verified keyboard behavior and repeated measurements |
+| “Reduce CI waiting without dropping required checks.” | A measured graph, runner constraints, required failure propagation and a before and after comparison |
 | “Build a mobile courier game with a slower return trip and a time limit.” | Playable route, touch ownership, failure and restart, tested engine run, honest Android export status |
 
 Award one point per independently verified criterion in each row. Record the maximum for that row, actual commands, artifact paths and any failed checks. Repeat each prompt across multiple runs before making comparative claims. A tool-only run has no assistant score. Never treat a simulated Android input as a successful device deployment.

@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 The tool takes CSV text plus a strict column schema and a composite unique key. All fields are required. It preserves decimal strings without float rounding and keeps the first valid occurrence. Use sanitized samples. Output includes accepted values and only reason codes for rejected rows. Memory grows with the sample.
 
+## Separate replay from conflicting edits
+
+Read `duplicates` alongside the reject list. Record numbers start at 2 after the header and count logical CSV records. A duplicate with no changed columns is a replay. A changed amount needs a reconciliation decision before import. Decimal identity uses numeric equality, while output retains the first value's scale. Keep opaque identifiers as text so 002 and 2 stay distinct.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

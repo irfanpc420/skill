@@ -22,3 +22,14 @@ class WorkflowTests(unittest.TestCase):
     def test_stable(self):
         self.case["candidate"] = self.case["baseline"]
         self.assertEqual(tool.run(self.case)["interval95"],[0,0])
+
+    def test_regional_drop(self):
+        self.case["slices"] = {"mobile": ["b", "d"]}
+        row = tool.run(self.case)["slices"]["mobile"]
+        self.assertLess(row["mean_delta"], 0)
+        self.assertEqual(row["lowest_delta_id"], "b")
+
+    def test_invalid_slice(self):
+        for members in ([], ["a", "a"], ["absent"]):
+            with self.assertRaises(ValueError):
+                tool.run(dict(self.case, slices={"x": members}))

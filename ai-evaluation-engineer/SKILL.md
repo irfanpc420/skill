@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 Each side maps the same independent case IDs to scores between 0 and 1. Set critical IDs and an optional score floor. The seeded 95% percentile interval resamples paired differences. Tiny or correlated samples cannot establish a general improvement. This tool analyzes scores you supply, without invoking a model.
 
+## Check subgroup regressions
+
+Inspect the sample’s `mobile` slice containing b and d. Its mean falls even though the overall mean rises. Use predefined groups for language, client and difficulty. Open the case with the lowest paired delta in each declining group and compare its execution trace. Overlapping groups share observations. Never sum their counts or interpret a small slice as a statistically reliable ranking.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

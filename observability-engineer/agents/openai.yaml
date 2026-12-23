@@ -1,0 +1,4 @@
+interface:
+  display_name: "Observability Engineer"
+  short_description: "Explain request latency across overlapping spans"
+  default_prompt: "Use $observability-engineer to help with this task. Explain why database and cache timings add up to more than the request and improve the trace."

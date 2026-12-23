@@ -15,12 +15,15 @@ def run(case):
         edges[start, event] = end
     if not events or any(not re.fullmatch("[A-Z][A-Za-z0-9]*", v) for v in [*states, *events]):
         raise ValueError("Use PascalCase names")
-    reachable = {case["initial"]}
-    while True:
-        more = {end for (start, _), end in edges.items() if start in reachable} - reachable
-        if not more:
-            break
-        reachable.update(more)
+    # Breadth-first event sequences double as minimal regression inputs.
+    routes = {case["initial"]: []}
+    queue = [case["initial"]]
+    for src in queue:
+        for name in sorted(events):
+            dst = edges.get((src, name))
+            if dst and dst not in routes:
+                routes[dst] = routes[src] + [name]
+                queue.append(dst)
     state = case["initial"]
     history = []
     for event in case["trace"]:
@@ -35,8 +38,13 @@ def run(case):
     for (start, event), end in edges.items():
         code.append(f"    UiState.{start} to UiEvent.{event} -> UiState.{end}")
     code.extend(["    else -> state", "}"])
-    return dict(final=state, trace=history, unreachable=sorted(set(states)-reachable),
+    covered = {(src, event) for src, event, _, ok in history if ok}
+    missing = [{"from": src, "event": event, "to": dst, "trace": routes[src] + [event]}
+               for (src, event), dst in edges.items() if src in routes and (src, event) not in covered]
+    return dict(final=state, trace=history, unreachable=sorted(set(states)-routes.keys()),
+                uncovered_transitions=missing, shortest_traces=routes,
                 kotlin="\n".join(code))
+
 
 def main():
     import argparse

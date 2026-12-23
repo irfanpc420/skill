@@ -19,3 +19,17 @@ class WorkflowTests(unittest.TestCase):
     def test_stable(self):
         self.case["after"] = self.case["before"]
         self.assertFalse(tool.run(self.case)["findings"])
+
+    def test_path_override(self):
+        param = {"in": "query", "name": "page", "required": True}
+        path = self.case["after"]["paths"]["/orders"]
+        path["parameters"] = [param]
+        self.assertEqual(tool.run(self.case)["breaking"], 2)
+        path["post"]["parameters"] = [dict(param, required=False)]
+        self.assertEqual(tool.run(self.case)["breaking"], 1)
+
+    def test_header_and_enum(self):
+        for version, name, options in [("before", "X-Mode", ["a", "b"]), ("after", "x-mode", ["b"])]:
+            self.case[version]["paths"]["/orders"]["parameters"] = [
+                {"name": name, "in": "header", "required": True, "schema": {"enum": options}}]
+        self.assertEqual(tool.run(self.case)["breaking"], 2)

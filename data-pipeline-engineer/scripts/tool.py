@@ -23,9 +23,11 @@ def convert(value, kind):
 
 def run(case):
     schema, key = case["schema"], case["key"]
+    if not isinstance(key, list) or len(set(key)) != len(key):
+        raise ValueError("Expected unique key columns")
     if not key or not set(key) <= schema.keys() or not set(schema.values()) <= {"text","int","date","decimal"}:
         raise ValueError("Invalid key or schema")
-    seen, valid, rejected = set(), [], []
+    seen, valid, rejected, duplicates = {}, [], [], []
     try:
         records = csv.reader(StringIO(case["csv"], newline=""), strict=True)
         fields = next(records, [])
@@ -43,15 +45,22 @@ def run(case):
                     rejected.append([number, "invalid_" + name])
                     break
             else:
-                identity = tuple(row[k] for k in key)
+                def canonical(k):
+                    return Decimal(row[k]) if schema[k] == "decimal" else row[k]
+                identity = tuple(canonical(k) for k in key)
                 if identity in seen:
+                    first_number, first_row = seen[identity]
+                    changed = [k for k in schema if canonical(k) != first_row[k]]
+                    duplicates.append({"row": number, "original": first_number,
+                                       "changed_columns": changed})
                     rejected.append([number, "duplicate"])
                     continue
-                seen.add(identity)
+                seen[identity] = (number, {k: canonical(k) for k in schema})
                 valid.append(row)
     except csv.Error as exc:
         raise ValueError("Malformed CSV") from exc
-    return {"input_rows":len(valid)+len(rejected), "accepted":valid, "rejected":rejected}
+    return {"duplicates": duplicates, "input_rows":len(valid)+len(rejected), "accepted":valid, "rejected":rejected}
+
 
 def main():
     import argparse

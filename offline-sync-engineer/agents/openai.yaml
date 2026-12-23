@@ -1,0 +1,4 @@
+interface:
+  display_name: "Offline Sync Engineer"
+  short_description: "Reconcile concurrent edits without losing deletions"
+  default_prompt: "Use $offline-sync-engineer to help with this task. Make draft edits survive a restart and reconcile two offline edits to the same task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CI Pipeline Engineer"
+  short_description: "Model critical paths and limited CI runner capacity"
+  default_prompt: "Use $ci-pipeline-engineer to help with this task. Shorten pull request checks without removing a required test. Compare two runner counts."

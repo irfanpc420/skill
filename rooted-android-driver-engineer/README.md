@@ -68,4 +68,8 @@ The [offline checker](scripts/driver_check.py) reads uncompressed little-endian 
 
 [Tests](tests/test_toolkit.py) cover packaging, ZIP changes, synthetic ARM64 ELF metadata, shell syntax, simulated settings and a virtual client. A host kernel compile is a separate check. The repository ships source only. There is no universal Android kernel binary. Physical phone and manager behavior require target-specific validation.
 
+## Validate action output against its profile
+
+Run `python3 scripts/profile.py examples/gaming.json --summarize examples/samples.csv` on the [synthetic measurements](examples/samples.csv). Expect one missing frequency and one temperature outside the profile. Replace the input with the action's raw CSV. Use the exact profile revision that generated the action. Check missing counts before comparing minimum, maximum and out-of-range readings. Reject duplicate, incomplete or contradictory rows. Signed current conventions vary by driver. Confirm units and charging direction before interpreting a trend. This analysis never writes to the phone.
+
 [MIT License](LICENSE). The C example is also available under GPL-2.0-only as indicated in its SPDX header.

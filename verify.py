@@ -74,6 +74,52 @@ def suite(skill):
     return match[0]
 
 
+def hub_checks(folder):
+    cmd = PY + [str(ROOT / "hub.py")]
+    items = json.loads(run(folder, cmd + ["list", "--json"]))
+    require([r["name"] for r in items] == [s.name for s in SKILLS], "Incomplete catalog")
+    for row in items:
+        require((ROOT / row["entrypoint"]).is_file(), row["entrypoint"])
+        require("usage:" in run(folder, cmd + ["run", row["name"]]).lower(), row["name"])
+    place = folder / "batch"
+    names = ["android-compose-developer", "android-localization-engineer"]
+    run(folder, cmd + ["install", *names, "--to", str(place)])
+    require(all((place / name / "SKILL.md").is_file() for name in names), "Batch installation")
+    extra = "offline-sync-engineer"
+    result = subprocess.run(cmd + ["install", extra, names[0], "--to", str(place)],
+                            cwd=folder, capture_output=True, timeout=20)
+    require(result.returncode == 2 and not (place / extra).exists(), "Batch conflict")
+    return f"{len(items)} entry points, multi-install and conflict preservation"
+
+
+def native_inputs(folder):
+    cmd = PY + [str(ROOT / "hub.py"), "run"]
+    specs = {
+        "accessibility-engineer": ["html"],
+        "android-localization-engineer": ["base", "translated"],
+        "dependency-review-engineer": ["before", "after"],
+        "offline-sync-engineer": ["base", "local", "remote"],
+        "postgres-query-engineer": ["plan"],
+        "frontend-performance-engineer": ["har"]
+    }
+    for name, keys in specs.items():
+        data = json.loads((ROOT/name/"examples/case.json").read_text(encoding="utf-8"))
+        if name == "frontend-performance-engineer":
+            data = {"har": {"log": data["log"]}}
+        case_path = folder / "local data.json"
+        case_path.write_text(json.dumps(data), encoding="utf-8")
+        output = json.loads(run(folder, cmd + [name, case_path.name]))
+        paths = []
+        for key in keys:
+            value = data[key]
+            path = folder / (key + " input")
+            path.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8-sig")
+            paths.append(path.name)
+        direct = json.loads(run(folder, cmd + [name, "--files", *paths]))
+        require(output == direct, "Inconsistent input modes in " + name)
+    return f"{len(specs)} native file readers agree with their JSON cases"
+
+
 def module_check(folder):
     output = folder / "device"
     run(DRIVER, PY + ["scripts/profile.py", "examples/gaming.json", str(output)])
@@ -90,12 +136,17 @@ def routes(folder):
         cmd.extend(["--chromium", os.environ["SKILL_CHROMIUM"]])
     rows = json.loads(run(WEB, cmd))
     require({r["viewport"] for r in rows} == {"phone", "tablet", "desktop"}, "Missing viewport")
+    cmd = PY + ["hub.py", "run"]
+    a11y = json.loads(run(ROOT, cmd + ["accessibility-engineer", "--files", str(WEB/"examples/form.html")]))
+    require(not a11y["issues"] and a11y["references"] == 2, "Form references")
     for r in rows:
         file = folder / "ui" / (r["viewport"] + ".metrics.json")
         report = json.loads(run(RE, PY + ["scripts/analyze.py", "har", str(file)]))
+        perf = json.loads(run(ROOT, cmd + ["frontend-performance-engineer", "--files", str(file)]))
+        require(perf["buckets"]["total"]["requests"] == r["finished_requests"], "HAR counts")
         require(r["passed"] and report["input"]["facts"]["entries"] == r["finished_requests"]
                 and r["finished_requests"] >= 2, "Incomplete navigation or measurement")
-    return "three rendered journeys and three parsed reports"
+    return "three rendered journeys, accessibility references and two independent HAR readers"
 
 
 def game(folder):
@@ -117,6 +168,8 @@ def main():
         folder = Path(tmp)
         checks = {"structure": structure, **{s.name: (lambda s=s: suite(s)) for s in SKILLS},
                   "demos_and_install": lambda: demos(folder),
+                  "hub_commands": lambda: hub_checks(folder),
+                  "native_inputs": lambda: native_inputs(folder),
                   "profile_to_zip": lambda: module_check(folder),
                   "browser_to_analyzer": lambda: routes(folder),
                   "godot_gameplay": lambda: game(folder)}

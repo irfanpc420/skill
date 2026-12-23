@@ -34,10 +34,20 @@ def run(case):
             raise ValueError("Invalid threshold")
         a, b = sorted([luminance(resolved[fg]), luminance(resolved[bg])])
         ratio = (b+.05)/(a+.05)
-        checks.append(dict(pair=[fg, bg], ratio=round(ratio, 3), passes=ratio >= threshold))
+        alternatives = []
+        if ratio < threshold:
+            background = luminance(resolved[bg])
+            for token, color in sorted(resolved.items()):
+                x, y = sorted([background, luminance(color)])
+                contrast = (y + .05) / (x + .05)
+                if contrast >= threshold:
+                    alternatives.append({"foreground": token, "ratio": round(contrast, 3)})
+        checks.append(dict(pair=[fg, bg], ratio=round(ratio, 3), passes=ratio >= threshold,
+                           alternatives=alternatives))
     css = "\n".join(f"  --{k.replace('_', '-')}: {v};" for k,v in resolved.items())
     kt = "\n".join(f"val token_{k} = Color(0xFF{v[1:]})" for k,v in resolved.items())
     return {"css": ":root {\n" + css + "\n}", "compose": kt, "contrast": checks}
+
 
 def main():
     import argparse

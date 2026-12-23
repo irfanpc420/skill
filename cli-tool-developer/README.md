@@ -17,6 +17,10 @@ python3 -B -m unittest discover -s tests -v
 
 The sample JSON selects rows by exact top-level fields. For real stdin run `python3 scripts/filter_rows.py examples/case.json < records.jsonl`. The streaming CLI caps lines at 1 MiB, emits one compact JSON object per match and exits 1 on a malformed row. Previously emitted rows remain visible. Review the selected fields before sharing output.
 
+## Adapt a stream to the next command
+
+Use `"rename": {"id": "orderId"}` to project selected fields into a downstream schema. Renaming happens after filtering. Both the JSON sample and the streaming command reject duplicate output names before emitting rows. Filters distinguish booleans from numbers inside arrays and objects. Test the pipeline with a malformed final line and discard partial output on a nonzero exit.
+
 ## Install
 
 Copy this entire folder to `~/.agents/skills/cli-tool-developer/` for Codex or your active Hermes profile's `skills/cli-tool-developer/`. Start a fresh session. Keep project work and generated files outside the installed skill.

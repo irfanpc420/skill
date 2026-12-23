@@ -33,3 +33,7 @@ python3 -m unittest discover -s tests -v
 The five synthetic intervals average 29.41 FPS, but two exceed the 33.33 ms budget. One exceeds twice the budget. Replace the CSV with one positive interval per row under `frame_ms`. Use consecutive presentation timestamps converted to milliseconds and differenced first. The tool uses nearest-rank percentiles and strict budget comparisons. Record timestamp precision. Short samples cannot establish sustained performance.
 
 The skill supplies workflows and tools. Install the selected engine and its Android toolchain separately for actual builds.
+
+## Locate sustained stutter
+
+Keep frames in capture order. Open the CPU and GPU tracks at `first_frame_of_streak` (one-based, earliest tie) and inspect the next `longest_streak` frames. Compare the same route and thermal state after a single change. `excess_ms` sums positive overruns, so faster frames cannot cancel stutters. This metric cannot identify the bottleneck or count dropped display refreshes.

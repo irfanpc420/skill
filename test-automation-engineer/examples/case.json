@@ -23,5 +23,13 @@
       "browser": "Firefox",
       "device": "phone"
     }
+  ],
+  "pinned": [
+    {
+      "browser": "Chromium",
+      "device": "phone",
+      "network": "offline",
+      "language": "bn"
+    }
   ]
 }

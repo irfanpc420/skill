@@ -1,0 +1,5 @@
+{
+  "transport": "adb",
+  "ro.boot.slot_suffix": "_a",
+  "ro.boot.flash.locked": "1"
+}

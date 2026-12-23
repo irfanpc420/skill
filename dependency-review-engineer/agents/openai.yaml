@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Review Engineer"
+  short_description: "Review npm lockfiles without installing dependencies"
+  default_prompt: "Use $dependency-review-engineer to help with this task. Explain a lockfile change, identify version duplication and test the smallest upgrade."

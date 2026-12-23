@@ -68,4 +68,8 @@ Use trusted, authorized files and an isolated environment with resource limits f
 - “Compare our two APKs and separate size changes due to ABI packaging from DEX growth.”
 - “Our WebView says a draft was saved but it disappears on rotation. Design a local test that separates persistence from UI restoration.”
 
+## Explain native library growth
+
+For authorized builds, compare `native_packed_by_abi` within the lib group. A universal build replacing one ABI with another can have zero net growth while device coverage changes. Recheck equivalent splits and build variants. The ABI histogram is a subset of the packed totals. Count it once. Unrecognized native directories are grouped under other to keep names private.
+
 [MIT License](LICENSE)

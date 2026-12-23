@@ -48,3 +48,7 @@ For competing writes, exercise [the transaction lab](examples/reservations.py), 
 Run project checks and exercise the main flow in a browser when available. For local pages, [the optional browser check](scripts/check_page.py) can flag overflow, missing document metadata, broken loaded images and uncaught exceptions. See [setup and limits](README.md#optional-browser-check). Inspect the actual visual result and test interactions separately.
 
 Report the delivered behavior, where to find it, how to run it, tests performed and unresolved risks. Distinguish a local build from a deployed site. For reviews, lead with reproducible issues ordered by impact and include file locations. If a check was unavailable, identify the missing evidence.
+
+## Verify the form contract
+
+Use Playwright 1.44+ for `["accessible_name", "#name", "Display name"]`. Assert `value` after reload and `enabled`, `disabled` or `checked` at the action boundary. For disappearing alerts, verify visibility before `hidden` because a missing element can satisfy the latter. Confirm keyboard focus separately. Run the same journey at all three widths and inspect every failed step before updating screenshots.

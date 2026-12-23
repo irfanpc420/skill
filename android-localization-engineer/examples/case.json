@@ -1,0 +1,4 @@
+{
+  "base": "<resources><string name=\"receipt\">%1$s paid %2$d</string><plurals name=\"items\"><item quantity=\"other\">%1$d items</item></plurals></resources>",
+  "translated": "<resources><string name=\"receipt\">%2$s for %1$s</string><plurals name=\"items\"><item quantity=\"other\">%1$d units</item></plurals></resources>"
+}

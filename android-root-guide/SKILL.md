@@ -44,3 +44,7 @@ Start with what is known and the next decision. Show commands for the actual hos
 **Example** — “My OnePlus 11 lost root after an update. I still have my patched file.”
 
 > Keep that file separate. It belongs to the previous build. With Android running and USB debugging authorized, run `adb shell getprop ro.build.display.id` on the computer. Send the build and the manager you used. If ADB reports `unauthorized`, approve only your own computer before continuing.
+
+## Reconcile ADB and bootloader reports offline
+
+Try `python3 scripts/preflight.py --compare examples/adb.json examples/fastboot.json` on the two synthetic fixtures. Change the slot in a private copy to reproduce a conflict. For real checks use two saved UTF-8 reports from the same A/B phone with no intervening update. This reads files only. Recheck the active slot and lock state if they conflict or a value is missing. Fastbootd is a distinct userspace mode. An unsupported slot stays unknown. Even `consistent_only` does not establish device identity, stock firmware, unlock permission or relock safety.

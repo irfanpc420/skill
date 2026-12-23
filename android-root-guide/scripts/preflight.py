@@ -66,10 +66,41 @@ def collect(mode, execute=run):
     return report
 
 
+def compare_modes(adb, fastboot):
+    """Reconcile two reports captured by the same operator on one A/B device."""
+    if adb.get("transport") != "adb" or fastboot.get("transport") != "fastboot":
+        raise ValueError("Supply ADB first and Fastboot second")
+    checks = {}
+    for name, left, right, mapping in (
+        ("slot", "ro.boot.slot_suffix", "current-slot", {"_a": "a", "_b": "b"}),
+        ("lock", "ro.boot.flash.locked", "unlocked", {"0": "yes", "1": "no"}),
+    ):
+        a, b = adb.get(left), fastboot.get(right)
+        if a not in mapping or b not in mapping.values():
+            checks[name] = "unknown"
+        else:
+            checks[name] = "consistent" if mapping[a] == b else "conflict"
+    checks["mode"] = {"yes": "fastbootd", "no": "bootloader"}.get(
+        fastboot.get("is-userspace"), "unknown")
+    return {"observations": checks, "identity_verified": False,
+            "result": "consistent_only" if checks == {
+                "slot": "consistent", "lock": "consistent", "mode": "bootloader"} else "hold"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("adb", "fastboot"), default="adb")
+    parser.add_argument("--compare", nargs=2, type=argparse.FileType("r", encoding="utf-8-sig"),
+                        metavar=("ADB_JSON", "FASTBOOT_JSON"))
     args = parser.parse_args()
+    if args.compare:
+        try:
+            reports = [json.load(stream) for stream in args.compare]
+            summary = compare_modes(*reports)
+        except (ValueError, AttributeError, TypeError, OSError):
+            parser.error("Check local ADB and Fastboot reports")
+        print(json.dumps(summary, indent=2))
+        return int(summary["result"] == "hold")
     try:
         report = collect(args.mode)
     except ProbeError as error:

@@ -1,0 +1,33 @@
+{
+  "runners": 2,
+  "jobs": {
+    "build": {
+      "seconds": 40,
+      "needs": []
+    },
+    "unit": {
+      "seconds": 70,
+      "needs": [
+        "build"
+      ]
+    },
+    "lint": {
+      "seconds": 45,
+      "needs": []
+    },
+    "browser": {
+      "seconds": 80,
+      "needs": [
+        "build"
+      ]
+    },
+    "publish": {
+      "seconds": 10,
+      "needs": [
+        "unit",
+        "browser",
+        "lint"
+      ]
+    }
+  }
+}

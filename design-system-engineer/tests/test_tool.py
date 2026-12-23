@@ -21,3 +21,11 @@ class WorkflowTests(unittest.TestCase):
 
     def test_ratio(self):
         self.assertAlmostEqual(tool.luminance("#FFFFFF"), 1)
+
+    def test_existing_alternative(self):
+        result = tool.run(self.case)["contrast"][1]
+        self.assertEqual([a["foreground"] for a in result["alternatives"]], ["ink"])
+
+    def test_no_passing_option(self):
+        self.case["pairs"] = [["accent", "surface", 21]]
+        self.assertEqual(tool.run(self.case)["contrast"][0]["alternatives"], [])

@@ -25,15 +25,23 @@ def run(case):
     uncovered = set().union(*(pairs for _, pairs in candidates))
     total = len(uncovered)
     chosen = []
+    for row in case.get("pinned", []):
+        if not isinstance(row, dict) or row in chosen or row not in [c[0] for c in candidates]:
+            raise ValueError("Pinned cases must be unique, complete and feasible")
+        selected = {key: row[key] for key in keys}
+        chosen.append(selected)
+        uncovered.difference_update(combinations(selected.items(), 2))
+    initial = len(chosen)
     if len(keys) == 2:
-        chosen = [row for row, _ in candidates]
+        chosen.extend(row for row, pair in candidates if pair & uncovered)
     else:
         while uncovered:
             row, pairs = max(candidates, key=lambda x: len(x[1] & uncovered))
             chosen.append(row)
             uncovered.difference_update(pairs)
     absent = [[k, v] for k in keys for v in axes[k] if not any(row[k] == v for row in chosen)]
-    return {"feasible": len(candidates), "pairs": total, "unused_levels": absent, "cases": chosen}
+    return {"pinned_count": initial, "feasible": len(candidates), "pairs": total, "unused_levels": absent, "cases": chosen}
+
 
 def main():
     import argparse

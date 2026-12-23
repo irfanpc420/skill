@@ -1,0 +1,24 @@
+{
+  "before": {
+    "lockfileVersion": 3,
+    "packages": {
+      "": {},
+      "node_modules/widget": {
+        "version": "1.0.0"
+      }
+    }
+  },
+  "after": {
+    "lockfileVersion": 3,
+    "packages": {
+      "": {},
+      "node_modules/widget": {
+        "version": "2.0.0",
+        "hasInstallScript": true
+      },
+      "node_modules/ui/node_modules/widget": {
+        "version": "1.0.0"
+      }
+    }
+  }
+}

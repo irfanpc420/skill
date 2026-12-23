@@ -69,13 +69,56 @@ def render(spec):
     return props, "\n".join(lines) + "\n"
 
 
+def summarize(spec, stream):
+    """Validate captured rows against the exact reviewed profile."""
+    import csv
+    render(spec)
+    reader = csv.reader(stream, strict=True)
+    if next(reader, []) != ["sample", "metric", "value", "status"]:
+        raise ValueError("Expected action output header")
+    values = {key: [] for key in spec["metrics"]}
+    outliers = dict.fromkeys(values, 0)
+    seen = set()
+    for index, key, raw, status in reader:
+        if key not in values or not index.isascii() or not index.isdecimal():
+            raise ValueError("Unknown metric or sample")
+        sample = number(int(index), 1, spec["samples"])
+        if (sample, key) in seen:
+            raise ValueError("Duplicate measurement")
+        seen.add((sample, key))
+        if (raw, status) == ("unknown", "missing"):
+            continue
+        if not re.fullmatch("-?[0-9]+", raw):
+            raise ValueError("Invalid measurement")
+        value = number(int(raw), *SOURCES[key][1:])
+        lo, hi = spec["metrics"][key]
+        outside = not lo <= value <= hi
+        if status != ("outside" if outside else "ok"):
+            raise ValueError("Status disagrees with profile")
+        values[key].append(value)
+        outliers[key] += outside
+    if len(seen) != spec["samples"] * len(values):
+        raise ValueError("Truncated sample series")
+    return {key: dict(minimum=min(v, default=None), maximum=max(v, default=None),
+                      missing=spec["samples"]-len(v), outside=outliers[key])
+            for key, v in values.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("spec", type=Path)
-    parser.add_argument("out", type=Path, help="New project folder")
+    import csv
+    parser.add_argument("out", type=Path, nargs="?", help="New project folder")
+    parser.add_argument("--summarize", type=Path, help="Check an existing CSV instead of building")
     args = parser.parse_args()
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        if bool(args.summarize) == bool(args.out):
+            parser.error("Choose either an output folder or --summarize CSV")
+        if args.summarize:
+            with args.summarize.open(encoding="utf-8-sig", newline="") as stream:
+                print(json.dumps(summarize(spec, stream), indent=2))
+            return
         props, action = render(spec)
         payload = archive(props, action)
         args.out.mkdir(parents=True, exist_ok=False)
@@ -86,7 +129,7 @@ def main():
         target.write_bytes(payload)
         verify(target, payload)
         print(target, hashlib.sha256(payload).hexdigest())
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, csv.Error) as exc:
         parser.error(str(exc))
 
 

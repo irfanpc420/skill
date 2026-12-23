@@ -21,6 +21,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 Supply a named state list, initial state, transitions [source,event,destination] and a replay trace. The tool emits pure Kotlin and identifies unreachable states and ignored events. Repeated events that must trigger side effects need explicit effect handling. Integrate the reducer with the project's Kotlin package and compile in Gradle before claiming Android support.
 
+## Turn missing transitions into regression tests
+
+Use `uncovered_transitions[].trace` to generate one test per missing reachable edge. Each sequence starts from the initial state and takes a shortest path to the source. Assert each destination and count emitted effects separately. For the example, Load → Success → Refresh must return to Loading with exactly one new request. Verify that a late response from the earlier request cannot replace the refreshed data.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

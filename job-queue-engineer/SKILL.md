@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 Each event is [second, action, key, generation]. A claim increments generation. A completion at or after the deadline is stale. The deterministic model simulates one queue with immediate lease expiry recovery and exponential delay after explicit failures. It has no persistent storage or external side effects.
 
+## Find jobs stranded after worker loss
+
+Pass an optional integer `as_of` at or after the last event. Compare `backlog` at that instant with the last recorded state of each job. Expired leases become ready or dead even when a worker never reports again. Inspect delayed jobs separately before adding workers. Verify that a late acknowledgement cannot commit a second business effect against the actual storage layer.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 Each event is [operation, duration_ms, HTTP status]. Supply eligible events only. An event is bad if status is 5xx or duration exceeds the target. A dual failure counts once. The burn multiple divides the observed bad rate by the allowed rate for this sample. It cannot estimate remaining monthly budget without the full SLO window.
 
+## Translate burn into a request count
+
+Use `remaining_bad` for the observed window. A negative count is the excess number of bad requests. Zero can still meet the objective. Compare each operation's p99 and the total with the same filters and window. A short sample cannot predict the full monthly budget. Recalculate with complete traffic before changing an alert.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

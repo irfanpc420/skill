@@ -24,3 +24,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(p.returncode,1)
         self.assertEqual(json.loads(p.stdout)["id"],"O1")
         self.assertIn("row 2",p.stderr)
+
+    def test_aliases(self):
+        self.case["rename"] = {"id": "orderId"}
+        self.assertEqual(tool.run(self.case)[0]["orderId"], "O1")
+        self.case["rename"]["id"] = "amount"
+        with self.assertRaises(ValueError):
+            tool.run(self.case)
+
+    def test_nested_boolean_is_not_integer(self):
+        spec = {"where": {"v": [{"ok": True}]}, "select": ["v"]}
+        self.assertIsNone(tool.transform(spec, {"v": [{"ok": 1}]}))

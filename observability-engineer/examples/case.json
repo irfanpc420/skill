@@ -1,0 +1,25 @@
+{
+  "spans": [
+    {
+      "id": "r",
+      "parent": null,
+      "name": "checkout",
+      "start": 0,
+      "end": 100
+    },
+    {
+      "id": "d",
+      "parent": "r",
+      "name": "db",
+      "start": 5,
+      "end": 75
+    },
+    {
+      "id": "c",
+      "parent": "r",
+      "name": "cache",
+      "start": 45,
+      "end": 95
+    }
+  ]
+}

@@ -69,4 +69,8 @@ These are viewport checks in Chromium. They do not establish accessibility compl
 
 Run `python3 -m unittest discover -s tests -v` in this folder with Playwright, Chromium and Pillow installed. Set `SKILL_CHROMIUM` to use a compatible system Chromium. The suite uses loopback HTTP, in-memory browser responses, generated images and temporary SQLite databases.
 
+## Verify the form contract
+
+Use Playwright 1.44+ for `["accessible_name", "#name", "Display name"]`. Assert `value` after reload and `enabled`, `disabled` or `checked` at the action boundary. For disappearing alerts, verify visibility before `hidden` because a missing element can satisfy the latter. Confirm keyboard focus separately. Run the same journey at all three widths and inspect every failed step before updating screenshots.
+
 [MIT License](LICENSE)

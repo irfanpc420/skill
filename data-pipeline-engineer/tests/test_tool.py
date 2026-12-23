@@ -21,3 +21,12 @@ class WorkflowTests(unittest.TestCase):
     def test_calendar(self):
         with self.assertRaises(ValueError):
             tool.convert("2025-02-29", "date")
+
+    def test_conflicting_duplicate(self):
+        item, = tool.run(self.case)["duplicates"]
+        self.assertEqual(item, {"original": 2, "row": 3, "changed_columns": ["qty", "price"]})
+
+    def test_normalized_decimal_key(self):
+        case = {"schema": {"n": "decimal"}, "key": ["n"], "csv": "n\n1.0\n1.00"}
+        self.assertEqual(tool.run(case)["duplicates"][0]["changed_columns"], [])
+        self.assertEqual(tool.run(case)["accepted"], [{"n": "1.0"}])

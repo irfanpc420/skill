@@ -20,6 +20,10 @@ From this skill directory run `python3 scripts/tool.py examples/case.json`. Insp
 
 Provide two OpenAPI 3 documents as `before` and `after`. The tool checks removed operations and responses, required JSON request fields, top-level input types and parameter changes. The sample introduces a required currency. References and complex schema changes require review. An empty finding list is not proof of compatibility.
 
+## Protect callers using inherited parameters
+
+Compare inline path and operation parameters by location and name. The checker handles operation overrides, header casing and enum removals. Resolve references locally before comparing. A new required query flag or a removed enum value needs a caller fixture that passed against the previous service. Replay that request against the candidate and preserve a transition period for old clients. Treat review findings separately from confirmed breaks.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

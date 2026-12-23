@@ -39,3 +39,7 @@ In Hermes, load linked files with `skill_view(name="rooted-android-driver-engine
 ## Finish
 
 Run [the toolkit tests](tests/test_toolkit.py) and project-specific checks. For action modules verify the ZIP and list its entries. For a kernel object record its architecture, release, KMI evidence, build log and signing status. Report the exact supported scope, artifacts, installation steps, undo steps, and separate host, emulator and physical-device results. Never claim phone compatibility from packaging success.
+
+## Validate action output against its profile
+
+Run `python3 scripts/profile.py examples/gaming.json --summarize examples/samples.csv` on the [synthetic measurements](examples/samples.csv). Expect one missing frequency and one temperature outside the profile. Replace the input with the action's raw CSV. Use the exact profile revision that generated the action. Check missing counts before comparing minimum, maximum and out-of-range readings. Reject duplicate, incomplete or contradictory rows. Signed current conventions vary by driver. Confirm units and charging direction before interpreting a trend. This analysis never writes to the phone.

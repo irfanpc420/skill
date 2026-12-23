@@ -2,6 +2,19 @@
 METHODS = {"get", "post", "put", "patch", "delete", "head", "options", "trace"}
 
 
+def parameters(path, op):
+    # Operation parameters override path-level parameters by (in, name).
+    result = {}
+    for param in path.get("parameters", []) + op.get("parameters", []):
+        if "$ref" in param:
+            continue
+        name = param["name"]
+        if param["in"] == "header":
+            name = name.lower()
+        result[param["in"], name] = param
+    return result
+
+
 def run(case):
     before, after = case["before"], case["after"]
     findings = []
@@ -22,6 +35,15 @@ def run(case):
                 findings.append([level, label, detail])
             if any(x.get("parameters") != y.get("parameters") for x, y in ((path, new_path), (old, new))):
                 issue("parameters changed")
+                previous = parameters(path, old)
+                for key, param in sorted(parameters(new_path, new).items()):
+                    prior = previous.get(key, {})
+                    if param.get("required") and not prior.get("required"):
+                        issue("new required parameter: " + " ".join(key), "break")
+                    old_values = prior.get("schema", {}).get("enum")
+                    allowed = param.get("schema", {}).get("enum")
+                    if old_values and allowed and any(v not in allowed for v in old_values):
+                        issue("narrower parameter enum: " + " ".join(key), "break")
             if old.get("security", before.get("security")) != new.get("security", after.get("security")):
                 issue("authorization changed")
             for status, response in old["responses"].items():
@@ -47,6 +69,7 @@ def run(case):
                     issue("input type changed: " + key)
             issue("review changed request schema and media types")
     return {"findings": findings, "breaking": sum(f[0] == "break" for f in findings)}
+
 
 def main():
     import argparse

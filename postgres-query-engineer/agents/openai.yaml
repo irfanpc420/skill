@@ -1,0 +1,4 @@
+interface:
+  display_name: "PostgreSQL Query Engineer"
+  short_description: "Inspect PostgreSQL plans for costly estimation errors"
+  default_prompt: "Use $postgres-query-engineer to help with this task. Find where the orders plan underestimates rows and verify the revised query returns the same IDs."

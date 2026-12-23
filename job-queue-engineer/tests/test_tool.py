@@ -20,3 +20,15 @@ class WorkflowTests(unittest.TestCase):
     def test_backoff(self):
         self.case["events"] = self.case["events"][:2] + [[1,"fail","invoice",1],[1,"claim","invoice",0],[2,"claim","invoice",0]]
         self.assertEqual([x[2] for x in tool.run(self.case)["trace"]][-3:], ["deferred","ignored","claimed"])
+
+    def test_idle_key_expiry(self):
+        self.case["events"] = self.case["events"][:2] + [[5, "enqueue", "other", 0]]
+        report = tool.run(self.case)
+        self.assertEqual(report["backlog"]["ready"], ["invoice", "other"])
+        self.assertEqual(report["jobs_at_last_event_per_key"]["invoice"]["state"], "leased")
+
+    def test_dead_at_horizon(self):
+        self.case.update(events=self.case["events"][:2], attempts=1, as_of=5)
+        self.assertEqual(tool.run(self.case)["backlog"]["dead"], ["invoice"])
+        with self.assertRaises(ValueError):
+            tool.run(dict(self.case, as_of=-1))

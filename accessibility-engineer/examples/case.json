@@ -1,0 +1,3 @@
+{
+  "html": "<main><label for=\"contact\">Email</label>\n<input id=\"mail\" aria-describedby=\"hint error\">\n<p id=\"hint\">Work email</p>\n<img src=\"logo.svg\" alt=\"\">\n</main>"
+}

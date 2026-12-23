@@ -33,3 +33,20 @@ class ProfileTests(unittest.TestCase):
                         {"metrics": {"any_file": [0, 1]}}, {"metrics": {"battery_pct": [60, 40]}}):
             with self.assertRaises(ValueError):
                 render({**self.spec, **invalid})
+
+    def test_signed_and_missing_values(self):
+        from scripts.profile import summarize
+        import io
+        self.spec.update(samples=2, metrics={"current_ua": [-50, 50]})
+        data = "sample,metric,value,status\n1,current_ua,-100,outside\n2,current_ua,unknown,missing"
+        self.assertEqual(summarize(self.spec, io.StringIO(data))["current_ua"],
+                         dict(minimum=-100, maximum=-100, missing=1, outside=1))
+
+    def test_corrupt_samples(self):
+        from scripts.profile import summarize
+        import io
+        self.spec.update(metrics={"battery_pct": [20, 100]})
+        line = "1,battery_pct,10,outside\n"
+        for rows in ("", line * 2, "1,battery_pct,10,ok"):
+            with self.assertRaises(ValueError):
+                summarize(self.spec, io.StringIO("sample,metric,value,status\n" + rows))

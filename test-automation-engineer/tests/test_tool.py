@@ -27,3 +27,14 @@ class WorkflowTests(unittest.TestCase):
         self.case["exclude"] = [{"os":"iOS"}]
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_pin_failed_device(self):
+        row = dict(browser="Chromium", network="offline", device="phone", language="bn")
+        result = tool.run(dict(self.case, pinned=[row]))
+        self.assertEqual(result["cases"][0], row)
+        self.assertEqual(result["cases"].count(row), 1)
+
+    def test_excluded_pin(self):
+        row = dict(browser="Firefox", network="offline", device="phone", language="bn")
+        with self.assertRaises(ValueError):
+            tool.run(dict(self.case, pinned=[row]))

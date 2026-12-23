@@ -1,0 +1,6 @@
+{
+  "transport": "fastboot",
+  "current-slot": "a",
+  "unlocked": "no",
+  "is-userspace": "no"
+}

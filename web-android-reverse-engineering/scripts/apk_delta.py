@@ -20,6 +20,8 @@ def compare(before, after, show_paths=False):
     a, b = index(before), index(after)
     delta = Counter()
     changes = []
+    native = Counter()
+    abis = {"arm64-v8a", "armeabi-v7a", "x86", "x86_64", "riscv64"}
     for path in sorted(a.keys() | b.keys()):
         x, y = a.get(path), b.get(path)
         if x and y and (x.CRC, x.file_size, x.compress_size, x.compress_type) == (
@@ -36,13 +38,16 @@ def compare(before, after, show_paths=False):
         packed = (y.compress_size if y else 0) - (x.compress_size if x else 0)
         raw = (y.file_size if y else 0) - (x.file_size if x else 0)
         delta[group] += packed
+        if group == "lib" and path.endswith(".so"):
+            name = path.split("/")[1]
+            native[name if name in abis else "other"] += packed
         row = {"group": group, "packed_delta": packed, "raw_delta": raw,
                "state": "added" if not x else "removed" if not y else "changed"}
         if show_paths:
             row["entry"] = path
         changes.append(row)
     total = after.stat().st_size - before.stat().st_size
-    return {"apk_delta": total, "packed_by_group": dict(delta),
+    return {"native_packed_by_abi": dict(native), "apk_delta": total, "packed_by_group": dict(delta),
             "container_delta": total - sum(delta.values()), "changed_entries": len(changes),
             "largest": sorted(changes, key=lambda r: -abs(r["packed_delta"]))[:15]}
 

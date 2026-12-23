@@ -61,3 +61,16 @@ class ReportTests(unittest.TestCase):
                 with self.assertRaises(probe.ProbeError) as result:
                     probe.run("adb", "-s", "PRIVATE", "shell", "uname", "-r")
                 self.assertNotIn("PRIVATE", str(result.exception))
+
+    def test_consistent_only(self):
+        adb = {"transport": "adb", "ro.boot.slot_suffix": "_b", "ro.boot.flash.locked": "1"}
+        fb = {"transport": "fastboot", "current-slot": "b", "unlocked": "no", "is-userspace": "no"}
+        report = probe.compare_modes(adb, fb)
+        self.assertEqual(report["result"], "consistent_only")
+        self.assertFalse(report["identity_verified"])
+
+    def test_stop_on_conflict_or_missing(self):
+        adb = {"transport": "adb", "ro.boot.slot_suffix": "_a", "ro.boot.flash.locked": "0"}
+        fb = {"transport": "fastboot", "current-slot": "a", "unlocked": "yes", "is-userspace": "no"}
+        for change in ({"current-slot": "b"}, {"unlocked": None}, {"is-userspace": "yes"}):
+            self.assertEqual(probe.compare_modes(adb, {**fb, **change})["result"], "hold")

@@ -21,3 +21,14 @@ class WorkflowTests(unittest.TestCase):
         self.case["up"] = "ATTACH ':memory:' AS extra;"
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_write_isolated(self):
+        probe = ["INSERT INTO notes(title) VALUES(?)", ["New"], [["SELECT sum(pinned) FROM notes", 0]]]
+        self.case["write_probes"] = [probe, probe]
+        self.assertEqual(tool.run(self.case)["probes_per_run"], 2)
+
+    def test_new_client_invariant(self):
+        self.case["write_probes"] = [["UPDATE notes SET pinned=1", [],
+                                      [["SELECT sum(pinned) FROM notes", 0]]]]
+        with self.assertRaisesRegex(ValueError, "Invariant"):
+            tool.run(self.case)

@@ -1,0 +1,34 @@
+{
+  "log": {
+    "entries": [
+      {
+        "response": {
+          "bodySize": 2500,
+          "content": {
+            "mimeType": "text/html"
+          }
+        }
+      },
+      {
+        "response": {
+          "bodySize": 98000,
+          "content": {
+            "mimeType": "application/javascript; charset=utf-8"
+          }
+        }
+      },
+      {
+        "response": {
+          "bodySize": -1,
+          "content": {
+            "mimeType": "image/png"
+          }
+        }
+      }
+    ]
+  },
+  "budgets": {
+    "total": 120000,
+    "script": 90000
+  }
+}

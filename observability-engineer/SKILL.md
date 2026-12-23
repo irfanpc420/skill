@@ -1,0 +1,28 @@
+---
+name: observability-engineer
+description: "Instrument services and analyze local request traces. Use to isolate uncovered latency, overlapping child spans and missing parent relationships."
+---
+
+# Observability Engineer
+
+## Implement and verify
+
+1. Select one slow request and a comparable healthy request in the same release. Inspect how trace context crosses HTTP, jobs and database calls. Record the sampling rule and missing spans before inferring a bottleneck.
+
+2. Project a single trace into bounded operation names and synthetic span IDs. Normalize timestamps to milliseconds relative to a common origin. Never use user identifiers as metric labels. Mark asynchronous links separately from synchronous parent relationships.
+
+3. Merge overlapping direct-child intervals before subtracting them. Compare the uncovered interval with application timers, pool wait and scheduling. Clipped children can mean clock skew or work continuing after the request.
+
+4. Add spans at the unmeasured boundary and propagate context through the actual framework. Check success, cancellation, retries and exceptions. Make sure cleanup runs even on failure and logging excludes payloads.
+
+5. Replay under consistent sampling and concurrency, then measure overhead and p95 change. Confirm trace export failures do not block user requests. Remove temporary high-volume diagnostics after verification.
+
+## Local analysis
+
+From this skill folder, run `python3 scripts/tool.py examples/case.json` to see the [sample](examples/case.json). Inspect the [source](scripts/tool.py) and [tests](tests/test_tool.py) when adapting the check.
+
+Use spans with id, parent (null for root), name, start and end in milliseconds. The example contains two overlapping calls totalling 120 ms inside a 100 ms request. Coverage is 90 ms. Uncovered time can include uninstrumented waits. A trace with missing parents is partial. The tool does not compute CPU time or a distributed critical path.
+
+## Delivery
+
+Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.

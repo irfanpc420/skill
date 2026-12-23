@@ -37,3 +37,23 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             lookup({"version":3, "sections":[{"offset":{"line":0, "column":0},
                    "url":"https://example.invalid"}]}, 1, 0)
+
+    def test_native_budget(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / "a", Path(d) / "b"
+            for path, abi in [(a, "x86"), (b, "arm64-v8a")]:
+                with ZipFile(path, "w") as z:
+                    z.writestr("AndroidManifest.xml", b"x")
+                    z.writestr(f"lib/{abi}/libsample.so", b"body")
+            delta = compare(a, b)["native_packed_by_abi"]
+            self.assertEqual(delta, {"x86": -4, "arm64-v8a": 4})
+
+    def test_custom_directory_privacy(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / "a", Path(d) / "b"
+            for path in (a, b):
+                with ZipFile(path, "w") as z:
+                    z.writestr("AndroidManifest.xml", b"x")
+                    if path == b:
+                        z.writestr("lib/private/libsample.so", b"abc")
+            self.assertNotIn("private", str(compare(a, b)))
