@@ -1,5 +1,6 @@
 """Find, try and install individual developer skills from a trusted local checkout."""
 import argparse
+import filecmp
 import json
 from pathlib import Path
 import shutil
@@ -35,6 +36,51 @@ def catalog():
     return result
 
 
+IGNORE = shutil.ignore_patterns(".git", ".godot", "__pycache__", "*.pyc", ".venv",
+                                ".env", ".env.*", ".DS_Store")
+
+
+def packs(names):
+    groups = json.loads((ROOT / "packs.json").read_text(encoding="utf-8"))
+    for key, members in groups.items():
+        if (not isinstance(members, list) or not members or len(set(members)) != len(members)
+                or set(members) - names.keys()):
+            raise ValueError(f"Check pack {key}")
+    return groups
+
+
+def inventory(folder):
+    files = {}
+    for item in folder.iterdir():
+        if IGNORE(folder, [item.name]):
+            continue
+        if item.is_symlink():
+            raise ValueError("Refusing to follow a link")
+        if item.is_dir():
+            for rel, child in inventory(item).items():
+                files[Path(item.name) / rel] = child
+        elif item.is_file():
+            files[Path(item.name)] = item
+        else:
+            raise ValueError("Unexpected special file")
+    return files
+
+
+def status(source, directory):
+    target = directory.expanduser() / source.name
+    if target.is_symlink():
+        raise ValueError("Refusing to follow a linked installation")
+    if not target.exists():
+        return {"name": source.name, "state": "missing"}
+    expected, actual = inventory(source), inventory(target)
+    changed = [p for p in expected.keys() & actual.keys()
+               if not filecmp.cmp(expected[p], actual[p], shallow=False)]
+    missing = expected.keys() - actual.keys()
+    extra = actual.keys() - expected.keys()
+    return dict(name=source.name, state="different" if changed or missing or extra else "current",
+                changed=len(changed), missing=len(missing), extra=len(extra))
+
+
 def destination(source, directory):
     target = directory.expanduser().resolve() / source.name
     if target.is_relative_to(source.resolve()):
@@ -49,8 +95,7 @@ def destination(source, directory):
 def install(source, directory):
     target = destination(source, directory)
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(source, target, ignore=shutil.ignore_patterns(
-        ".git", ".godot", "__pycache__", "*.pyc", ".venv", ".env", ".env.*"))
+    shutil.copytree(source, target, ignore=IGNORE)
     return target
 
 
@@ -64,12 +109,22 @@ def main():
     runner = commands.add_parser("run", help="Run a packaged tool on your own files")
     runner.add_argument("skill", choices=names)
     runner.add_argument("args", nargs=argparse.REMAINDER, help="Arguments for the skill tool")
-    for action in ("test", "install", "demo"):
+    groups = packs(names)
+    commands.add_parser("packs", help="Show task-based groups")
+    for action in ("test", "demo"):
+        commands.add_parser(action).add_argument("skill", choices=names)
+    for action in ("install", "status"):
         sub = commands.add_parser(action)
-        sub.add_argument("skill", choices=names, nargs="+" if action == "install" else None)
+        sub.add_argument("skill", nargs="*", help="Skill names")
+        sub.add_argument("--pack", action="append", choices=groups, default=[])
+        sub.add_argument("--to", type=Path, required=True, help="Parent skills folder")
         if action == "install":
-            sub.add_argument("--to", type=Path, required=True, help="Parent skills folder")
+            sub.add_argument("--dry-run", action="store_true", help="Check paths without copying")
     args = parser.parse_args()
+    if args.action == "packs":
+        for key, members in groups.items():
+            print(f"{key:<12} {' '.join(members)}")
+        return 0
     if args.action == "list":
         rows = [{"name": name, "description": desc,
                  "entrypoint": entrypoint(ROOT / name).relative_to(ROOT).as_posix()}
@@ -81,14 +136,23 @@ def main():
             for row in rows:
                 print(f"{row['name']:<34} {row['description']}")
         return 0
-    if args.action == "install":
+    if args.action in ("install", "status"):
+        wanted = args.skill + [name for key in args.pack for name in groups[key]]
+        if not wanted and args.action == "status":
+            wanted = list(names)
+        if not wanted or set(wanted) - names.keys():
+            parser.error("Specify known skills or --pack NAME")
         try:
-            selected = [ROOT / name for name in dict.fromkeys(args.skill)]
+            selected = [ROOT / name for name in dict.fromkeys(wanted)]
+            if args.action == "status":
+                rows = [status(source, args.to) for source in selected]
+                print(json.dumps(rows, indent=2))
+                return int(any(row["state"] != "current" for row in rows))
             # Check every known conflict before copying the first folder.
             for source in selected:
                 destination(source, args.to)
             for source in selected:
-                print(install(source, args.to))
+                print(destination(source, args.to) if args.dry_run else install(source, args.to))
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
         return 0

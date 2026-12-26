@@ -1,6 +1,7 @@
 """Exercise a local UI contract and compare final viewport images."""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ else:
 SIZES = {"phone": (360, 800), "tablet": (768, 1024), "desktop": (1440, 900)}
 OPS = {"click": 1, "fill": 2, "press": 2, "text": 2, "focus": 1,
        "visible": 1, "count": 2, "reload": 0, "check": 1, "value": 2, "accessible_name": 2,
-       "disabled": 1, "enabled": 1, "hidden": 1, "checked": 1}
+       "disabled": 1, "enabled": 1, "hidden": 1, "checked": 1, "select": 2, "unchecked": 1, "uncheck": 1}
 
 
 def validate(spec):
@@ -62,7 +63,12 @@ def perform(page, step):
         expect(element).to_be_focused()
     elif op == "count":
         expect(element).to_have_count(args[1])
-    elif op in ("click", "fill", "press", "check"):
+    elif op == "unchecked":
+        expect(element).not_to_be_checked()
+    elif op == "select":
+        element.select_option(value=args[1])
+        expect(element).to_have_value(args[1])
+    elif op in ("click", "fill", "press", "check", "uncheck"):
         getattr(element, op)(*args[1:])
 
 
@@ -158,7 +164,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--tolerance", type=float, default=0.001)
-    parser.add_argument("--chromium")
+    parser.add_argument("--chromium", default=os.getenv("SKILL_CHROMIUM"))
+    parser.add_argument("--headed", action="store_true", help="Show Chromium during replay")
     parser.add_argument("--metrics", action="store_true", help="Write minimal HAR-shaped metrics")
     args = parser.parse_args()
     if not 0 <= args.tolerance <= 1:
@@ -173,7 +180,7 @@ def main():
         validate(spec)
         args.out.mkdir(parents=True, exist_ok=False)
         with sync_playwright() as engine:
-            browser = engine.chromium.launch(executable_path=args.chromium)
+            browser = engine.chromium.launch(executable_path=args.chromium, headless=not args.headed)
             results = [exercise(browser, args, spec, name) for name in SIZES]
             browser.close()
         report = json.dumps(results, indent=2)

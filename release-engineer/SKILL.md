@@ -24,6 +24,10 @@ The sample creates an in-memory ZIP from UTF-8 text. For files use `python3 scri
 
 The builder rejects Windows device names, trailing spaces or dots, normalized case collisions and file versus directory conflicts. If two names collapse, rename the source asset and update every import before rebuilding. Verify the final ZIP in a fresh directory on each target platform. Host path lengths and application naming rules still vary.
 
+## Attribute a changed archive
+
+Add a single trailing newline to assets/theme.css in a copy of the sample. Compare the archive digest and each member digest. Only the stylesheet should differ among members. When member content is identical but archive bytes differ, compare entry order, timestamps, permissions and the compression toolchain before rebuilding.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

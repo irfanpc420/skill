@@ -44,3 +44,7 @@ Lead with the most defensible finding and its effect. Separate measured changes 
 ## Explain native library growth
 
 For authorized builds, compare `native_packed_by_abi` within the lib group. A universal build replacing one ABI with another can have zero net growth while device coverage changes. Recheck equivalent splits and build variants. The ABI histogram is a subset of the packed totals. Count it once. Unrecognized native directories are grouped under other to keep names private.
+
+## Compare network phases in an authorized capture
+
+Inspect `phases` in both HAR summaries. Each phase includes its own available count and p95. Missing or negative wait times stay unmeasured. Compare the same route and cache state, then inspect representative requests locally. Different phase percentiles can refer to different requests, so never sum them into page latency. Share aggregates only.

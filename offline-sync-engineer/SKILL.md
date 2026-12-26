@@ -26,3 +26,7 @@ Supply three JSON objects for one record. Nested objects merge by key. Arrays ar
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Test commutativity and replay
+
+In a copy of the example set the remote title back to Draft. Expect Review, local rank 2 and the remote team tag. Swap the clients and repeat, then merge the resolved result again with the same base. Require identical output for this disjoint-edit case. Reintroduce the title conflict and verify the storage layer keeps both revisions until resolution.

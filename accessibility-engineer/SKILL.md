@@ -26,3 +26,7 @@ Supply local rendered HTML as a string or file. The scanner checks duplicate IDs
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Trace a label that looks correct
+
+A matching ID can still target a wrapper or a hidden input. For `non_labelable_target`, move the ID to the intended native control and update every referring element. Test two repeated rows with different values. Clicking each label must focus only its own editable field. Check custom form-associated elements in the browser.

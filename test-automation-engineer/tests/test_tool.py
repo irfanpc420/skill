@@ -38,3 +38,9 @@ class WorkflowTests(unittest.TestCase):
         row = dict(browser="Firefox", network="offline", device="phone", language="bn")
         with self.assertRaises(ValueError):
             tool.run(dict(self.case, pinned=[row]))
+
+    def test_infeasible_level_visible(self):
+        self.case["exclude"].append({"browser": "Firefox"})
+        result = tool.run(self.case)
+        self.assertEqual(result["unused_levels"], [["browser", "Firefox"]])
+        self.assertEqual(result["feasible"], 16)

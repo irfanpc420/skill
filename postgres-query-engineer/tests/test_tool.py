@@ -30,3 +30,9 @@ class WorkflowTests(unittest.TestCase):
         self.case["plan"][0]["Plan"]["Actual Loops"] = -1
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_estimate_threshold(self):
+        node = self.case["plan"][0]["Plan"]
+        for count, expected in ((200, True), (199, False)):
+            node["Actual Rows"] = count
+            self.assertEqual("0" in tool.run(self.case)["check_first"], expected)

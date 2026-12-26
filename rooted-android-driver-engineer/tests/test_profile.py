@@ -39,6 +39,9 @@ class ProfileTests(unittest.TestCase):
         import io
         self.spec.update(samples=2, metrics={"current_ua": [-50, 50]})
         data = "sample,metric,value,status\n1,current_ua,-100,outside\n2,current_ua,unknown,missing"
+        detail = summarize(self.spec, io.StringIO(data), details=True)["current_ua"]
+        self.assertEqual(detail["warnings"], [{"sample": 1, "status": "outside"},
+                                              {"sample": 2, "status": "missing"}])
         self.assertEqual(summarize(self.spec, io.StringIO(data))["current_ua"],
                          dict(minimum=-100, maximum=-100, missing=1, outside=1))
 

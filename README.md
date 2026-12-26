@@ -1,8 +1,9 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 25 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 30 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
-  <a href="#catalog"><strong>Skill catalog</strong></a> ·
+  <a href="#skill-packs"><strong>Pick a pack</strong></a> ·
+  <a href="#catalog"><strong>Catalog</strong></a> ·
   <a href="#combine-skills"><strong>Workflows</strong></a> ·
   <a href="EVALUATION.md"><strong>Verification</strong></a> ·
   <a href="https://github.com/irfanpc420/skill/archive/refs/heads/main.zip"><strong>Download ZIP</strong></a>
@@ -10,25 +11,55 @@
 
 # Skill Hub
 
-**25 standalone skills** for Codex and Hermes Agent. Build Android apps, ship web services, test releases and investigate failures with an AI coding agent. Each folder is an independent English-language skill with instructions, source and tests. Try the tools locally before installing them.
+**30 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+
+> **New in v5** · [Browser actions](browser-interaction-engineer/) · [Tool calls](agent-tool-engineer/) · [LLM cache](llm-cache-engineer/) · [Android startup](android-startup-engineer/) · [Canary releases](canary-release-engineer/)
 
 ## Quick start
 
-Use Python 3.10+ in a trusted checkout. These commands search for Android skills, run a local sample and install just the Compose skill for Codex.
+Use Python 3.10+ in a trusted checkout. Search the catalog, replay an offline tool conversation and install one skill. The sample needs no API key.
 
 ```sh
 git clone https://github.com/irfanpc420/skill.git
 cd skill
-python3 hub.py list android
-python3 hub.py demo android-compose-developer
-python3 hub.py install android-compose-developer --to ~/.agents/skills
+python3 hub.py list agent
+python3 hub.py demo agent-tool-engineer
+python3 hub.py install agent-tool-engineer --to ~/.agents/skills
 ```
 
-For Hermes use `--to ~/.hermes/skills` or the active profile's skills directory. For project-only Codex use `--to /path/to/project/.agents/skills`. On Windows use `py -3` and an explicit destination. The [installer](hub.py) preserves existing installations. Back up local edits and move the previous copy aside before upgrading.
+| Destination | Example |
+| --- | --- |
+| Codex on Linux or macOS | `--to ~/.agents/skills` |
+| Hermes Agent | `--to ~/.hermes/skills` or the active profile's skills folder |
+| Codex for one project | `--to /path/to/project/.agents/skills` |
+| Windows PowerShell | `py -3 hub.py install agent-tool-engineer --to "$HOME\.agents\skills"` |
 
 Start a fresh session in your project and try a specific request.
 
-> $android-compose-developer Inspect this app's navigation. Add a retryable loading screen, keep its state across rotation and run the matching tests. Tell me what still needs a physical device.
+> $agent-tool-engineer Reproduce the lost tool result in this local transcript. Fix the adapter and test out-of-order replies with fake tools.
+
+## Skill packs
+
+| Explore by task | Pack name | Skills |
+| --- | --- | ---: |
+| [Agents and browsers](#agents-and-browsers) | `agents` | 4 |
+| [Web and design](#web-and-design) | `web` | 5 |
+| [Android apps and games](#android-apps-and-games) | `android` | 4 |
+| [Device diagnostics](#device-diagnostics) | `device` | 3 |
+| [Backend and data](#backend-and-data) | `backend` | 6 |
+| [Build and delivery](#build-and-delivery) | `delivery` | 6 |
+| [Operations](#operations) | `operations` | 3 |
+
+Preview a pack, install it and compare the installation with your checkout. Use a directory where the selected skills are absent. Multiple `--pack` flags share one copy of overlapping skills.
+
+```sh
+python3 hub.py packs
+python3 hub.py install --pack web --to ~/.agents/skills --dry-run
+python3 hub.py install --pack web --to ~/.agents/skills
+python3 hub.py status --pack web --to ~/.agents/skills
+```
+
+**Updating an older installation** · Check `status` after updating the checkout. It reports missing, changed and extra file counts, and exits 1 on differences. Compare local edits before moving the old folder to a backup outside the skills directory. Reinstall the selected folders and run `status` again. The installer preserves existing copies. Both commands ignore common caches and environment files. A difference can come from either side.
 
 ## Use your own files
 
@@ -51,19 +82,36 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 
 ## Catalog
 
-### Product and interface
+### Agents and browsers
+
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Agent Tool Engineer](agent-tool-engineer/) | Find missing replies and malformed tool arguments | [Parallel calls](agent-tool-engineer/examples/case.json) |
+| [LLM Cache Engineer](llm-cache-engineer/) | Measure observed prompt reuse by provider and model | [Cache coverage](llm-cache-engineer/examples/case.json) |
+| [Browser Interaction Engineer](browser-interaction-engineer/) | Verify clicks and typed values after DOM updates | [Draft editor](browser-interaction-engineer/examples/case.json) |
+| [AI Evaluation Engineer](ai-evaluation-engineer/) | Check whether an assistant change hurt critical tasks | [Paired evaluation](ai-evaluation-engineer/examples/case.json) |
+
+### Web and design
+
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Senior Web Developer](senior-web-developer/) | Connect responsive UI, API and persistent storage | [Lost booking response](senior-web-developer/examples/workshop.py) |
+| [Accessibility Engineer](accessibility-engineer/) | Repair label associations, ARIA and keyboard flow | [Broken references](accessibility-engineer/examples/case.json) |
+| [Frontend Performance Engineer](frontend-performance-engineer/) | Find script weight regressions from local HAR files | [Body byte budgets](frontend-performance-engineer/examples/case.json) |
+| [Design System Engineer](design-system-engineer/) | Share semantic colors across web and Android | [Contrast and theme export](design-system-engineer/examples/case.json) |
+
+This pack also includes [Browser Interaction Engineer](browser-interaction-engineer/).
+
+### Android apps and games
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
 | [Android Compose Developer](android-compose-developer/) | Build Kotlin UI state, retry and lifecycle handling | [Reducer trace](android-compose-developer/examples/case.json) |
 | [Android Localization Engineer](android-localization-engineer/) | Review strings, plural rules and format arguments | [Resource comparison](android-localization-engineer/examples/case.json) |
-| [Senior Web Developer](senior-web-developer/) | Connect responsive UI, API and persistent storage | [Lost booking response](senior-web-developer/examples/workshop.py) |
-| [Frontend Performance Engineer](frontend-performance-engineer/) | Find script weight regressions from local HAR files | [Body byte budgets](frontend-performance-engineer/examples/case.json) |
-| [Accessibility Engineer](accessibility-engineer/) | Repair label associations, ARIA and keyboard flow | [Broken references](accessibility-engineer/examples/case.json) |
-| [Design System Engineer](design-system-engineer/) | Share semantic colors across web and Android | [Contrast and theme export](design-system-engineer/examples/case.json) |
+| [Android Startup Engineer](android-startup-engineer/) | Review AndroidX startup latency by device and build | [Matched runs](android-startup-engineer/examples/case.json) |
 | [Android 3D Game Developer](android-3d-game-developer/) | Prototype gameplay and measure frame pacing | [Play Tide Relay](android-3d-game-developer/README.md#play-tide-relay) |
 
-### Android systems
+### Device diagnostics
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
@@ -71,40 +119,42 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 | [Rooted Android Driver Engineer](rooted-android-driver-engineer/) | Create KernelSU actions and develop platform drivers | [Profile compiler](rooted-android-driver-engineer/scripts/profile.py) |
 | [Web & Android Reverse Engineering](web-android-reverse-engineering/) | Analyze authorized builds and resolve source positions | [APK size changes](web-android-reverse-engineering/scripts/apk_delta.py) |
 
-### APIs, services and data
+### Backend and data
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
 | [API Contract Engineer](api-contract-engineer/) | Evolve endpoints while supporting older clients | [OpenAPI diff](api-contract-engineer/examples/case.json) |
-| [SQLite Migration Engineer](sqlite-migration-engineer/) | Test schema changes on a disposable database | [Up, down, up](sqlite-migration-engineer/examples/case.json) |
-| [PostgreSQL Query Engineer](postgres-query-engineer/) | Check estimates and loops in exported query plans | [Nested loop analysis](postgres-query-engineer/examples/case.json) |
 | [Job Queue Engineer](job-queue-engineer/) | Debug retries and competing workers | [Expired lease replay](job-queue-engineer/examples/case.json) |
+| [PostgreSQL Query Engineer](postgres-query-engineer/) | Check estimates and loops in exported query plans | [Nested loop analysis](postgres-query-engineer/examples/case.json) |
 | [Offline Sync Engineer](offline-sync-engineer/) | Preserve simultaneous changes when clients reconnect | [Three-way merge](offline-sync-engineer/examples/case.json) |
+| [SQLite Migration Engineer](sqlite-migration-engineer/) | Test schema changes on a disposable database | [Up, down, up](sqlite-migration-engineer/examples/case.json) |
 | [Data Pipeline Engineer](data-pipeline-engineer/) | Validate CSV imports and reconcile rejected records | [Typed order import](data-pipeline-engineer/examples/case.json) |
 
-### Tooling and architecture
+### Build and delivery
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
 | [Python Architecture Engineer](python-architecture-engineer/) | Untangle modules and estimate change impact | [Local AST scanner](python-architecture-engineer/scripts/scan.py) |
 | [CLI Tool Developer](cli-tool-developer/) | Implement streaming commands and predictable exits | [JSONL projection](cli-tool-developer/scripts/filter_rows.py) |
 | [Dependency Review Engineer](dependency-review-engineer/) | Compare npm lockfiles and review new lifecycle hooks | [Nested dependencies](dependency-review-engineer/examples/case.json) |
-| [Release Engineer](release-engineer/) | Package reviewed files into reproducible builds | [ZIP packer](release-engineer/scripts/pack.py) |
+| [Test Automation Engineer](test-automation-engineer/) | Reduce device and browser combinations | [Pairwise matrix](test-automation-engineer/examples/case.json) |
 | [CI Pipeline Engineer](ci-pipeline-engineer/) | Model worker contention before changing a build | [Critical path](ci-pipeline-engineer/examples/case.json) |
+| [Release Engineer](release-engineer/) | Package reviewed files into reproducible builds | [ZIP packer](release-engineer/scripts/pack.py) |
 
-### Quality and operations
+### Operations
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
-| [Test Automation Engineer](test-automation-engineer/) | Reduce device and browser combinations | [Pairwise matrix](test-automation-engineer/examples/case.json) |
-| [Reliability Engineer](reliability-engineer/) | Explain latency and service-level objective misses | [Request budget](reliability-engineer/examples/case.json) |
 | [Observability Engineer](observability-engineer/) | Find uncovered request time and overlapping spans | [Span timeline](observability-engineer/examples/case.json) |
-| [AI Evaluation Engineer](ai-evaluation-engineer/) | Check whether an assistant change hurt critical tasks | [Paired evaluation](ai-evaluation-engineer/examples/case.json) |
+| [Reliability Engineer](reliability-engineer/) | Explain latency and service-level objective misses | [Request budget](reliability-engineer/examples/case.json) |
+| [Canary Release Engineer](canary-release-engineer/) | Review error changes before increasing traffic | [Rollout windows](canary-release-engineer/examples/case.json) |
 
 ## Combine skills
 
 | Goal | Suggested order | Acceptance check |
 | --- | --- | --- |
+| Debug an agent turn | Tool calls → Browser actions → Cache → AI evaluation | Match result IDs, verify the saved state and report cache coverage with task quality |
+| Review a deployment | CI pipeline → Release → Canary → Observability | Check rollout labels, matched traffic and a recovery window |
 | Review a checkout redesign | Web → Accessibility → Frontend performance | Keep keyboard focus through an error and compare cold transfer |
 | Diagnose slow order lookups | Observability → PostgreSQL → Reliability | Explain overlapping calls and compare p99 after verifying result equivalence |
 | Upgrade a Node.js app | Dependency review → CI pipeline → Release | Inspect lifecycle changes, preserve required checks and compare build outputs |
@@ -121,12 +171,12 @@ python3 hub.py test job-queue-engineer
 python3 verify.py --report results.json
 ```
 
-The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium and Godot 4. Read [setup and evaluation tasks](EVALUATION.md) first. The twenty JSON case tools need only Python's standard library. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
+The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium and Godot 4. Read [setup and evaluation tasks](EVALUATION.md) first. The 24 non-browser JSON case tools use the Python standard library. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
 
 <details>
 <summary><strong>Adding a skill or upgrading the original Android installation</strong></summary>
 
-Create one top-level folder using the same name as the YAML metadata. Include `SKILL.md`, `README.md`, `agents/openai.yaml`, self-contained examples and tests. Add a catalog row and ensure `hub.py demo` works without external credentials. Keep the hub root free of `SKILL.md`.
+Create one top-level folder using the same name as the YAML metadata. Include `SKILL.md`, `README.md`, `agents/openai.yaml`, self-contained examples and tests. Add a group in [packs.json](packs.json) or join an existing one. Add a catalog row and ensure `hub.py demo` works without external credentials. Keep the hub root free of `SKILL.md`.
 
 If the original single-skill repository is still cloned inside your agent's skills directory, move that checkout outside the directory first. Preserve local edits, update your clone and install individual folders from the current hub.
 

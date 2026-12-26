@@ -26,7 +26,13 @@ def run(case):
                         "mean_delta": statistics.fmean(diffs[k] for k in members),
                         "losses": sum(diffs[k] < 0 for k in members),
                         "lowest_delta_id": min(members, key=lambda k: (diffs[k], k))}
-    return {"slices": slices, "cases":len(old), "mean_delta":statistics.fmean(changes),
+    limits = case.get("min_slice_delta", {})
+    if not isinstance(limits, dict) or limits.keys() - slices.keys() or any(
+            type(x) not in (int, float) or not -1 <= x <= 1 for x in limits.values()):
+        raise ValueError("Set a minimum delta between -1 and 1 for a named slice")
+    below = sorted(k for k, limit in limits.items()
+                   if slices[k]["mean_delta"] < limit - 1e-12)
+    return {"slice_failures": below, "slices": slices, "cases":len(old), "mean_delta":statistics.fmean(changes),
             "interval95":[means[49], means[1949]], "critical_failures":failures,
             "regressions":sorted(k for k,v in diffs.items() if v < 0),
             "wins":sum(v > 0 for v in changes), "ties":changes.count(0),

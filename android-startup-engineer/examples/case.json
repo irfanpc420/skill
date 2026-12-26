@@ -1,0 +1,70 @@
+{
+  "selection": {
+    "className": "app.Startup",
+    "name": "coldStartup",
+    "params": {
+      "compilation": "partial"
+    }
+  },
+  "max_increase_ms": 25,
+  "baseline": {
+    "context": {
+      "build": {
+        "device": "test-phone",
+        "fingerprint": "example/build-1"
+      }
+    },
+    "benchmarks": [
+      {
+        "className": "app.Startup",
+        "name": "coldStartup",
+        "params": {
+          "compilation": "partial"
+        },
+        "metrics": {
+          "timeToInitialDisplayMs": {
+            "runs": [
+              420,
+              460,
+              436,
+              430,
+              440,
+              453,
+              428
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "context": {
+      "build": {
+        "device": "test-phone",
+        "fingerprint": "example/build-1"
+      }
+    },
+    "benchmarks": [
+      {
+        "className": "app.Startup",
+        "name": "coldStartup",
+        "params": {
+          "compilation": "partial"
+        },
+        "metrics": {
+          "timeToInitialDisplayMs": {
+            "runs": [
+              468,
+              490,
+              499,
+              482,
+              472,
+              500,
+              485
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

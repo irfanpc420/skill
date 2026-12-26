@@ -24,6 +24,10 @@ Each event is [operation, duration_ms, HTTP status]. Supply eligible events only
 
 Use `remaining_bad` for the observed window. A negative count is the excess number of bad requests. Zero can still meet the objective. Compare each operation's p99 and the total with the same filters and window. A short sample cannot predict the full monthly budget. Recalculate with complete traffic before changing an alert.
 
+## Check exact budget exhaustion
+
+At a 99% target use 99 responses exactly on the latency threshold and one slow server error. Verify one bad request, zero remaining allowance and a met objective. Add another error and recalculate. Compare the affected operation with the overall result and keep the window boundaries fixed when reporting a regression.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

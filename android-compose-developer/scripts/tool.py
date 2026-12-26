@@ -41,7 +41,10 @@ def run(case):
     covered = {(src, event) for src, event, _, ok in history if ok}
     missing = [{"from": src, "event": event, "to": dst, "trace": routes[src] + [event]}
                for (src, event), dst in edges.items() if src in routes and (src, event) not in covered]
-    return dict(final=state, trace=history, unreachable=sorted(set(states)-routes.keys()),
+    rejected = [{"step": i, "state": src, "event": event,
+                 "available": sorted(e for s, e in edges if s == src)}
+                for i, (src, event, _, accepted) in enumerate(history, 1) if not accepted]
+    return dict(ignored_events=rejected, final=state, trace=history, unreachable=sorted(set(states)-routes.keys()),
                 uncovered_transitions=missing, shortest_traces=routes,
                 kotlin="\n".join(code))
 

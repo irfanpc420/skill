@@ -1,0 +1,46 @@
+{
+  "policy": {
+    "min_requests": 500,
+    "consecutive": 2,
+    "max_error_rate": 0.03,
+    "max_increase": 0.02
+  },
+  "windows": [
+    {
+      "start": 0,
+      "end": 60,
+      "control": {
+        "requests": 1000,
+        "errors": 10
+      },
+      "candidate": {
+        "requests": 1000,
+        "errors": 11
+      }
+    },
+    {
+      "start": 60,
+      "end": 120,
+      "control": {
+        "requests": 1000,
+        "errors": 10
+      },
+      "candidate": {
+        "requests": 1000,
+        "errors": 72
+      }
+    },
+    {
+      "start": 120,
+      "end": 180,
+      "control": {
+        "requests": 1000,
+        "errors": 10
+      },
+      "candidate": {
+        "requests": 1000,
+        "errors": 83
+      }
+    }
+  ]
+}

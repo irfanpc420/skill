@@ -24,6 +24,10 @@ Input axes are lists of distinct strings. Exclude rows with a matching partial o
 
 Put a complete, valid combination in the optional `pinned` array. It runs before greedy selection, contributes its pairs and appears once. Pin each confirmed production regression with a stable test identifier in the test runner. Reject a conflict with exclusions and revisit the support matrix. Pair coverage alone cannot guarantee coverage of a three-way interaction.
 
+## Audit an impossible test level
+
+Exclude Firefox for all devices in the sample. Expect 16 feasible combinations and Firefox in `unused_levels`. Reconcile that exclusion with the product support matrix before accepting pair coverage. Keep a failing combination pinned after restoring support and record why any remaining untestable level is excluded.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

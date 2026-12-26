@@ -1,0 +1,37 @@
+{
+  "responses": [
+    {
+      "session": "demo",
+      "model": "alpha",
+      "provider": "route-a",
+      "prefix_id": "v1",
+      "usage": {
+        "prompt_tokens": 2000,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "session": "demo",
+      "model": "alpha",
+      "provider": "route-a",
+      "prefix_id": "v1",
+      "usage": {
+        "prompt_tokens": 2400,
+        "prompt_tokens_details": {
+          "cached_tokens": 1600
+        }
+      }
+    },
+    {
+      "session": "demo",
+      "model": "beta",
+      "provider": "route-b",
+      "prefix_id": "v2",
+      "usage": {
+        "prompt_tokens": 1500
+      }
+    }
+  ]
+}

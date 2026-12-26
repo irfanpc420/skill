@@ -26,3 +26,7 @@ Use spans with id, parent (null for root), name, start and end in milliseconds. 
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Investigate gaps on the timeline
+
+Read `gaps_ms` as half-open spans of parent time without direct child coverage. For the widest gap, correlate timestamps with queueing, thread scheduling and local work. Add one scoped span and replay the same request. Confirm that coverage changes while parent duration remains comparable. Missing instrumentation alone cannot diagnose CPU saturation.

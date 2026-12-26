@@ -24,6 +24,10 @@ Use six-digit sRGB hex or @name aliases. Each pair is [foreground, background, m
 
 Read `alternatives` for existing foreground tokens that clear the unrounded threshold against the same background. Check their semantic meaning before changing a component. When no candidate qualifies, add a separate accessible token and test hover, focus, disabled and dark theme states at actual rendering sizes. Gradients and transparency require measurement after compositing.
 
+## Verify the boundary in both renderers
+
+Use opaque black and white in both directions with a 21 threshold. Resolve one through an alias. Compare generated Compose and CSS values and verify both pairs pass. Then capture the actual disabled state over its real surface. Composite opacity before testing that state because a token-only comparison cannot account for parent alpha.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

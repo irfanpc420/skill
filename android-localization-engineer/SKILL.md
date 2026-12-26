@@ -26,3 +26,7 @@ Compare trusted values XML files for string and plurals entries. The sample reor
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Reorder an indexed receipt
+
+Change the translated receipt in a copy of the example to `%2$d %% for %1$s`. The format check should clear. Render it with a name containing RTL text and the integer 12. Confirm the percent sign appears once and the arguments are attached to the intended words. Exercise nearby plural quantities on a real locale before accepting the change.

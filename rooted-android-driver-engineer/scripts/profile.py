@@ -69,7 +69,7 @@ def render(spec):
     return props, "\n".join(lines) + "\n"
 
 
-def summarize(spec, stream):
+def summarize(spec, stream, details=False):
     """Validate captured rows against the exact reviewed profile."""
     import csv
     render(spec)
@@ -78,6 +78,7 @@ def summarize(spec, stream):
         raise ValueError("Expected action output header")
     values = {key: [] for key in spec["metrics"]}
     outliers = dict.fromkeys(values, 0)
+    warnings = {key: [] for key in values}
     seen = set()
     for index, key, raw, status in reader:
         if key not in values or not index.isascii() or not index.isdecimal():
@@ -86,6 +87,8 @@ def summarize(spec, stream):
         if (sample, key) in seen:
             raise ValueError("Duplicate measurement")
         seen.add((sample, key))
+        if status in ("missing", "outside"):
+            warnings[key].append({"sample": sample, "status": status})
         if (raw, status) == ("unknown", "missing"):
             continue
         if not re.fullmatch("-?[0-9]+", raw):
@@ -99,9 +102,13 @@ def summarize(spec, stream):
         outliers[key] += outside
     if len(seen) != spec["samples"] * len(values):
         raise ValueError("Truncated sample series")
-    return {key: dict(minimum=min(v, default=None), maximum=max(v, default=None),
+    result = {key: dict(minimum=min(v, default=None), maximum=max(v, default=None),
                       missing=spec["samples"]-len(v), outside=outliers[key])
-            for key, v in values.items()}
+              for key, v in values.items()}
+    if details:
+        for key, rows in warnings.items():
+            result[key]["warnings"] = sorted(rows, key=lambda row: row["sample"])
+    return result
 
 
 def main():
@@ -110,14 +117,17 @@ def main():
     import csv
     parser.add_argument("out", type=Path, nargs="?", help="New project folder")
     parser.add_argument("--summarize", type=Path, help="Check an existing CSV instead of building")
+    parser.add_argument("--details", action="store_true", help="List affected sample numbers")
     args = parser.parse_args()
+    if args.details and not args.summarize:
+        parser.error("--details requires --summarize")
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
         if bool(args.summarize) == bool(args.out):
             parser.error("Choose either an output folder or --summarize CSV")
         if args.summarize:
             with args.summarize.open(encoding="utf-8-sig", newline="") as stream:
-                print(json.dumps(summarize(spec, stream), indent=2))
+                print(json.dumps(summarize(spec, stream, args.details), indent=2))
             return
         props, action = render(spec)
         payload = archive(props, action)

@@ -19,12 +19,15 @@ def run(case):
         raise ValueError("Expected nonempty HAR entries")
     buckets = {k: {"known_bytes": 0, "unknown": 0, "requests": 0}
                for k in ("script", "image", "font", "html", "style", "json", "other", "total")}
-    for entry in log["entries"]:
+    largest = []
+    for index, entry in enumerate(log["entries"], 1):
         response = entry["response"]
         n = response.get("bodySize", -1)
         if type(n) is not int or n < -1:
             raise ValueError("Invalid HAR bodySize")
         group = category(response.get("content", {}).get("mimeType", ""))
+        if n >= 0:
+            largest.append({"entry": index, "category": group, "bytes": n})
         for name in (group, "total"):
             row = buckets[name]
             row["requests"] += 1
@@ -37,7 +40,8 @@ def run(case):
         row = buckets[key]
         verdicts[key] = ("over" if row["known_bytes"] > limit else
                          "incomplete" if row["unknown"] else "within")
-    return {"buckets": buckets, "budgets": verdicts}
+    largest.sort(key=lambda row: -row["bytes"])
+    return {"largest_known": largest[:5], "buckets": buckets, "budgets": verdicts}
 
 
 def main():

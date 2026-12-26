@@ -26,3 +26,7 @@ Use a HAR file or the minimal metrics emitted by the web journey tool. The sampl
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Locate the transfer to investigate
+
+Use `largest_known` to open up to five one-based entry positions in the private HAR. Check the initiator and route before changing a bundle. Repeat a cold load with the same cache policy. An unknown image size can hide a larger transfer, so report missing counts alongside any measured saving. Keep URLs and headers out of shared reports.

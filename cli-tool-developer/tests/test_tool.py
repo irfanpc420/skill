@@ -35,3 +35,8 @@ class WorkflowTests(unittest.TestCase):
     def test_nested_boolean_is_not_integer(self):
         spec = {"where": {"v": [{"ok": True}]}, "select": ["v"]}
         self.assertIsNone(tool.transform(spec, {"v": [{"ok": 1}]}))
+
+    def test_repeated_rows_preserve_order(self):
+        rows = self.case["rows"]
+        rows.extend([dict(rows[0], id="O3"), rows[0]])
+        self.assertEqual([r["id"] for r in tool.run(self.case)], ["O1", "O3", "O1"])

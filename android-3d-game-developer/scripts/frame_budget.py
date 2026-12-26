@@ -22,7 +22,7 @@ def analyze(values, fps):
 
     def pct(p):
         return data[math.ceil(len(data) * p) - 1]
-    return dict(longest_streak=longest, first_frame_of_streak=start,
+    return dict(worst_frame=values.index(data[-1]) + 1, longest_streak=longest, first_frame_of_streak=start,
                 excess_ms=round(excess, 3), frames=len(data), budget_ms=round(budget, 3),
                 effective_fps=round(1000 * len(data) / sum(data), 2),
                 p50_ms=pct(.5), p95_ms=pct(.95), p99_ms=pct(.99),
@@ -30,14 +30,29 @@ def analyze(values, fps):
                 above_double_budget=sum(x > 2 * budget for x in data))
 
 
+def report(path, fps, baseline=None):
+    def load(source):
+        with open(source, encoding="utf-8-sig", newline="") as stream:
+            return analyze((float(row["frame_ms"]) for row in csv.DictReader(stream)), fps)
+
+    current = load(path)
+    if baseline:
+        previous = load(baseline)
+        delta = {key: round(current[key] - previous[key], 3)
+                 for key in ("effective_fps", "p95_ms", "p99_ms", "worst_ms")}
+        delta["over_budget_fraction"] = (current["over_budget"]/current["frames"]
+                                         - previous["over_budget"]/previous["frames"])
+        current.update(baseline=previous, delta=delta)
+    return current
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv")
     parser.add_argument("--fps", type=float, default=30)
+    parser.add_argument("--baseline", help="Reference CSV from the same scene and device")
     args = parser.parse_args()
     try:
-        with open(args.csv, encoding="utf-8-sig", newline="") as stream:
-            print(json.dumps(analyze([float(row["frame_ms"]) for row in csv.DictReader(stream)],
-                                     args.fps), indent=2))
-    except (OSError, KeyError, ValueError, TypeError, csv.Error) as error:
+        print(json.dumps(report(args.csv, args.fps, args.baseline), indent=2))
+    except (OSError, KeyError, ValueError, TypeError, OverflowError, csv.Error) as error:
         parser.error(str(error))

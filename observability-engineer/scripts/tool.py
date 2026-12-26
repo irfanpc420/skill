@@ -32,11 +32,15 @@ def run(case):
                 clipped.append(child)
             if min(b, y) > max(a, x):
                 intervals.append((max(a, x), min(b, y)))
-        cursor, covered = a, 0
+        cursor, covered, gaps = a, 0, []
         for x, y in sorted(intervals):
+            if x > cursor:
+                gaps.append([cursor, x])
             covered += max(0, y - max(x, cursor))
             cursor = max(cursor, y)
-        output.append({"id": key, "name": s["name"], "duration_ms": b-a,
+        if cursor < b:
+            gaps.append([cursor, b])
+        output.append({"gaps_ms": gaps, "id": key, "name": s["name"], "duration_ms": b-a,
                        "covered_ms": covered, "uncovered_ms": max(0, b-a-covered)})
     return {"spans": output, "orphans": sorted(detached), "clipped": sorted(clipped),
             "roots": sorted(children.get(None, []))}

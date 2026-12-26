@@ -52,3 +52,7 @@ Report the delivered behavior, where to find it, how to run it, tests performed 
 ## Verify the form contract
 
 Use Playwright 1.44+ for `["accessible_name", "#name", "Display name"]`. Assert `value` after reload and `enabled`, `disabled` or `checked` at the action boundary. For disappearing alerts, verify visibility before `hidden` because a missing element can satisfy the latter. Confirm keyboard focus separately. Run the same journey at all three widths and inspect every failed step before updating screenshots.
+
+## Test editable preferences
+
+For a single native select use `["select", "#region", "eu"]`. The runner reads back the selected value. Pair `["uncheck", "#alerts"]` with `["unchecked", "#alerts"]` after saving and reloading. Exercise each viewport and inspect the persisted record for the same user. Use `--headed` on a desktop to inspect the same flow visually. A custom listbox requires a separate keyboard and focus test.

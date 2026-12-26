@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Startup Engineer"
+  short_description: "Compare AndroidX startup benchmarks across builds"
+  default_prompt: "Use $android-startup-engineer to compare matched startup runs, isolate the slow launch phase and verify one code change on the same device."

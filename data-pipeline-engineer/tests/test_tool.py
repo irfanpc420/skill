@@ -30,3 +30,9 @@ class WorkflowTests(unittest.TestCase):
         case = {"schema": {"n": "decimal"}, "key": ["n"], "csv": "n\n1.0\n1.00"}
         self.assertEqual(tool.run(case)["duplicates"][0]["changed_columns"], [])
         self.assertEqual(tool.run(case)["accepted"], [{"n": "1.0"}])
+
+    def test_invalid_first_row_does_not_claim_key(self):
+        self.case["csv"] += "\n004,1,0.25,2026-05-02"
+        report = tool.run(self.case)
+        self.assertEqual(report["accepted"][-1]["order"], "004")
+        self.assertEqual(len(report["accepted"])+len(report["rejected"]), report["input_rows"])

@@ -19,7 +19,7 @@ class Relationships(HTMLParser):
         if key:
             if key in self.ids:
                 self.issue("duplicate_id", line)
-            self.ids[key] = tag
+            self.ids.setdefault(key, (tag, (values.get("type") or "").lower()))
         if tag == "img" and "alt" not in values:
             self.issue("missing_alt", line)
         if tag == "label" and "for" in values:
@@ -44,6 +44,11 @@ def run(case):
     for attr, target, line in report.references:
         if target not in report.ids:
             report.issue("unresolved_" + attr, line)
+        elif attr == "for":
+            tag, kind = report.ids[target]
+            labelable = {"button", "input", "meter", "output", "progress", "select", "textarea"}
+            if (tag not in labelable and "-" not in tag) or (tag == "input" and kind == "hidden"):
+                report.issue("non_labelable_target", line)
     return {"issues": sorted(report.issues, key=lambda x: (x["line"], x["rule"])),
             "references": len(report.references), "unique_ids": len(report.ids)}
 

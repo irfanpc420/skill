@@ -32,3 +32,11 @@ class WorkflowTests(unittest.TestCase):
         for path in ("assets/con.txt", "prn", "AUX/a", "Nul .bin", "a.", "file*"):
             with self.assertRaises(ValueError):
                 tool.check(path)
+
+    def test_isolate_artifact_drift(self):
+        old = tool.run(self.case)
+        self.case["files"]["assets/theme.css"] += "\n"
+        new = tool.run(self.case)
+        self.assertNotEqual(old["sha256"], new["sha256"])
+        self.assertEqual([k for k in old["files"] if old["files"][k] != new["files"][k]],
+                         ["assets/theme.css"])

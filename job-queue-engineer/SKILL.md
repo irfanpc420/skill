@@ -24,6 +24,10 @@ Each event is [second, action, key, generation]. A claim increments generation. 
 
 Pass an optional integer `as_of` at or after the last event. Compare `backlog` at that instant with the last recorded state of each job. Expired leases become ready or dead even when a worker never reports again. Inspect delayed jobs separately before adding workers. Verify that a late acknowledgement cannot commit a second business effect against the actual storage layer.
 
+## Exercise a renewal race
+
+Insert a generation-one renewal at timestamp 5 immediately before the second claim. The original lease expires at exactly 5. Confirm the renewal and late acknowledgement are stale. Replay with two workers on a disposable queue and prove the durable write checks the active generation inside the transaction.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

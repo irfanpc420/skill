@@ -31,3 +31,10 @@ class WorkflowTests(unittest.TestCase):
         self.case["spans"].append(self.case["spans"][0])
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_disjoint_ranges(self):
+        a, b, c = self.case["spans"]
+        a.update(start=0, end=100)
+        b.update(start=4, end=30)
+        c.update(start=60, end=110)
+        self.assertEqual(tool.run(self.case)["spans"][0]["gaps_ms"], [[0, 4], [30, 60]])

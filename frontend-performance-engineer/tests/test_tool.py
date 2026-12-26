@@ -28,3 +28,9 @@ class WorkflowTests(unittest.TestCase):
         self.case["log"]["entries"][0]["response"]["bodySize"] = -2
         with self.assertRaises(ValueError):
             tool.run(self.case)
+
+    def test_largest_known(self):
+        result = tool.run(self.case)["largest_known"]
+        self.assertEqual(result[0]["bytes"], 98000)
+        self.assertEqual(result[0]["category"], "script")
+        self.assertTrue(all(r["bytes"] >= 0 for r in result))

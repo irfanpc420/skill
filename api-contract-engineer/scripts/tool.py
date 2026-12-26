@@ -42,7 +42,7 @@ def run(case):
                         issue("new required parameter: " + " ".join(key), "break")
                     old_values = prior.get("schema", {}).get("enum")
                     allowed = param.get("schema", {}).get("enum")
-                    if old_values and allowed and any(v not in allowed for v in old_values):
+                    if prior and allowed and (not old_values or any(v not in allowed for v in old_values)):
                         issue("narrower parameter enum: " + " ".join(key), "break")
             if old.get("security", before.get("security")) != new.get("security", after.get("security")):
                 issue("authorization changed")
@@ -56,6 +56,9 @@ def run(case):
                 continue
             if right.get("required") and not left.get("required"):
                 issue("request body became required", "break")
+            for media in sorted(set(left.get("content", {})) - set(right.get("content", {}))):
+                issue("request media removed: " + media, "break" if right.get("content") else "review")
+
             def schema(body):
                 return body.get("content", {}).get("application/json", {}).get("schema", {})
             a, b = schema(left), schema(right)
@@ -63,6 +66,9 @@ def run(case):
                 issue("new required input: " + key, "break")
             for key, field in a.get("properties", {}).items():
                 other = b.get("properties", {}).get(key)
+                if other and other.get("enum") and (not field.get("enum") or any(
+                        v not in other["enum"] for v in field["enum"])):
+                    issue("narrower input enum: " + key, "break")
                 if not other:
                     issue("input removed or unconstrained: " + key)
                 elif field.get("type") != other.get("type"):

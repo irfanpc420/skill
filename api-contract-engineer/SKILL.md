@@ -24,6 +24,10 @@ Provide two OpenAPI 3 documents as `before` and `after`. The tool checks removed
 
 Compare inline path and operation parameters by location and name. The checker handles operation overrides, header casing and enum removals. Resolve references locally before comparing. A new required query flag or a removed enum value needs a caller fixture that passed against the previous service. Replay that request against the candidate and preserve a transition period for old clients. Treat review findings separately from confirmed breaks.
 
+## Replay an older client
+
+Check new constraints on previously unrestricted query values, removed request media types and narrower JSON property enums. Extract one previously accepted value outside each new enum and replay through the local handler. Verify the same status and persisted effect. Review media wildcards, external references and composed schemas separately before declaring incompatibility.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

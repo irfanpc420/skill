@@ -24,6 +24,10 @@ The tool takes CSV text plus a strict column schema and a composite unique key. 
 
 Read `duplicates` alongside the reject list. Record numbers start at 2 after the header and count logical CSV records. A duplicate with no changed columns is a replay. A changed amount needs a reconciliation decision before import. Decimal identity uses numeric equality, while output retains the first value's scale. Keep opaque identifiers as text so 002 and 2 stay distinct.
 
+## Recover a corrected record in the same batch
+
+Append a valid row for order 004 after its rejected price. Check that the invalid row did not reserve the business key and that the corrected record appears once. Reconcile accepted plus rejected against input rows. Repeat the import with the same batch identifier against a disposable destination and verify the committed count stays fixed.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

@@ -31,3 +31,9 @@ class WorkflowTests(unittest.TestCase):
         report = tool.run(self.case)
         self.assertEqual(report["next_dependency"]["ui"], "billing.totals")
         self.assertIsNone(report["next_dependency"]["pricing.rules"])
+
+    def test_remove_back_edge(self):
+        self.case["modules"]["pricing.rules"] = "import decimal"
+        result = tool.run(self.case)
+        self.assertFalse(result["cycles"])
+        self.assertEqual(set(result["affected"]), {"pricing.rules", "billing.totals", "ui"})

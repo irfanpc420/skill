@@ -32,3 +32,7 @@ class WorkflowTests(unittest.TestCase):
                                       [["SELECT sum(pinned) FROM notes", 0]]]]
         with self.assertRaisesRegex(ValueError, "Invariant"):
             tool.run(self.case)
+
+    def test_probe_state_is_isolated(self):
+        self.case["write_probes"][1][2].append(["SELECT count(*) FROM notes", 1])
+        self.assertTrue(tool.run(self.case)["reapplied"])

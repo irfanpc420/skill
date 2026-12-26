@@ -30,3 +30,9 @@ class WorkflowTests(unittest.TestCase):
     def test_capacity(self):
         with self.assertRaises(ValueError):
             tool.run(dict(self.case, runners=True))
+
+    def test_ready_wait_excludes_prerequisites(self):
+        schedule = tool.run(self.case)["schedule"]
+        waits = {row["job"]: row["queue_seconds"] for row in schedule}
+        self.assertEqual(waits["publish"], 0)
+        self.assertGreater(waits["unit"], 0)

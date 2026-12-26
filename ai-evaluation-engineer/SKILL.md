@@ -24,6 +24,10 @@ Each side maps the same independent case IDs to scores between 0 and 1. Set crit
 
 Inspect the sample’s `mobile` slice containing b and d. Its mean falls even though the overall mean rises. Use predefined groups for language, client and difficulty. Open the case with the lowest paired delta in each declining group and compare its execution trace. Overlapping groups share observations. Never sum their counts or interpret a small slice as a statistically reliable ranking.
 
+## Set a release criterion for each important group
+
+Freeze `min_slice_delta` before scoring the candidate. The example allows mobile to lose 0.05 points. Its observed mean falls by 0.10, so `slice_failures` includes mobile even when aggregate performance rises. Reproduce case b with the same tool responses and check the critical floor separately. Small slices need more observations before a rollout.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

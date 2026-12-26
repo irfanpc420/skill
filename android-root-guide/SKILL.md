@@ -48,3 +48,7 @@ Start with what is known and the next decision. Show commands for the actual hos
 ## Reconcile ADB and bootloader reports offline
 
 Try `python3 scripts/preflight.py --compare examples/adb.json examples/fastboot.json` on the two synthetic fixtures. Change the slot in a private copy to reproduce a conflict. For real checks use two saved UTF-8 reports from the same A/B phone with no intervening update. This reads files only. Recheck the active slot and lock state if they conflict or a value is missing. Fastbootd is a distinct userspace mode. An unsupported slot stays unknown. Even `consistent_only` does not establish device identity, stock firmware, unlock permission or relock safety.
+
+## Reconcile product names before a device decision
+
+Read `product_comparison` beside the slot and lock observations. Different Android device and Fastboot product strings cause a hold and can indicate an OEM alias. Resolve the exact variant, region and installed build against vendor records. Missing strings remain unknown. Even matching product names across reports cannot establish device identity or authorize a write. Capture again after any cable or device change.

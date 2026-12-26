@@ -28,3 +28,8 @@ class WorkflowTests(unittest.TestCase):
     def test_keyboard(self):
         report = tool.run({"html": '<div tabindex="-1"></div><div tabindex="2"></div>'})
         self.assertEqual(len(report["issues"]), 1)
+
+    def test_labelable(self):
+        for tag in ('<div id="a">', '<input id="a" type="HIDDEN">'):
+            issues = tool.run({"html": '<label for="a">A</label>' + tag})["issues"]
+            self.assertEqual(issues[0]["rule"], "non_labelable_target")

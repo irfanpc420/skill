@@ -24,6 +24,10 @@ Pass `modules` as dotted module names mapped to Python source strings, or run `p
 
 Follow `next_dependency` from a caller to a changed module. Each hop is a direct import and the null terminal marks a changed file. Use this shortest chain to select a boundary test in the caller and a unit test at the change. Trace dynamic imports, plugins and package initialization manually before narrowing the full suite.
 
+## Verify a cycle removal
+
+Remove the import from pricing.rules to billing.totals in a copy of the example. Recompute the graph. The cycle disappears while billing and UI still depend on pricing. Test all three modules in a fresh interpreter and include an import-order test for any public re-exports. Check plugin discovery separately for dynamic imports.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

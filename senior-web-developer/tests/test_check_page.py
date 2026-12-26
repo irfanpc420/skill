@@ -52,3 +52,15 @@ class BrowserChecks(unittest.TestCase):
         for invalid in ("file:///tmp/test", "https://example.org", "http://a@localhost/"):
             with self.assertRaises(argparse.ArgumentTypeError):
                 local_url(invalid)
+
+    def test_form_preferences(self):
+        from scripts.journey import perform, validate
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.set_content('<input type="checkbox" checked><select><option>A</option><option>B</option></select>')
+        steps = [["uncheck", "input"], ["unchecked", "input"], ["select", "select", "B"]]
+        validate({"steps": steps})
+        for step in steps:
+            perform(page, step)
+        self.assertEqual(page.locator("select").input_value(), "B")
+        self.assertFalse(page.locator("input").is_checked())

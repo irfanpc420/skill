@@ -29,3 +29,9 @@ class WorkflowTests(unittest.TestCase):
     def test_no_passing_option(self):
         self.case["pairs"] = [["accent", "surface", 21]]
         self.assertEqual(tool.run(self.case)["contrast"][0]["alternatives"], [])
+
+    def test_exact_maximum(self):
+        case = dict(colors={"a":"#000000", "b":"#ffffff", "alias":"@b"},
+                    pairs=[["a", "alias", 21], ["alias", "a", 21]])
+        rows = tool.run(case)["contrast"]
+        self.assertTrue(all(row["passes"] and row["ratio"] == 21 for row in rows))

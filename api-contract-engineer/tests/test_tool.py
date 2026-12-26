@@ -33,3 +33,24 @@ class WorkflowTests(unittest.TestCase):
             self.case[version]["paths"]["/orders"]["parameters"] = [
                 {"name": name, "in": "header", "required": True, "schema": {"enum": options}}]
         self.assertEqual(tool.run(self.case)["breaking"], 2)
+
+    def test_new_constraint(self):
+        import copy
+        self.case["after"] = copy.deepcopy(self.case["before"])
+        for key in ("before", "after"):
+            path = self.case[key]["paths"]["/orders"]
+            path["parameters"] = [{"name": "sort", "in": "query", "schema": {"type": "string"}}]
+        path["parameters"][0]["schema"]["enum"] = ["date"]
+        self.assertEqual(tool.run(self.case)["breaking"], 1)
+
+    def test_removed_media_and_restricted_body(self):
+        for version in ("before", "after"):
+            op = self.case[version]["paths"]["/orders"]["post"]
+            props = {"city": {"type": "string"}}
+            content = {"application/json": {"schema": {"properties": props}}}
+            op["requestBody"] = {"content": content}
+            if version == "before":
+                content["text/plain"] = {}
+            else:
+                props["city"]["enum"] = ["Dhaka"]
+        self.assertEqual(tool.run(self.case)["breaking"], 2)

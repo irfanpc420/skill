@@ -32,3 +32,8 @@ class WorkflowTests(unittest.TestCase):
         self.case["states"].append("Orphan")
         self.case["transitions"].append(["Orphan", "Load", "Ready"])
         self.assertNotIn("Orphan", tool.run(self.case)["shortest_traces"])
+
+    def test_alternatives(self):
+        ignored, = tool.run(self.case)["ignored_events"]
+        self.assertEqual(ignored["step"], 2)
+        self.assertEqual(ignored["available"], ["Failure", "Success"])

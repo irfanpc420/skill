@@ -24,6 +24,10 @@ Use trusted SQL in `setup`, `up` and `down`. This tool operates in a private in-
 
 Use the sample’s `write_probes` array for trusted SQL. Each entry contains a parameterized statement, its arguments and scalar checks. Each probe runs inside its own discarded savepoint on both forward passes. The second probe explicitly updates pinned. Verify compatibility of old inserts and new reads. Rehearse rollback of real post-upgrade data in a separate disposable copy because these probes intentionally leave no rows behind.
 
+## Check that probes leave no state
+
+Add `SELECT count(*) FROM notes` with expected value 1 to the second sample write probe. The first probe inserts a draft inside its own savepoint. That draft must disappear before the update probe begins. Separately rehearse rollback with a copy of production-like data written by the new application. Savepoint isolation cannot show whether real new columns would lose information.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

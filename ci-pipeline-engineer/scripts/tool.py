@@ -41,6 +41,10 @@ def run(case):
             if active[k] == now:
                 done.add(k)
                 del active[k]
+    finish = {item["job"]: item["end"] for item in plan}
+    for item in plan:
+        ready_at = max((finish[parent] for parent in deps[item["job"]]), default=0)
+        item["queue_seconds"] = item["start"] - ready_at
     bound = (sum(seconds.values()) + capacity - 1) // capacity
     return {"critical_path": chain, "unlimited_seconds": rank[chain[0]],
             "lower_bound": max(bound, rank[chain[0]]), "makespan": now, "schedule": plan}

@@ -32,3 +32,9 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(tool.run(self.case)["backlog"]["dead"], ["invoice"])
         with self.assertRaises(ValueError):
             tool.run(dict(self.case, as_of=-1))
+
+    def test_renewal_at_expiration(self):
+        self.case["events"][2:2] = [[5, "renew", "invoice", 1]]
+        result = tool.run(self.case)
+        self.assertEqual(result["trace"][2][2], "stale")
+        self.assertEqual(result["backlog"]["done"], ["invoice"])

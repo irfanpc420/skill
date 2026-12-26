@@ -1,0 +1,62 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "lookup",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "city"
+          ],
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Compare two cities"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "type": "function",
+          "id": "a0",
+          "function": {
+            "name": "lookup",
+            "arguments": "{\"city\":\"Dhaka\"}"
+          }
+        },
+        {
+          "type": "function",
+          "id": "a1",
+          "function": {
+            "name": "lookup",
+            "arguments": "{\"city\":\"Sylhet\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "a1",
+      "content": "{}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "a0",
+      "content": "{}"
+    },
+    {
+      "role": "assistant",
+      "content": "No observations available."
+    }
+  ]
+}

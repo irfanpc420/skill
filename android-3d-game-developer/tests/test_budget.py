@@ -25,3 +25,15 @@ class BudgetTests(unittest.TestCase):
 
     def test_no_streak(self):
         self.assertIsNone(analyze(iter([20, 19]), 50)["first_frame_of_streak"])
+
+    def test_different_capture_lengths(self):
+        from scripts.frame_budget import report
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp) / "current.csv"
+            case.write_text("frame_ms\n40\n25\n", encoding="utf-8")
+            stats = report(case, 30, "examples/frames.csv")
+            self.assertEqual(stats["worst_frame"], 1)
+            self.assertAlmostEqual(stats["delta"]["over_budget_fraction"], .1)
+            self.assertEqual(stats["delta"]["worst_ms"], -40)

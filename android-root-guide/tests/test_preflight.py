@@ -74,3 +74,11 @@ class ReportTests(unittest.TestCase):
         fb = {"transport": "fastboot", "current-slot": "a", "unlocked": "yes", "is-userspace": "no"}
         for change in ({"current-slot": "b"}, {"unlocked": None}, {"is-userspace": "yes"}):
             self.assertEqual(probe.compare_modes(adb, {**fb, **change})["result"], "hold")
+
+    def test_product_alias_holds(self):
+        adb = {"transport": "adb", "ro.boot.slot_suffix": "_a", "ro.boot.flash.locked": "1",
+               "ro.product.device": "sample"}
+        fb = {"transport": "fastboot", "current-slot": "a", "unlocked": "no", "is-userspace": "no"}
+        self.assertEqual(probe.compare_modes(adb, fb)["product_comparison"], "unknown")
+        self.assertEqual(probe.compare_modes(adb, dict(fb, product="other"))["result"], "hold")
+        self.assertEqual(probe.compare_modes(adb, dict(fb, product="sample"))["product_comparison"], "match")

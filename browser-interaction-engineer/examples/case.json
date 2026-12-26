@@ -1,0 +1,14 @@
+{
+  "steps": [
+    {
+      "action": "fill",
+      "name": "Title",
+      "value": "Evening train"
+    },
+    {
+      "action": "click",
+      "name": "Save draft",
+      "status": "Saved Evening train"
+    }
+  ]
+}

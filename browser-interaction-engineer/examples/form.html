@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Draft editor</title>
+<style>
+body { max-width: 40rem; margin: 8vh auto; font: 1.25rem system-ui; color: #163747 }
+button, input { padding: .6rem; font: inherit }
+</style>
+<h1>Draft editor</h1>
+<label>Title <input maxlength="32"></label>
+<button type="button" disabled>Save draft</button>
+<p role="status">Waiting</p>
+<script>
+const input = document.querySelector("input")
+const statusLine = document.querySelector('[role="status"]')
+input.oninput = () => {
+  const button = document.querySelector("button")
+  const fresh = button.cloneNode(true)
+  fresh.disabled = !input.value.trim()
+  fresh.onclick = () => { statusLine.textContent = "Saved " + input.value }
+  button.replaceWith(fresh)
+}
+</script>
+</html>

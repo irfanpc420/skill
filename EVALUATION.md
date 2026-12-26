@@ -14,7 +14,7 @@ Use a fresh report path. If using system executables, set `SKILL_CHROMIUM` and `
 
 ## Reproduce integration scenarios
 
-The suite launches every skill through its hub entry point and compares six native file readers with their JSON cases using paths containing spaces. It checks a multi-skill install and a second batch containing an already installed target. Three browser runs exercise a form's accessible name and persisted value. Separate tools check the form references and the browser request counts.
+The suite launches every skill through its hub entry point and compares seven native file readers with their JSON cases using paths containing spaces. It checks a multi-skill install and a second batch containing an already installed target. Three browser runs exercise a form's accessible name and persisted value. Separate tools check the form references and the browser request counts.
 
 For hands-on testing, make copies of the input files outside the installed skills. Try these changes independently.
 
@@ -25,6 +25,18 @@ For hands-on testing, make copies of the input files outside the installed skill
 | [Capture](frontend-performance-engineer/examples/case.json) | Replace the unknown image body size with 1000 | The total fits its cap while the script still exceeds its own |
 | [Spans](observability-engineer/examples/case.json) | Move the cache call's start to 75 | Coverage remains 90 ms as the overlap disappears |
 | [Compose events](android-compose-developer/examples/case.json) | Append Refresh to the trace | The uncovered list becomes empty |
+
+## Check the new workflows
+
+The verifier checks all pack memberships, previews an install without writing, installs two overlapping packs and detects an added, edited and missing file. Test each standalone skill with `python3 hub.py test NAME`. Browser tests use a fresh Chromium context. For a visible replay on a desktop run `python3 hub.py run browser-interaction-engineer browser-interaction-engineer/examples/case.json --headed`.
+
+| Scenario | Expected evidence |
+| --- | --- |
+| [Parallel calls](agent-tool-engineer/examples/case.json) | Two matches in reverse order. Omitting the last result interrupts the turn |
+| [Cache usage](llm-cache-engineer/examples/case.json) | 1,600 cached tokens among 4,400 measured tokens and one unmeasured request |
+| [Rerendered form](browser-interaction-engineer/examples/form.html) | Readback succeeds after rerender. A shorter maxlength fails before clicking |
+| [Launch](android-startup-engineer/examples/case.json) | A 49 ms increase in median startup. A different build fingerprint changes the verdict to hold |
+| [Rollout](canary-release-engineer/examples/case.json) | Two consecutive breaches trigger review at 180. A gap before the last window breaks the streak |
 
 ## Evaluate the assistant separately
 

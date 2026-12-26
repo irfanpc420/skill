@@ -24,6 +24,10 @@ The sample JSON selects rows by exact top-level fields. For real stdin run `pyth
 
 Use `"rename": {"id": "orderId"}` to project selected fields into a downstream schema. Renaming happens after filtering. Both the JSON sample and the streaming command reject duplicate output names before emitting rows. Filters distinguish booleans from numbers inside arrays and objects. Test the pipeline with a malformed final line and discard partial output on a nonzero exit.
 
+## Preserve streaming semantics
+
+Alternate paid and pending records, then repeat a paid record at the end. Compare the output order and multiplicity with the in-memory filter. If the tool consumes line-delimited input, append one malformed final line and capture stdout, stderr and the exit status separately. Specify whether previously emitted rows remain valid for a downstream consumer.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

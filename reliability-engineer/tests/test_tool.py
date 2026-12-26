@@ -33,3 +33,9 @@ class WorkflowTests(unittest.TestCase):
     def test_fractional_budget(self):
         self.case["events"] = [["save", 1, 503]]
         self.assertEqual(tool.run(self.case)["total"]["remaining_bad"], -1)
+
+    def test_exact_allowance(self):
+        self.case["events"] = [["save", 350, 200]]*99 + [["save", 351, 502]]
+        result = tool.run(self.case)["total"]
+        self.assertEqual(result["remaining_bad"], 0)
+        self.assertTrue(result["met"])

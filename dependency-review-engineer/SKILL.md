@@ -26,3 +26,7 @@ Supply npm package-lock files using versions 2 or 3. The sample upgrades a direc
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Investigate source drift
+
+Keep a package version and its install hook constant while changing only its resolved source in a copy of the lockfile. Verify the path appears in `review_install_scripts`. Trace that path to the requesting workspace, compare the source with the approved registry configuration and inspect changes offline before executing any lifecycle code.

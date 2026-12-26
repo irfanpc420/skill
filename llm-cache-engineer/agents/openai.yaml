@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Cache Engineer"
+  short_description: "Diagnose prompt cache usage by model and provider"
+  default_prompt: "Use $llm-cache-engineer to find out whether cache telemetry is missing or measured reuse fell. Keep unknown counts separate and propose one controlled rerun."

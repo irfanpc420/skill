@@ -47,9 +47,21 @@ def structure():
                 target = (page.parent / link.partition("#")[0]).resolve()
                 require(target.is_file() and target.is_relative_to(skill), f"{page} {link}")
     require({ANDROID, DRIVER, RE, GAME, WEB} <= set(SKILLS), "Missing original package")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    require(f"{len(SKILLS)} standalone skills" in readme, "Update README count")
+    require(f"{len(SKILLS)} skills" in (ROOT / "assets/hub.svg").read_text(encoding="utf-8"),
+            "Update banner count")
+    for page in ROOT.glob("*.md"):
+        for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            if not link.startswith(("https://", "http://", "#")):
+                target = (ROOT / link.partition("#")[0]).resolve()
+                require(target.exists() and target.is_relative_to(ROOT), f"{page} {link}")
     for skill in SKILLS:
-        require((skill/"agents/openai.yaml").is_file(), skill.name)
-        require(f"]({skill.name}/)" in (ROOT/"README.md").read_text(encoding="utf-8"), skill.name)
+        interface = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
+        require(all(f"  {key}: " in interface for key in
+                    ("display_name", "short_description", "default_prompt")), skill.name)
+        require("$" + skill.name + " " in interface, "Wrong invocation in " + skill.name)
+        require(f"]({skill.name}/)" in readme, skill.name)
     return f"{len(SKILLS)} independent packages"
 
 
@@ -92,6 +104,37 @@ def hub_checks(folder):
     return f"{len(items)} entry points, multi-install and conflict preservation"
 
 
+def pack_checks(folder):
+    from hub import catalog, packs
+    groups = packs(catalog())
+    require(set().union(*groups.values()) == {s.name for s in SKILLS}, "Pack coverage")
+    cmd = PY + [str(ROOT / "hub.py")]
+    place = folder / "skills with spaces"
+    selection = ["--pack", "agents", "--pack", "web", "--to", str(place)]
+    expected = set(groups["agents"] + groups["web"])
+    plan = run(folder, cmd + ["install", "--dry-run", *selection])
+    require(len(plan.splitlines()) == len(expected) and not place.exists(), "Dry run wrote files")
+    run(folder, cmd + ["install", *selection])
+    rows = json.loads(run(folder, cmd + ["status", *selection]))
+    require({row["name"] for row in rows if row["state"] == "current"} == expected, "Pack copy")
+    target = place / "llm-cache-engineer"
+    (target / ".env").write_text("ignored", encoding="utf-8")
+    run(folder, cmd + ["status", *selection])
+    (target / "SKILL.md").write_text("edited", encoding="utf-8")
+    (target / "LICENSE").unlink()
+    (target / "notes.txt").write_text("added", encoding="utf-8")
+    changed = subprocess.run(cmd + ["status", "llm-cache-engineer", "canary-release-engineer",
+                                    "--to", str(place)], cwd=folder, capture_output=True, timeout=20)
+    drift, absent = json.loads(changed.stdout)
+    require(changed.returncode == 1 and drift["state"] == "different"
+            and drift["changed"] == drift["missing"] == drift["extra"] == 1
+            and absent["state"] == "missing", "Local edits or missing installs went unnoticed")
+    invalid = subprocess.run(cmd + ["install", "../outside", "--to", str(place)], cwd=folder,
+                             capture_output=True, timeout=20)
+    require(invalid.returncode == 2, "Unknown skill accepted")
+    return f"{len(groups)} packs, preview, overlap, copy, edits and missing files"
+
+
 def native_inputs(folder):
     cmd = PY + [str(ROOT / "hub.py"), "run"]
     specs = {
@@ -102,6 +145,7 @@ def native_inputs(folder):
         "postgres-query-engineer": ["plan"],
         "frontend-performance-engineer": ["har"]
     }
+    specs["android-startup-engineer"] = ["baseline", "candidate"]
     for name, keys in specs.items():
         data = json.loads((ROOT/name/"examples/case.json").read_text(encoding="utf-8"))
         if name == "frontend-performance-engineer":
@@ -115,7 +159,12 @@ def native_inputs(folder):
             path = folder / (key + " input")
             path.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8-sig")
             paths.append(path.name)
-        direct = json.loads(run(folder, cmd + [name, "--files", *paths]))
+        if name == "android-startup-engineer":
+            config = {k: v for k, v in data.items() if k not in keys}
+            case_path.write_text(json.dumps(config), encoding="utf-8")
+            direct = json.loads(run(folder, cmd + [name, case_path.name, "--reports", *paths]))
+        else:
+            direct = json.loads(run(folder, cmd + [name, "--files", *paths]))
         require(output == direct, "Inconsistent input modes in " + name)
     return f"{len(specs)} native file readers agree with their JSON cases"
 
@@ -169,6 +218,7 @@ def main():
         checks = {"structure": structure, **{s.name: (lambda s=s: suite(s)) for s in SKILLS},
                   "demos_and_install": lambda: demos(folder),
                   "hub_commands": lambda: hub_checks(folder),
+                  "packs": lambda: pack_checks(folder),
                   "native_inputs": lambda: native_inputs(folder),
                   "profile_to_zip": lambda: module_check(folder),
                   "browser_to_analyzer": lambda: routes(folder),

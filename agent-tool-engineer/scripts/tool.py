@@ -1,0 +1,107 @@
+"""Check OpenAI-style chat tool turns offline without dispatching any calls."""
+import json
+
+
+def arguments(raw):
+    def unique(items):
+        if len(dict(items)) != len(items):
+            raise ValueError("Duplicate key")
+        return dict(items)
+
+    def invalid(_):
+        raise ValueError("Nonstandard number")
+
+    if not isinstance(raw, str):
+        raise ValueError("Arguments must be JSON text")
+    value = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+    if not isinstance(value, dict):
+        raise ValueError("Expected an object")
+    return value
+
+
+def run(case):
+    required, seen, pending, errors = {}, set(), {}, []
+    for tool in case["tools"]:
+        f = tool["function"]
+        name = f["name"]
+        keys = f.get("parameters", {}).get("required", [])
+        if (tool["type"] != "function" or not isinstance(name, str) or not name
+                or name in required or not isinstance(keys, list)
+                or not all(isinstance(k, str) for k in keys)):
+            raise ValueError("Invalid tool declaration")
+        required[name] = set(keys)
+    rows = case["messages"]
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Expected a nonempty conversation")
+
+    def issue(position, code):
+        errors.append({"message": position, "code": code})
+
+    answered = set()
+    results = 0
+    for i, row in enumerate(rows, 1):
+        role = row["role"]
+        if role not in ("system", "developer", "assistant", "user", "tool"):
+            raise ValueError("Invalid role")
+        calls = row.get("tool_calls", [])
+        if calls is None:
+            calls = []
+        if not isinstance(calls, list) or (calls and role != "assistant"):
+            raise ValueError("Invalid tool turn")
+        if role == "tool":
+            key = row.get("tool_call_id")
+            if key not in pending:
+                issue(i, "duplicate_result" if key in answered else
+                      ("late_result" if key in seen else "orphan_result"))
+            else:
+                del pending[key]
+                answered.add(key)
+                results += 1
+            continue
+        if pending:
+            issue(i, "interrupted_batch")
+            pending.clear()
+        for call in calls:
+            key, f = call.get("id"), call["function"]
+            if not isinstance(key, str) or not key.strip() or call["type"] != "function":
+                issue(i, "invalid_call")
+                continue
+            if key in seen:
+                issue(i, "duplicate_id")
+                continue
+            seen.add(key)
+            pending[key] = i
+            name = f.get("name")
+            if name not in required:
+                issue(i, "undeclared_tool")
+            try:
+                obj = arguments(f.get("arguments"))
+            except ValueError:
+                issue(i, "invalid_arguments")
+                continue
+            if required.get(name, set()) - obj.keys():
+                issue(i, "missing_required")
+    for position in pending.values():
+        issue(position, "missing_result")
+    return dict(valid=not errors, distinct_calls=len(seen), matched_results=results, issues=errors)
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("case", type=Path, help="Local JSON input")
+    args = parser.parse_args()
+    try:
+        case = json.loads(args.case.read_text(encoding="utf-8-sig"))
+        if not isinstance(case, dict):
+            raise ValueError("Expected an object")
+        print(json.dumps(run(case), indent=2, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
+        parser.error("Invalid input. Compare fields and types with examples/case.json.")
+
+
+if __name__ == "__main__":
+    main()

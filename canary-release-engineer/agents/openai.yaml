@@ -1,0 +1,4 @@
+interface:
+  display_name: "Canary Release Engineer"
+  short_description: "Review staged deployments with paired traffic windows"
+  default_prompt: "Use $canary-release-engineer to evaluate the rollout with paired windows and report the earliest stop signal, data gaps and the next operator check."

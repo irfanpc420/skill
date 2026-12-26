@@ -26,3 +26,7 @@ Each job has a positive integer duration in seconds and a needs list. The schedu
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Distinguish runner delay from dependency time
+
+Read `queue_seconds` per job. In the sample, unit waits five seconds after build completes while publish starts immediately once all prerequisites finish. Compare the same graph with a third runner. If the critical path is unchanged, measure the browser step itself and avoid claiming that lower aggregate queue time improved end-to-end completion.

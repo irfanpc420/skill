@@ -35,3 +35,7 @@ Report engine version, modified entry scene, launch steps, controls, build path,
 ## Locate sustained stutter
 
 Keep frames in capture order. Open the CPU and GPU tracks at `first_frame_of_streak` (one-based, earliest tie) and inspect the next `longest_streak` frames. Compare the same route and thermal state after a single change. `excess_ms` sums positive overruns, so faster frames cannot cancel stutters. This metric cannot identify the bottleneck or count dropped display refreshes.
+
+## Compare two device captures
+
+Run `python3 scripts/frame_budget.py after.csv --fps 60 --baseline before.csv`. Read `delta` as candidate minus baseline. For unequal run lengths compare the over-budget fraction. Use the one-based `worst_frame` to find a spike and the longest streak for sustained load. Walk the same route with identical graphics settings and record shader warm-up separately. A positive FPS delta can coexist with a worse p99.

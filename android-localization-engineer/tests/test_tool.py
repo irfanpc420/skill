@@ -28,3 +28,7 @@ class WorkflowTests(unittest.TestCase):
         bad = '<resources><string name="a"/><string name="a"/></resources>'
         with self.assertRaises(ValueError):
             tool.run(dict(self.case, translated=bad))
+
+    def test_indexed_reordering_and_literal_percent(self):
+        self.case["translated"] = self.case["translated"].replace("%2$s", "%2$d %%")
+        self.assertFalse(tool.run(self.case)["issues"])

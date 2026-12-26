@@ -1,0 +1,47 @@
+{
+  "agents": [
+    "agent-tool-engineer",
+    "llm-cache-engineer",
+    "browser-interaction-engineer",
+    "ai-evaluation-engineer"
+  ],
+  "web": [
+    "senior-web-developer",
+    "accessibility-engineer",
+    "frontend-performance-engineer",
+    "design-system-engineer",
+    "browser-interaction-engineer"
+  ],
+  "android": [
+    "android-compose-developer",
+    "android-localization-engineer",
+    "android-startup-engineer",
+    "android-3d-game-developer"
+  ],
+  "device": [
+    "android-root-guide",
+    "rooted-android-driver-engineer",
+    "web-android-reverse-engineering"
+  ],
+  "backend": [
+    "api-contract-engineer",
+    "job-queue-engineer",
+    "postgres-query-engineer",
+    "offline-sync-engineer",
+    "sqlite-migration-engineer",
+    "data-pipeline-engineer"
+  ],
+  "delivery": [
+    "python-architecture-engineer",
+    "cli-tool-developer",
+    "dependency-review-engineer",
+    "test-automation-engineer",
+    "ci-pipeline-engineer",
+    "release-engineer"
+  ],
+  "operations": [
+    "observability-engineer",
+    "reliability-engineer",
+    "canary-release-engineer"
+  ]
+}

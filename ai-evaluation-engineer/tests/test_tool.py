@@ -32,4 +32,10 @@ class WorkflowTests(unittest.TestCase):
     def test_invalid_slice(self):
         for members in ([], ["a", "a"], ["absent"]):
             with self.assertRaises(ValueError):
-                tool.run(dict(self.case, slices={"x": members}))
+                tool.run(dict(self.case, slices={"x": members}, min_slice_delta={}))
+
+    def test_slice_gate(self):
+        self.assertEqual(tool.run(self.case)["slice_failures"], ["mobile"])
+        self.assertFalse(tool.run(dict(self.case, min_slice_delta={"mobile": -.1}))["slice_failures"])
+        with self.assertRaises(ValueError):
+            tool.run(dict(self.case, min_slice_delta={"typo": 0}))

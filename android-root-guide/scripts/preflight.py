@@ -82,8 +82,13 @@ def compare_modes(adb, fastboot):
             checks[name] = "consistent" if mapping[a] == b else "conflict"
     checks["mode"] = {"yes": "fastbootd", "no": "bootloader"}.get(
         fastboot.get("is-userspace"), "unknown")
-    return {"observations": checks, "identity_verified": False,
-            "result": "consistent_only" if checks == {
+    # Product aliases vary by OEM. A mismatch needs manual review.
+    products = (adb.get("ro.product.device"), fastboot.get("product"))
+    product = "unknown"
+    if all(isinstance(p, str) and p.strip() and "[redacted]" not in p for p in products):
+        product = "match" if products[0] == products[1] else "review"
+    return {"observations": checks, "product_comparison": product, "identity_verified": False,
+            "result": "consistent_only" if product != "review" and checks == {
                 "slot": "consistent", "lock": "consistent", "mode": "bootloader"} else "hold"}
 
 

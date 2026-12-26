@@ -1,0 +1,4 @@
+interface:
+  display_name: "Browser Interaction Engineer"
+  short_description: "Reproduce wrong clicks and verify typed values"
+  default_prompt: "Use $browser-interaction-engineer to reproduce the wrong click on a local fixture, fix locator scope, and prove the typed value and success state across rerenders."

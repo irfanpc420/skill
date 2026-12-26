@@ -95,6 +95,7 @@ def summary(data):
     groups = Counter()
     status = Counter()
     timings = []
+    phases = {name: [] for name in ("blocked", "dns", "connect", "send", "wait", "receive")}
     sizes = 0
     known = 0
     for row in rows:
@@ -112,6 +113,10 @@ def summary(data):
         elif group not in ("image", "text", "font", "video", "audio"):
             group = "other"
         groups[group] += 1
+        for name, samples in phases.items():
+            duration = row.get("timings", {}).get(name)
+            if type(duration) in (int, float) and math.isfinite(duration) and duration >= 0:
+                samples.append(duration)
         value = row.get("time")
         if type(value) in (int, float) and math.isfinite(value) and value >= 0:
             timings.append(value)
@@ -122,6 +127,8 @@ def summary(data):
     timings.sort()
     def percentile(p):
         return timings[math.ceil(p * len(timings)) - 1] if timings else None
-    return dict(entries=len(rows), types=dict(groups), status_classes=dict(status),
+    breakdown = {k: {"known": len(v), "p95_ms": sorted(v)[math.ceil(.95*len(v))-1] if v else None}
+                 for k, v in phases.items()}
+    return dict(phases=breakdown, entries=len(rows), types=dict(groups), status_classes=dict(status),
                 known_body_bytes=sizes, known_body_count=known, timed=len(timings),
                 p50_ms=percentile(.50), p95_ms=percentile(.95))

@@ -43,3 +43,7 @@ Run [the toolkit tests](tests/test_toolkit.py) and project-specific checks. For 
 ## Validate action output against its profile
 
 Run `python3 scripts/profile.py examples/gaming.json --summarize examples/samples.csv` on the [synthetic measurements](examples/samples.csv). Expect one missing frequency and one temperature outside the profile. Replace the input with the action's raw CSV. Use the exact profile revision that generated the action. Check missing counts before comparing minimum, maximum and out-of-range readings. Reject duplicate, incomplete or contradictory rows. Signed current conventions vary by driver. Confirm units and charging direction before interpreting a trend. This analysis never writes to the phone.
+
+## Pinpoint a missing reading
+
+Run `python3 scripts/profile.py examples/gaming.json --summarize examples/samples.csv --details`. The CPU policy is missing at sample 2 and battery temperature is outside the profile at sample 3. Check the sample indices against the capture clock before comparing signed current. Keep unavailable readings distinct from zero and preserve the original CSV. These observations alone do not justify changing thermal controls.

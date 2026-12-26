@@ -34,3 +34,12 @@ class WorkflowTests(unittest.TestCase):
         packages["node_modules/@lab/w"] = {"version": "1"}
         packages["node_modules/t/node_modules/@lab/w"] = {"version": "2"}
         self.assertEqual(tool.run(self.case)["multiple_versions"]["@lab/w"], ["1", "2"])
+
+    def test_source_change_with_same_version(self):
+        key = "node_modules/widget"
+        for side in ("before", "after"):
+            self.case[side]["packages"][key] = dict(version="1.0.0", hasInstallScript=True,
+                                                     resolved="https://example.invalid/"+side)
+        report = tool.run(self.case)
+        self.assertEqual(report["review_install_scripts"], [key])
+        self.assertNotIn("https", str(report))

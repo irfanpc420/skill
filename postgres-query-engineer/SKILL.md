@@ -26,3 +26,7 @@ Read a single exported EXPLAIN JSON array. Rows in the output use child index pa
 ## Delivery
 
 Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
+
+## Test the investigation threshold
+
+Compare 199 and 200 actual rows with a 20-row estimate at the root. Only the latter reaches the tenfold review threshold. Inspect the earliest divergent child and compare representative parameter distributions before changing an index. Record actual loop counts and avoid adding inclusive parent and child timing.

@@ -25,6 +25,10 @@ Supply a named state list, initial state, transitions [source,event,destination]
 
 Use `uncovered_transitions[].trace` to generate one test per missing reachable edge. Each sequence starts from the initial state and takes a shortest path to the source. Assert each destination and count emitted effects separately. For the example, Load → Success → Refresh must return to Loading with exactly one new request. Verify that a late response from the earlier request cannot replace the refreshed data.
 
+## Prove that duplicate taps are harmless
+
+Inspect `ignored_events` and replay the reported step against the real ViewModel with a delayed fake repository. The sample ignores Load at step 2 and accepts Failure or Success next. Rotate the screen during loading. Verify one outbound operation, one restored state and a single retry after failure. A correct reducer alone cannot prevent duplicate effects.
+
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.

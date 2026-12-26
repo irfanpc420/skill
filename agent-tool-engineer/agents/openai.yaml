@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Tool Engineer"
+  short_description: "Validate tool batches and match parallel results"
+  default_prompt: "Use $agent-tool-engineer to reproduce the broken tool turn, repair the adapter and test parallel completion plus interrupted streaming with fake tools."

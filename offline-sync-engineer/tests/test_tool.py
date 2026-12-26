@@ -29,3 +29,11 @@ class WorkflowTests(unittest.TestCase):
     def test_arrays_are_atomic(self):
         self.assertIsNone(tool.run(dict(base={"x": []}, local={"x": [True]},
                                         remote={"x": [1]}))["merged"])
+
+    def test_merge_symmetry_and_retry(self):
+        self.case["remote"]["title"] = "Draft"
+        merged = tool.run(self.case)["merged"]
+        swapped = dict(self.case, local=self.case["remote"], remote=self.case["local"])
+        self.assertEqual(merged, tool.run(swapped)["merged"])
+        self.assertEqual(merged, tool.run(dict(self.case, remote=merged))["merged"])
+        self.assertEqual(merged, {"title": "Review", "info": {"rank": 2}, "tags": ["team"]})

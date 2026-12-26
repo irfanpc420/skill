@@ -14,6 +14,7 @@
   "critical": [
     "b"
   ],
+  "min_slice_delta": {"mobile": -0.05},
   "floor": 0.8,
   "slices": {
     "mobile": [
