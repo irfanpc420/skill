@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 48 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 53 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -11,11 +11,13 @@
 
 # Skill Hub
 
-**48 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+**53 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **Version 8** · [Microsoft Office pack](#microsoft-office) · [Excel to PowerPoint and Word](OFFICE.md) · [48 practical exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation) · [Check your installation](#skill-packs)
+> **Version 9** · [Product analytics](#product-analytics) · [Build an offline dashboard](ANALYTICS.md) · [53 field exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation)
 >
-> Eight new packages build, inspect and reconcile editable Office files. Each package includes regression tests and an exercise with expected evidence. Start with [form drift](browser-interaction-engineer/SKILL.md#local-exercise), [cache coverage](llm-cache-engineer/SKILL.md#local-exercise) or [clean video stills](video-production-studio/SKILL.md#local-exercise).
+> Five new skills audit events, trace conversion, measure retention, check experiments and reconcile subscriber revenue. Run `python3 analytics.py --out ../review` to explore the local sample.
+>
+> **Microsoft Office** · [Eight Office skills](#microsoft-office) · [From Excel to PowerPoint and Word](OFFICE.md)
 
 > **Added in v6** · [Agent recovery](agent-recovery-engineer/) · [Streaming tools](streaming-tool-engineer/) · [MCP](mcp-server-developer/) · [Retrieval](retrieval-evaluation-engineer/) · [Offline web](offline-web-engineer/) · [Android frames](android-frame-engineer/) · [glTF](gltf-performance-engineer/) · [Subtitles](subtitle-timing-engineer/)
 
@@ -65,6 +67,7 @@ By default the command only reads the skill documents. `--answers` includes the 
 
 | Explore by task | Pack name | Skills |
 | --- | --- | ---: |
+| [Product analytics](#product-analytics) | `analytics` | 5 |
 | [Microsoft Office](#microsoft-office) | `office` | 8 |
 | [Agents and browsers](#agents-and-browsers) | `agents` | 8 |
 | [Video production](#video-production) | `video` | 4 |
@@ -106,6 +109,24 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 ```
 
 ## Catalog
+
+### Product analytics
+
+[Build an offline review](ANALYTICS.md) using three CSV exports. The default run needs only Python 3.10+. Open the resulting `index.html` and compare the counts with `report.json`.
+
+```sh
+python3 analytics.py --out ../product-review
+python3 hub.py install --pack analytics --to ~/.agents/skills
+python3 hub.py drill --pack analytics --check
+```
+
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Event Log Auditor](event-log-auditor/) | Check event coverage, retries and outages | [CSV](event-log-auditor/examples/events.csv) |
+| [Conversion Funnel Engineer](conversion-funnel-engineer/) | Measure ordered conversion and stage losses | [CSV](conversion-funnel-engineer/examples/events.csv) |
+| [Cohort Retention Analyst](cohort-retention-analyst/) | Separate observed returns from pending days | [CSV](cohort-retention-analyst/examples/events.csv) |
+| [A/B Test Analyst](ab-test-analyst/) | Check allocation and quantify binary lift | [CSV](ab-test-analyst/examples/experiment.csv) |
+| [Recurring Revenue Analyst](recurring-revenue-analyst/) | Reconcile MRR movements and retention | [CSV](recurring-revenue-analyst/examples/mrr.csv) |
 
 ### Microsoft Office
 

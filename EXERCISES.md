@@ -4,6 +4,12 @@ Use these tasks to evaluate an agent on local examples. Follow the skill link fo
 
 Run `python3 hub.py drill --pack agents --json` for prompts or add `--answers` for review criteria. The optional `--check` runs packaged regression tests. Assess the agent’s work separately.
 
+## [A/B Test Analyst](ab-test-analyst/SKILL.md#local-exercise)
+
+**Challenge a positive result** · Compare the result against thresholds of 3 and 10 percentage points as a sensitivity exercise. Then change only the planned treatment share to 0.70.
+
+[Source tests](ab-test-analyst/tests/test_decision.py) · `python3 hub.py drill ab-test-analyst --check`
+
 ## [Accessibility Engineer](accessibility-engineer/SKILL.md#local-exercise)
 
 **Audit composite widgets** · Give a listbox id x, aria-owns "x x" and aria-activedescendant "a b". Reproduce and repair the references.
@@ -94,6 +100,18 @@ Run `python3 hub.py drill --pack agents --json` for prompts or add `--answers` f
 
 [Source tests](cli-tool-developer/tests/test_decision.py) · `python3 hub.py drill cli-tool-developer --check`
 
+## [Cohort Retention Analyst](cohort-retention-analyst/SKILL.md#local-exercise)
+
+**Audit the denominator** · Reconcile day 7 and day 14. Add a second edit for one existing returning user on the same day under a new event ID.
+
+[Source tests](cohort-retention-analyst/tests/test_decision.py) · `python3 hub.py drill cohort-retention-analyst --check`
+
+## [Conversion Funnel Engineer](conversion-funnel-engineer/SKILL.md#local-exercise)
+
+**Find the bottleneck** · Identify the largest absolute stage loss. Shorten the window from 48 hours to one hour. Reconcile the new eligible population and completions.
+
+[Source tests](conversion-funnel-engineer/tests/test_decision.py) · `python3 hub.py drill conversion-funnel-engineer --check`
+
 ## [Data Pipeline Engineer](data-pipeline-engineer/SKILL.md#local-exercise)
 
 **Reconcile accepted amounts** · Reconcile the example sales CSV and explain why summing every numeric-looking cell would overstate the load.
@@ -111,6 +129,30 @@ Run `python3 hub.py drill --pack agents --json` for prompts or add `--answers` f
 **Compare theme overrides** · Override paper with #101112 for a night theme. Find a formerly readable foreground and repair its alias without altering the day theme.
 
 [Source tests](design-system-engineer/tests/test_decision.py) · `python3 hub.py drill design-system-engineer --check`
+
+## [Event Log Auditor](event-log-auditor/SKILL.md#local-exercise)
+
+**Audit a stalled feed** · Move the cutoff to April 25 at midnight UTC. Determine which validation rule changes and explain how you would investigate it.
+
+[Source tests](event-log-auditor/tests/test_decision.py) · `python3 hub.py drill event-log-auditor --check`
+
+## [Excel Formula Auditor](excel-formula-auditor/SKILL.md#local-exercise)
+
+Find a constant and a divergent calculation in the sales column. Repair a copy using the approved first formula.
+
+[Source tests](excel-formula-auditor/tests/test_decision.py) · `python3 hub.py drill excel-formula-auditor --check`
+
+## [Excel Model Studio](excel-model-studio/SKILL.md#local-exercise)
+
+Build a model with a fixed plan and three volume scenarios. Switch Base to High and explain which totals move.
+
+[Source tests](excel-model-studio/tests/test_decision.py) · `python3 hub.py drill excel-model-studio --check`
+
+## [Excel Reconciliation Engineer](excel-reconciliation-engineer/SKILL.md#local-exercise)
+
+Match the two example ledgers within one cent, then set tolerance to zero and compare exceptions.
+
+[Source tests](excel-reconciliation-engineer/tests/test_decision.py) · `python3 hub.py drill excel-reconciliation-engineer --check`
 
 ## [Frontend Performance Engineer](frontend-performance-engineer/SKILL.md#local-exercise)
 
@@ -166,11 +208,35 @@ Run `python3 hub.py drill --pack agents --json` for prompts or add `--answers` f
 
 [Source tests](postgres-query-engineer/tests/test_decision.py) · `python3 hub.py drill postgres-query-engineer --check`
 
+## [Power Query Engineer](power-query-engineer/SKILL.md#local-exercise)
+
+Combine the two differently ordered CSV files. Duplicate the north invoice in the south file in a temporary copy.
+
+[Source tests](power-query-engineer/tests/test_decision.py) · `python3 hub.py drill power-query-engineer --check`
+
+## [PowerPoint Layout Auditor](powerpoint-layout-auditor/SKILL.md#local-exercise)
+
+Repair the sample boxes and keep the smallest type at or above 12 points.
+
+[Source tests](powerpoint-layout-auditor/tests/test_decision.py) · `python3 hub.py drill powerpoint-layout-auditor --check`
+
+## [PowerPoint Story Studio](powerpoint-story-studio/SKILL.md#local-exercise)
+
+Build the sample review. Add a seventh period with forecast 5 and plan 6, then inspect the native chart and notes.
+
+[Source tests](powerpoint-story-studio/tests/test_decision.py) · `python3 hub.py drill powerpoint-story-studio --check`
+
 ## [Python Architecture Engineer](python-architecture-engineer/SKILL.md#local-exercise)
 
 **Enforce module boundaries** · Forbid imports from ui to pricing.rules in the sample. Find the shortest violating path and remove one edge in a copy.
 
 [Source tests](python-architecture-engineer/tests/test_decision.py) · `python3 hub.py drill python-architecture-engineer --check`
+
+## [Recurring Revenue Analyst](recurring-revenue-analyst/SKILL.md#local-exercise)
+
+**Explain growth despite churn** · Reconcile the closing balance. Change the first new account to a prior payer and describe which values should change.
+
+[Source tests](recurring-revenue-analyst/tests/test_decision.py) · `python3 hub.py drill recurring-revenue-analyst --check`
 
 ## [Release Engineer](release-engineer/SKILL.md#local-exercise)
 
@@ -243,42 +309,6 @@ Run `python3 hub.py drill --pack agents --json` for prompts or add `--answers` f
 **Compare release timing by media type** · Compare two sanitized local HARs with equal image counts but one missing image timing in the second.
 
 [Source tests](web-android-reverse-engineering/tests/test_decision.py) · `python3 hub.py drill web-android-reverse-engineering --check`
-
-## [Excel Model Studio](excel-model-studio/SKILL.md#local-exercise)
-
-Build a model with a fixed plan and three volume scenarios. Switch Base to High and explain which totals move.
-
-[Source tests](excel-model-studio/tests/test_decision.py) · `python3 hub.py drill excel-model-studio --check`
-
-## [Excel Formula Auditor](excel-formula-auditor/SKILL.md#local-exercise)
-
-Find a constant and a divergent calculation in the sales column. Repair a copy using the approved first formula.
-
-[Source tests](excel-formula-auditor/tests/test_decision.py) · `python3 hub.py drill excel-formula-auditor --check`
-
-## [Excel Reconciliation Engineer](excel-reconciliation-engineer/SKILL.md#local-exercise)
-
-Match the two example ledgers within one cent, then set tolerance to zero and compare exceptions.
-
-[Source tests](excel-reconciliation-engineer/tests/test_decision.py) · `python3 hub.py drill excel-reconciliation-engineer --check`
-
-## [Power Query Engineer](power-query-engineer/SKILL.md#local-exercise)
-
-Combine the two differently ordered CSV files. Duplicate the north invoice in the south file in a temporary copy.
-
-[Source tests](power-query-engineer/tests/test_decision.py) · `python3 hub.py drill power-query-engineer --check`
-
-## [PowerPoint Story Studio](powerpoint-story-studio/SKILL.md#local-exercise)
-
-Build the sample review. Add a seventh period with forecast 5 and plan 6, then inspect the native chart and notes.
-
-[Source tests](powerpoint-story-studio/tests/test_decision.py) · `python3 hub.py drill powerpoint-story-studio --check`
-
-## [PowerPoint Layout Auditor](powerpoint-layout-auditor/SKILL.md#local-exercise)
-
-Repair the sample boxes and keep the smallest type at or above 12 points.
-
-[Source tests](powerpoint-layout-auditor/tests/test_decision.py) · `python3 hub.py drill powerpoint-layout-auditor --check`
 
 ## [Word Report Studio](word-report-studio/SKILL.md#local-exercise)
 

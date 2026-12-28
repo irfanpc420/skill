@@ -344,6 +344,7 @@ def game(folder):
 
 
 def main():
+    from analytics_checks import run as analytics_checks
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, help="New JSON report path")
     args = parser.parse_args()
@@ -357,6 +358,7 @@ def main():
                   "exercises": lambda: exercises(folder),
                   "release_scenarios": lambda: release_scenarios(folder),
                   "office": lambda: office_checks(folder),
+                  "analytics": lambda: analytics_checks(folder),
                   "engineering": lambda: engineering_checks(folder),
                   "native_inputs": lambda: native_inputs(folder),
                   "profile_to_zip": lambda: module_check(folder),

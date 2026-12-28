@@ -1,0 +1,4 @@
+interface:
+  display_name: "A/B Test Analyst"
+  short_description: "Check allocation and quantify binary lift"
+  default_prompt: "Use $ab-test-analyst to audit assignment counts, verify the fixed horizon and report absolute lift with uncertainty and a decision threshold."

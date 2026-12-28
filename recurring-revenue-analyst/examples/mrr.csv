@@ -1,0 +1,11 @@
+account,currency,opening,closing,paid_before
+acct0,USD,0.00,700.00,0
+acct1,USD,0.00,200.00,1
+acct2,USD,1400.00,1800.00,1
+acct3,USD,900.00,660.00,1
+acct4,USD,400.00,0.00,1
+acct5,USD,1100.00,1100.00,1
+acct6,USD,600.00,600.00,1
+acct7,USD,500.00,500.00,1
+acct8,USD,500.00,500.00,1
+acct9,USD,0.00,0.00,0

@@ -1,0 +1,18 @@
+{
+  "until": "2026-04-15T00:00:00Z",
+  "events": [
+    "visit",
+    "signup",
+    "activate",
+    "publish",
+    "edit"
+  ],
+  "required": [
+    "visit",
+    "signup",
+    "activate",
+    "publish",
+    "edit"
+  ],
+  "max_gap_hours": 48
+}

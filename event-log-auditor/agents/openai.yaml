@@ -1,0 +1,4 @@
+interface:
+  display_name: "Event Log Auditor"
+  short_description: "Check event coverage, retries and outages"
+  default_prompt: "Use $event-log-auditor to trace a suspicious conversion drop back to its event feed and reconcile the rows."

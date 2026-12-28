@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recurring Revenue Analyst"
+  short_description: "Reconcile MRR movements and retention"
+  default_prompt: "Use $recurring-revenue-analyst to explain subscription revenue changes, reconcile independent totals and separate existing-account retention from acquisition."

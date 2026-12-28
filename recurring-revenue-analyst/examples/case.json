@@ -1,0 +1,6 @@
+{
+  "currency": "USD",
+  "expected_opening": "5400.00",
+  "expected_closing": "6060.00",
+  "expected_accounts": 10
+}

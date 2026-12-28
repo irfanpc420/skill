@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conversion Funnel Engineer"
+  short_description: "Measure ordered conversion and stage losses"
+  default_prompt: "Use $conversion-funnel-engineer to reconstruct the first-entry conversion path, separate pending windows and verify the largest stage loss."

@@ -67,5 +67,12 @@
     "powerpoint-layout-auditor",
     "word-report-studio",
     "word-template-engineer"
+  ],
+  "analytics": [
+    "event-log-auditor",
+    "conversion-funnel-engineer",
+    "cohort-retention-analyst",
+    "ab-test-analyst",
+    "recurring-revenue-analyst"
   ]
 }

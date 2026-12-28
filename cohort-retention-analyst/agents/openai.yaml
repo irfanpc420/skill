@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cohort Retention Analyst"
+  short_description: "Separate observed returns from pending days"
+  default_prompt: "Use $cohort-retention-analyst to build a maturity-adjusted retention table and explain changes in eligible denominators."
