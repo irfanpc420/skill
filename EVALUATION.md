@@ -28,6 +28,23 @@ For hands-on testing, make copies of the input files outside the installed skill
 | [Spans](observability-engineer/examples/case.json) | Move the cache call's start to 75 | Coverage remains 90 ms as the overlap disappears |
 | [Compose events](android-compose-developer/examples/case.json) | Append Refresh to the trace | The uncovered list becomes empty |
 
+## Reproduce the v6 cases
+
+Run `python3 hub.py demo NAME` with any skill in the table. Use `python3 hub.py test NAME` for adverse cases. The offline web test starts a loopback server and turns off networking in its own disposable browser context. The recovery tool interrupts disposable child processes and never dispatches real actions.
+
+| Package | Expected evidence |
+| --- | --- |
+| [Agent recovery](agent-recovery-engineer/) | Crash after receiver commit leaves one write with the idempotent receiver and two with blind retry |
+| [Streaming tools](streaming-tool-engineer/) | Interleaved fragments reconstruct two calls in index order |
+| [MCP server](mcp-server-developer/) | A real stdio child returns one response per request and none for the notification |
+| [Retrieval](retrieval-evaluation-engineer/) | Unchanged aggregate nDCG hides a lost cancellation result |
+| [Offline web](offline-web-engineer/) | Offline reload preserves public CSS and a query variant remains unavailable |
+| [Android frames](android-frame-engineer/) | Two consecutive misses and a later miss against a shorter deadline |
+| [glTF performance](gltf-performance-engineer/) | One mesh contributes ten triangles across two submissions |
+| [Subtitle timing](subtitle-timing-engineer/) | The first cue begins at 725 ms. Cue three exceeds the reading rate |
+
+The integration check passes tool call objects into the transcript validator and an exported SRT into the video timeline importer. It also compares raw Android input, checks a generated static snapshot and round-trips an unwrapped glTF scene. No real model quality, external transaction, Android device performance or hosted service availability is inferred from these checks.
+
 ## Check the immersive website builder
 
 [Threshold Studio](threshold-studio/) exercises local site generation, frame extraction, panoramas, accessible navigation, a touch branch, media loss, script-free reading, reload and saved stops. The tests require FFmpeg with VP9 and WebP, Pillow and Playwright Chromium. Unit tests run offline. [Original reference sources](https://github.com/irfanpc420/threshold-studio) are linked separately and pinned by revision and file digest for optional import.

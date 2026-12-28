@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Frame Engineer"
+  short_description: "Locate missed Android frame deadlines in gfxinfo captures"
+  default_prompt: "Use $android-frame-engineer to find the affected window and frame burst, correlate with a trace and verify the fix on the same scrolling journey."

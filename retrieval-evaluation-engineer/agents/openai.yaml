@@ -1,0 +1,4 @@
+interface:
+  display_name: "Retrieval Evaluation Engineer"
+  short_description: "Compare lexical and hybrid search on judged queries"
+  default_prompt: "Use $retrieval-evaluation-engineer to compare the current retriever with a hybrid candidate, identify lost answers by group and verify one targeted improvement."

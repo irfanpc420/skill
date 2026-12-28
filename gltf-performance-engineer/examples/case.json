@@ -1,0 +1,75 @@
+{
+  "budgets": {
+    "triangles": 8,
+    "primitive_submissions": 2
+  },
+  "asset_data": {
+    "asset": {
+      "version": "2.0"
+    },
+    "scenes": [
+      {
+        "nodes": [
+          0,
+          1
+        ]
+      },
+      {
+        "nodes": [
+          2
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "mesh": 0
+      },
+      {
+        "mesh": 0,
+        "extensions": {
+          "EXT_mesh_gpu_instancing": {
+            "attributes": {
+              "TRANSLATION": 2
+            }
+          }
+        }
+      },
+      {
+        "mesh": 1
+      }
+    ],
+    "meshes": [
+      {
+        "primitives": [
+          {
+            "attributes": {
+              "POSITION": 0
+            },
+            "indices": 1
+          }
+        ]
+      },
+      {
+        "primitives": [
+          {
+            "attributes": {
+              "POSITION": 0
+            },
+            "mode": 5
+          }
+        ]
+      }
+    ],
+    "accessors": [
+      {
+        "count": 4
+      },
+      {
+        "count": 6
+      },
+      {
+        "count": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "glTF Performance Engineer"
+  short_description: "Budget glTF and GLB geometry across scene instances"
+  default_prompt: "Use $gltf-performance-engineer to inspect the shipped scene, locate expensive primitives and confirm a geometry reduction without losing visual quality."

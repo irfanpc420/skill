@@ -1,0 +1,47 @@
+{
+  "k": 1,
+  "documents": {
+    "a": "Update shipping address on order",
+    "b": "Cancel a paid order",
+    "c": "Change password",
+    "d": "Download invoices"
+  },
+  "queries": [
+    {
+      "id": "billing",
+      "query": "receipt copy",
+      "grades": {
+        "d": 3
+      },
+      "semantic": [
+        "d",
+        "b"
+      ],
+      "group": "paraphrase"
+    },
+    {
+      "id": "access",
+      "query": "Change password",
+      "grades": {
+        "c": 3
+      },
+      "semantic": [
+        "c",
+        "b"
+      ],
+      "group": "exact"
+    },
+    {
+      "id": "cancel",
+      "query": "cancel order",
+      "grades": {
+        "b": 3
+      },
+      "semantic": [
+        "a",
+        "b"
+      ],
+      "group": "action"
+    }
+  ]
+}

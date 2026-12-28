@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCP Server Developer"
+  short_description: "Build and test a local MCP server over standard input"
+  default_prompt: "Use $mcp-server-developer to build a minimal MCP tool with validated arguments, connect it to the host and verify initialization, discovery and failure behavior."

@@ -1,0 +1,7 @@
+{
+  "public": [
+    "index.html",
+    "style.css"
+  ],
+  "max_bytes": 16000
+}

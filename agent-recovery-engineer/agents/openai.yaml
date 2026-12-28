@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Recovery Engineer"
+  short_description: "Recover interrupted tool effects without duplicate writes"
+  default_prompt: "Use $agent-recovery-engineer to reproduce a crash after commit, implement durable recovery and prove the effect count after two resumes."

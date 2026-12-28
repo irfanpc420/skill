@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 32 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 40 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -11,9 +11,11 @@
 
 # Skill Hub
 
-**32 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+**40 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **New** · [Threshold Studio](threshold-studio/) · [Five original walk-in websites](https://github.com/irfanpc420/threshold-studio) · [Interactive tour testing](threshold-studio/references/acceptance.md)
+> **New in v6** · [Agent recovery](agent-recovery-engineer/) · [Streaming tools](streaming-tool-engineer/) · [MCP](mcp-server-developer/) · [Retrieval](retrieval-evaluation-engineer/) · [Offline web](offline-web-engineer/) · [Android frames](android-frame-engineer/) · [glTF](gltf-performance-engineer/) · [Subtitles](subtitle-timing-engineer/)
+
+> **Immersive web** · [Threshold Studio](threshold-studio/) · [Five original walk-in websites](https://github.com/irfanpc420/threshold-studio) · [Interactive tour testing](threshold-studio/references/acceptance.md)
 
 > **Video** · [Video Production Studio](video-production-studio/) · [Direction and generation](video-production-studio/references/direction.md) · [Editing template](video-production-studio/examples/edit.json)
 
@@ -46,10 +48,10 @@ Start a fresh session in your project and try a specific request.
 
 | Explore by task | Pack name | Skills |
 | --- | --- | ---: |
-| [Agents and browsers](#agents-and-browsers) | `agents` | 4 |
-| [Video production](#video-production) | `video` | 3 |
-| [Web and design](#web-and-design) | `web` | 6 |
-| [Android apps and games](#android-apps-and-games) | `android` | 4 |
+| [Agents and browsers](#agents-and-browsers) | `agents` | 8 |
+| [Video production](#video-production) | `video` | 4 |
+| [Web and design](#web-and-design) | `web` | 7 |
+| [Android apps and games](#android-apps-and-games) | `android` | 6 |
 | [Device diagnostics](#device-diagnostics) | `device` | 3 |
 | [Backend and data](#backend-and-data) | `backend` | 6 |
 | [Build and delivery](#build-and-delivery) | `delivery` | 6 |
@@ -91,6 +93,10 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
+| [Agent Recovery Engineer](agent-recovery-engineer/) | Recover interrupted tool effects without duplicate writes | [Crash matrix](agent-recovery-engineer/examples/case.json) |
+| [Streaming Tool Engineer](streaming-tool-engineer/) | Reassemble interleaved SSE tool calls and reject partial turns | [Interleaved SSE](streaming-tool-engineer/examples/case.json) |
+| [MCP Server Developer](mcp-server-developer/) | Build and test a local MCP server over standard input | [Working stdio server](mcp-server-developer/examples/case.json) |
+| [Retrieval Evaluation Engineer](retrieval-evaluation-engineer/) | Compare lexical and hybrid search on judged queries | [Hybrid ranking replay](retrieval-evaluation-engineer/examples/case.json) |
 | [Agent Tool Engineer](agent-tool-engineer/) | Find missing replies and malformed tool arguments | [Parallel calls](agent-tool-engineer/examples/case.json) |
 | [LLM Cache Engineer](llm-cache-engineer/) | Measure observed prompt reuse by provider and model | [Cache coverage](llm-cache-engineer/examples/case.json) |
 | [Browser Interaction Engineer](browser-interaction-engineer/) | Verify clicks and typed values after DOM updates | [Draft editor](browser-interaction-engineer/examples/case.json) |
@@ -100,6 +106,7 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
+| [Subtitle Timing Engineer](subtitle-timing-engineer/) | Correct subtitle drift and export timed SRT or WebVTT | [Piecewise caption sync](subtitle-timing-engineer/examples/case.json) |
 | [Video Production Studio](video-production-studio/) | Generate original motion, cut footage, mix dialogue and verify exports | [First Light](video-production-studio/examples/case.json) |
 
 The video pack also includes [Design System Engineer](design-system-engineer/) and [Accessibility Engineer](accessibility-engineer/) for consistent colors and accessible video player controls. Run `python3 hub.py demo video-production-studio` to preview the timeline. See [setup](video-production-studio/README.md) before rendering.
@@ -112,6 +119,7 @@ python3 hub.py run video-production-studio render video-production-studio/exampl
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
+| [Offline Web Engineer](offline-web-engineer/) | Build a public offline shell and test network loss | [Offline reload](offline-web-engineer/examples/case.json) |
 | [Threshold Studio](threshold-studio/) | Build interactive walk-in sites from video, panoramas or procedural scenes | [Vesper pavilion](https://github.com/irfanpc420/threshold-studio/tree/main/vesper) |
 | [Senior Web Developer](senior-web-developer/) | Connect responsive UI, API and persistent storage | [Lost booking response](senior-web-developer/examples/workshop.py) |
 | [Accessibility Engineer](accessibility-engineer/) | Repair label associations, ARIA and keyboard flow | [Broken references](accessibility-engineer/examples/case.json) |
@@ -124,6 +132,8 @@ This pack also includes [Browser Interaction Engineer](browser-interaction-engin
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
+| [Android Frame Engineer](android-frame-engineer/) | Locate missed Android frame deadlines in gfxinfo captures | [Frame deadline bursts](android-frame-engineer/examples/case.json) |
+| [glTF Performance Engineer](gltf-performance-engineer/) | Budget glTF and GLB geometry across scene instances | [Scene geometry budget](gltf-performance-engineer/examples/case.json) |
 | [Android Compose Developer](android-compose-developer/) | Build Kotlin UI state, retry and lifecycle handling | [Reducer trace](android-compose-developer/examples/case.json) |
 | [Android Localization Engineer](android-localization-engineer/) | Review strings, plural rules and format arguments | [Resource comparison](android-localization-engineer/examples/case.json) |
 | [Android Startup Engineer](android-startup-engineer/) | Review AndroidX startup latency by device and build | [Matched runs](android-startup-engineer/examples/case.json) |
@@ -171,6 +181,9 @@ This pack also includes [Browser Interaction Engineer](browser-interaction-engin
 
 | Goal | Suggested order | Acceptance check |
 | --- | --- | --- |
+| Recover a lost tool reply | Streaming tools → Agent tool → Agent recovery | Reassemble both calls, reconcile results by ID and count durable writes after restart |
+| Publish a captioned spot | Subtitle timing → Video production | Check the first and last word, cue boundaries and the decoded export |
+| Investigate a slow 3D app | glTF performance → Android games → Android frames | Match asset complexity to a repeatable scene and use the renderer's own timeline for native surfaces |
 | Debug an agent turn | Tool calls → Browser actions → Cache → AI evaluation | Match result IDs, verify the saved state and report cache coverage with task quality |
 | Review a deployment | CI pipeline → Release → Canary → Observability | Check rollout labels, matched traffic and a recovery window |
 | Review a checkout redesign | Web → Accessibility → Frontend performance | Keep keyboard focus through an error and compare cold transfer |
@@ -189,7 +202,7 @@ python3 hub.py test job-queue-engineer
 python3 verify.py --report results.json
 ```
 
-The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium, Godot 4, NumPy, FFmpeg and ffprobe. Read [setup and evaluation tasks](EVALUATION.md) first. The 24 non-browser JSON case tools use the Python standard library. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
+The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium, Godot 4, NumPy, FFmpeg and ffprobe. Read [setup and evaluation tasks](EVALUATION.md) first. The eight v6 tools use the Python standard library for their sample runs. The offline web integration suite also needs Chromium and Playwright. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
 
 <details>
 <summary><strong>Adding a skill or upgrading the original Android installation</strong></summary>

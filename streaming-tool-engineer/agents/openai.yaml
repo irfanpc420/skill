@@ -1,0 +1,4 @@
+interface:
+  display_name: "Streaming Tool Engineer"
+  short_description: "Reassemble interleaved SSE tool calls and reject partial turns"
+  default_prompt: "Use $streaming-tool-engineer to replay my sanitized SSE, locate the first corrupt turn, repair the assembler and prove that incomplete streams dispatch nothing."

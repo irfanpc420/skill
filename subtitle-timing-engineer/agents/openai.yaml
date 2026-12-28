@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subtitle Timing Engineer"
+  short_description: "Correct subtitle drift and export timed SRT or WebVTT"
+  default_prompt: "Use $subtitle-timing-engineer to correct subtitle timing using measured speech anchors, preserve the words and report cues that need editorial review."

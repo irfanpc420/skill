@@ -1,0 +1,8 @@
+{
+  "policies": [
+    "idempotent",
+    "uncertain",
+    "blind_retry"
+  ],
+  "resumes": 2
+}

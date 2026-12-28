@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:01,900
+The lanterns come on.
+
+2
+00:00:02,000 --> 00:00:03,800
+Footsteps echo down the hall.
+
+3
+00:00:04,000 --> 00:00:04,550
+A door opens into the courtyard.

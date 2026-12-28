@@ -1,0 +1,4 @@
+html{background:#f6f3e5;color:#254338;font:18px/1.6 system-ui}
+main{margin:14vh auto;padding:1.5rem;max-width:32rem}
+small{letter-spacing:.18em}
+h1{font:clamp(3rem,10vw,6rem)/1 Georgia,serif;letter-spacing:-.05em;margin:1.2rem 0}

@@ -169,6 +169,55 @@ def native_inputs(folder):
     return f"{len(specs)} native file readers agree with their JSON cases"
 
 
+def engineering_checks(folder):
+    cmd = PY + [str(ROOT / "hub.py"), "run"]
+
+    def read(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def invoke(*args):
+        return json.loads(run(folder, cmd + list(args)))
+
+    examples = ROOT / "streaming-tool-engineer/examples"
+    private = folder / "local calls.json"
+    summary = invoke("streaming-tool-engineer", examples / "stream.sse", "--out", private)
+    require(summary == invoke("streaming-tool-engineer", examples / "case.json"), "SSE envelope")
+    calls = read(private)[0]["tool_calls"]
+    case = read(ROOT / "agent-tool-engineer/examples/case.json")
+    case["messages"][1]["tool_calls"] = calls
+    for row, call in zip(case["messages"][2:4], reversed(calls)):
+        row["tool_call_id"] = call["id"]
+    transcript = folder / "assembled transcript.json"
+    transcript.write_text(json.dumps(case), encoding="utf-8")
+    report = invoke("agent-tool-engineer", transcript)
+    require(report["valid"] and report["matched_results"] == 2, "Reassembled tool batch")
+
+    examples = ROOT / "subtitle-timing-engineer/examples"
+    output = folder / "aligned captions.srt"
+    cues = invoke("subtitle-timing-engineer", examples / "track.srt", "--anchors",
+                  examples / "anchors.json", "--out", output)
+    project = invoke("video-production-studio", "import-srt",
+                     ROOT / "video-production-studio/examples/case.json", output)
+    require(len(project["captions"]) == cues["cues"] == 3 and
+            project["captions"][0]["start"] == 17, "Subtitle frame conversion")
+
+    examples = ROOT / "android-frame-engineer/examples"
+    require(invoke("android-frame-engineer", examples / "frames.txt", "--raw") ==
+            invoke("android-frame-engineer", examples / "case.json"), "Raw frame stats")
+    asset = read(ROOT / "gltf-performance-engineer/examples/case.json")
+    model = folder / "sample scene.gltf"
+    model.write_text(json.dumps(asset["asset_data"]), encoding="utf-8")
+    result = invoke("gltf-performance-engineer", model, "--max-triangles", "8")
+    require(result["over"] == ["triangles"], "Scene geometry")
+
+    destination = folder / "static snapshot"
+    public = invoke("offline-web-engineer", ROOT / "offline-web-engineer/examples/case.json",
+                    "--out", destination)
+    require(set(p.name for p in destination.iterdir()) == set(public["cached"]) | {"sw.js"},
+            "Unexpected public snapshot contents")
+    return "SSE to transcript, SRT to video, Android dump, glTF and public shell"
+
+
 def module_check(folder):
     output = folder / "device"
     run(DRIVER, PY + ["scripts/profile.py", "examples/gaming.json", str(output)])
@@ -219,6 +268,7 @@ def main():
                   "demos_and_install": lambda: demos(folder),
                   "hub_commands": lambda: hub_checks(folder),
                   "packs": lambda: pack_checks(folder),
+                  "engineering": lambda: engineering_checks(folder),
                   "native_inputs": lambda: native_inputs(folder),
                   "profile_to_zip": lambda: module_check(folder),
                   "browser_to_analyzer": lambda: routes(folder),

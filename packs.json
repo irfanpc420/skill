@@ -3,7 +3,11 @@
     "agent-tool-engineer",
     "llm-cache-engineer",
     "browser-interaction-engineer",
-    "ai-evaluation-engineer"
+    "ai-evaluation-engineer",
+    "agent-recovery-engineer",
+    "streaming-tool-engineer",
+    "mcp-server-developer",
+    "retrieval-evaluation-engineer"
   ],
   "web": [
     "senior-web-developer",
@@ -11,13 +15,16 @@
     "frontend-performance-engineer",
     "design-system-engineer",
     "browser-interaction-engineer",
-    "threshold-studio"
+    "threshold-studio",
+    "offline-web-engineer"
   ],
   "android": [
     "android-compose-developer",
     "android-localization-engineer",
     "android-startup-engineer",
-    "android-3d-game-developer"
+    "android-3d-game-developer",
+    "android-frame-engineer",
+    "gltf-performance-engineer"
   ],
   "device": [
     "android-root-guide",
@@ -48,6 +55,7 @@
   "video": [
     "video-production-studio",
     "design-system-engineer",
-    "accessibility-engineer"
+    "accessibility-engineer",
+    "subtitle-timing-engineer"
   ]
 }

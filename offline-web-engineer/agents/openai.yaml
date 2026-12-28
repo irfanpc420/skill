@@ -1,0 +1,4 @@
+interface:
+  display_name: "Offline Web Engineer"
+  short_description: "Build a public offline shell and test network loss"
+  default_prompt: "Use $offline-web-engineer to build a bounded offline edition of the public guide. Verify a disconnected reload and prove personalized requests stay outside its cache."
