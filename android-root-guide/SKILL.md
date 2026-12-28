@@ -56,11 +56,3 @@ Read `product_comparison` beside the slot and lock observations. Different Andro
 ## Reconcile verified boot evidence
 
 Read `review` before interpreting slot agreement. Yellow can indicate a custom trust root on a locked device. Orange normally indicates an unlocked device. Stop on conflicts or an unrecognized reported state and check the OEM documentation for that build. An omitted property supplies no evidence. Cross-mode agreement never authorizes relocking.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Add a yellow verified boot observation to the supplied locked ADB sample. Compare it against Fastboot offline.
-
-**Expected evidence** · Hold for custom trust review despite consistent lock bits. Show that neither comparison establishes device identity. Perform no device changes.

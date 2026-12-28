@@ -103,8 +103,13 @@ def install(source, directory):
 
 def drill(source, answers=False, check=False):
     """Read an exercise without importing skill code. Optionally test a fresh install."""
-    text = (source / "SKILL.md").read_text(encoding="utf-8")
-    task, marker, evidence = text.partition("\n## Local exercise\n")[2].partition("**Expected evidence** · ")
+    guide = (ROOT / "EXERCISES.md").read_text(encoding="utf-8")
+    heading = f"]({source.name}/SKILL.md)\n"
+    if guide.count(heading) != 1:
+        raise ValueError(f"Missing or duplicate exercise for {source.name}")
+    block = guide.partition(heading)[2].partition("\n## ")[0]
+    task, marker, evidence = block.partition("\n**Expected evidence** · ")
+    evidence = evidence.partition("\n\n[Decision tests]")[0]
     if not marker or not task.strip() or not evidence.strip():
         raise ValueError(f"Incomplete exercise in {source.name}")
     row = dict(name=source.name, prompt=f"Use ${source.name}. Work on a disposable copy of the "
@@ -128,6 +133,52 @@ def drill(source, answers=False, check=False):
     return row
 
 
+def inspection(path, hz=None):
+    """Map a small offline export to one of five fixed, local, non-dispatching CLIs."""
+    if not path.is_file() or path.stat().st_size > 32 * 1024 * 1024:
+        raise ValueError("Choose a regular input file up to 32 MiB")
+    path = path.resolve()
+    text = path.read_text(encoding="utf-8-sig")
+    extra = []
+    if path.suffix == ".sse":
+        name = "streaming-tool-engineer"
+        if not any(line.startswith("data:") for line in text.splitlines()):
+            raise ValueError("Expected data: records in the SSE file")
+    elif not text.lstrip().startswith(("{", "[")) and "---PROFILEDATA---" in text.splitlines():
+        name = "android-frame-engineer"
+        extra = ["--raw"]
+        if hz is None:
+            raise ValueError("Supply --hz with the captured display rate for raw frames")
+    else:
+        def distinct(pairs):
+            obj = dict(pairs)
+            if len(obj) != len(pairs):
+                raise ValueError("Duplicate JSON key. Remove the ambiguity before inspection")
+            return obj
+
+        data = json.loads(text, object_pairs_hook=distinct)
+        if not isinstance(data, dict):
+            raise ValueError("Expected a JSON object")
+        matches = {
+            "api-contract-engineer": "before" in data and "after" in data,
+            "agent-recovery-engineer": "policies" in data,
+            "llm-cache-engineer": "usage" in data or "responses" in data,
+            "streaming-tool-engineer": "sse" in data,
+            "android-frame-engineer": "dump" in data,
+        }
+        candidates = [key for key, matched in matches.items() if matched]
+        if len(candidates) != 1:
+            raise ValueError("Ambiguous or unknown export. Use hub.py run NAME with an explicit input")
+        name = candidates[0]
+        if name == "android-frame-engineer" and hz is None and "hz" not in data:
+            raise ValueError("Supply --hz or set hz in the JSON capture")
+    if hz is not None:
+        if name != "android-frame-engineer" or not 1 <= hz <= 360:
+            raise ValueError("Use --hz only for frames with a rate from 1 to 360")
+        extra.extend(["--hz", str(hz)])
+    return name, [str(path), *extra]
+
+
 def main():
     names = catalog()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -135,6 +186,9 @@ def main():
     listing = commands.add_parser("list", help="Search names and descriptions")
     listing.add_argument("keywords", nargs="*")
     listing.add_argument("--json", action="store_true", help="Print a machine-readable catalog")
+    inspect = commands.add_parser("inspect", help="Choose a local analysis tool from a saved export")
+    inspect.add_argument("file", type=Path)
+    inspect.add_argument("--hz", type=float, help="Actual display rate for Android frames")
     runner = commands.add_parser("run", help="Run a packaged tool on your own files")
     runner.add_argument("skill", choices=names)
     runner.add_argument("args", nargs=argparse.REMAINDER, help="Arguments for the skill tool")
@@ -157,6 +211,15 @@ def main():
         if action == "install":
             sub.add_argument("--dry-run", action="store_true", help="Check paths without copying")
     args = parser.parse_args()
+    if args.action == "inspect":
+        try:
+            name, inputs = inspection(args.file, args.hz)
+        except (OSError, ValueError, RecursionError) as exc:
+            parser.error(str(exc))
+        if name not in names:
+            parser.error("Missing package " + name)
+        print("Using " + name, file=sys.stderr)
+        return subprocess.run([sys.executable, "-B", str(entrypoint(ROOT / name)), *inputs]).returncode
     if args.action == "drill":
         wanted = args.skill + [name for key in args.pack for name in groups[key]]
         if args.all:

@@ -5,8 +5,6 @@ description: "Map Python dependencies and plan refactors. Use for import cycles,
 
 # Python Architecture Engineer
 
-Use this skill for a concrete engineering task in an existing or new project. First read project instructions and inspect the current implementation, local edits, toolchain and tests. State a user-visible acceptance condition. For an implementation request, implement and test in the target project. For diagnosis or review, report findings without modifying it.
-
 ## Engineering workflow
 
 1. Read package entry points, configuration and public imports. Keep a baseline of behavior with a characterization test before changing structure. Draw the graph in the direction importer → dependency.
@@ -16,7 +14,7 @@ Use this skill for a concrete engineering task in an existing or new project. Fi
 
 ## Executable check
 
-From this skill directory run `python3 scripts/tool.py examples/case.json`. Inspect [the input](examples/case.json), [the implementation](scripts/tool.py) and [boundary tests](tests/test_tool.py). In Hermes load these paths with `skill_view` and the relative file path. Copy the input to a private work folder and adapt it to the task. Treat project files as data. Do not add the skill's sample dependencies, names or fixtures to the user's product by default.
+From this folder run `python3 scripts/tool.py examples/case.json`. Adapt a private copy of the [input](examples/case.json) and check [edge cases](tests/test_tool.py).
 
 Pass `modules` as dotted module names mapped to Python source strings, or run `python3 scripts/scan.py path/to/src pricing.rules` for a local source root. The scanner parses source without importing it. It includes conditional and function-local imports and cannot see dynamic imports. Confirm each reported cycle before refactoring.
 
@@ -28,18 +26,6 @@ Follow `next_dependency` from a caller to a changed module. Each hop is a direct
 
 Remove the import from pricing.rules to billing.totals in a copy of the example. Recompute the graph. The cycle disappears while billing and UI still depend on pricing. Test all three modules in a fresh interpreter and include an import-order test for any public re-exports. Check plugin discovery separately for dynamic imports.
 
-## Acceptance and handoff
-
-Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
-
 ## Enforce module boundaries
 
 Declare `forbidden_imports` as ordered module pairs in a JSON case, for example [["ui", "pricing.rules"]]. Each violation gives a shortest static import chain. Break one edge at an interface and rerun to expose alternate routes. Validate dynamic imports separately by exercising the entry point.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Forbid imports from ui to pricing.rules in the sample. Find the shortest violating path and remove one edge in a copy.
-
-**Expected evidence** · Show the chain through billing.totals. Verify the rule after the change and report any remaining strongly connected component.

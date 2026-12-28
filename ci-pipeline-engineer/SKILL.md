@@ -23,10 +23,6 @@ From this skill folder, run `python3 scripts/tool.py examples/case.json` to see 
 
 Each job has a positive integer duration in seconds and a needs list. The schedule favors the longest remaining dependency chain with lexical ties. It assumes identical runners, fixed durations and no preemption. The example has independent tests competing for slots. Compare makespan against the lower bound before changing the runner count. This heuristic does not guarantee the optimal schedule.
 
-## Delivery
-
-Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
-
 ## Distinguish runner delay from dependency time
 
 Read `queue_seconds` per job. In the sample, unit waits five seconds after build completes while publish starts immediately once all prerequisites finish. Compare the same graph with a third runner. If the critical path is unchanged, measure the browser step itself and avoid claiming that lower aggregate queue time improved end-to-end completion.
@@ -34,11 +30,3 @@ Read `queue_seconds` per job. In the sample, unit waits five seconds after build
 ## Find competing critical paths
 
 Inspect all jobs with zero `slack_seconds` under unlimited runners, including ties omitted from the displayed chain. Compare queue time in the constrained schedule. Shorten a zero-slack step or change capacity separately, then repeat with measured durations. The example unit job can slip 10 seconds before extending the unbounded schedule.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Extend unit to 80 seconds. Explain why optimizing just browser may leave the unrestricted schedule unchanged.
-
-**Expected evidence** · Show both tied jobs at zero slack and an unrestricted path of 130 seconds. Separate runner queueing from dependencies.

@@ -1,0 +1,100 @@
+{
+  "before": {
+    "openapi": "3.0.3",
+    "paths": {
+      "/jobs": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Job": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "info": {
+      "title": "Job service",
+      "version": "1"
+    }
+  },
+  "after": {
+    "openapi": "3.0.3",
+    "paths": {
+      "/jobs": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          },
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/Limit"
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Job": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      },
+      "parameters": {
+        "Limit": {
+          "in": "query",
+          "name": "limit",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "info": {
+      "title": "Job service",
+      "version": "1"
+    }
+  }
+}

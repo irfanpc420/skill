@@ -13,7 +13,7 @@ description: "Realign plain SRT subtitles using measured time anchors. Use for o
 
 ## Run and verify
 
-Start from this skill directory with Python 3.10+. Run `python3 scripts/tool.py examples/case.json` and compare the output with [the operating notes](README.md). Inspect [the implementation](scripts/tool.py) and [boundary tests](tests/test_tool.py) before adapting the approach to a project. Keep private inputs outside the installed package.
+From this folder run `python3 scripts/tool.py examples/case.json`. Adapt a private copy of the [input](examples/case.json) and check [edge cases](tests/test_tool.py).
 
 Use numbered UTF-8 SRT blocks and a separate JSON list of [source_ms, target_ms] pairs. Both columns must increase strictly. Each interval uses exact rational interpolation rounded to integer milliseconds. Outside the range, the closest endpoint's offset is held constant. Negative or collapsed cues fail. The original ordering and words are preserved. WebVTT export escapes markup as plain text.
 
@@ -21,16 +21,6 @@ Warnings identify overlaps, more than two lines, a line above 42 code points and
 
 The sample maps the first cue to 725–2195 ms. The third cue is flagged for speed. Export SRT for the Video Production Studio importer or use .vtt for a browser track. Both paths preserve existing files.
 
-Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
-
 ## Estimate caption room
 
 Choose `max_cps` as an integer in the JSON case. Compare `reading.extra_ms` to the next cue gap. If space runs out, revise the wording or split at a natural pause. Check the final cue against the media end. This counts Unicode code points, so review complex scripts with a fluent reader.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Align the sample at 20 characters per second. Find any cue that needs more room and explain whether it can extend.
-
-**Expected evidence** · The final cue is too fast. Quantify the deficit, distinguish the missing end boundary and verify the exported file by parsing it again.

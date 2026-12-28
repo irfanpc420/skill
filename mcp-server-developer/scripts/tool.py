@@ -111,7 +111,16 @@ def main():
 
         print(json.dumps(result, indent=2, allow_nan=False))
     except (KeyError, TypeError, ValueError, OSError, AttributeError, OverflowError, IndexError) as exc:
-        parser.error(f"{type(exc).__name__}. Check input against the documented format and use fresh output paths.")
+        if isinstance(exc, KeyError):
+            detail = f"Missing key {exc}"
+        elif isinstance(exc, FileExistsError):
+            detail = "Output exists. Choose a new path"
+        elif isinstance(exc, OSError):
+            detail = exc.strerror or "File access failed"
+        else:
+            detail = str(exc) or "Check the input structure"
+        clean = "".join(c if c.isprintable() else " " for c in detail)
+        parser.error(f"{type(exc).__name__}: {clean[:240]}")
 
 
 if __name__ == "__main__":

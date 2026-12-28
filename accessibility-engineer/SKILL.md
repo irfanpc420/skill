@@ -23,10 +23,6 @@ From this skill folder, run `python3 scripts/tool.py examples/case.json` to see 
 
 Supply local rendered HTML as a string or file. The scanner checks duplicate IDs, missing label targets, unresolved ARIA references, missing img alt attributes and positive tabindex. It emits rule names and line numbers only. An empty alt can be correct for a decorative image. Static output cannot establish computed names, visual focus, shadow DOM behavior or WCAG conformance.
 
-## Delivery
-
-Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
-
 ## Trace a label that looks correct
 
 A matching ID can still target a wrapper or a hidden input. For `non_labelable_target`, move the ID to the intended native control and update every referring element. Test two repeated rows with different values. Clicking each label must focus only its own editable field. Check custom form-associated elements in the browser.
@@ -34,11 +30,3 @@ A matching ID can still target a wrapper or a hidden input. For `non_labelable_t
 ## Audit composite widgets
 
 Inspect ownership, flow order and active descendant references after rendering each open state. Resolve duplicate tokens, self-ownership and multiple active IDs before replaying arrow-key navigation. Verify focus announcements in a screen reader because a valid ID alone says nothing about the target role or keyboard behavior.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Give a listbox id x, aria-owns "x x" and aria-activedescendant "a b". Reproduce and repair the references.
-
-**Expected evidence** · Show self-ownership, repeated ownership, multiple active IDs and two missing targets. Verify one active option and no repeated IDs after repair.

@@ -23,10 +23,6 @@ From this skill folder, run `python3 scripts/tool.py examples/case.json` to see 
 
 Supply three JSON objects for one record. Nested objects merge by key. Arrays are atomic. Conflict paths use JSON Pointer escaping. A conflict withholds the merged document and returns affected paths only. In the sample both sides changed the same title. Resolve it deliberately and rerun with the same base before attempting a conditional write.
 
-## Delivery
-
-Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
-
 ## Test commutativity and replay
 
 In a copy of the example set the remote title back to Draft. Expect Review, local rank 2 and the remote team tag. Swap the clients and repeat, then merge the resolved result again with the same base. Require identical output for this disjoint-edit case. Reintroduce the title conflict and verify the storage layer keeps both revisions until resolution.
@@ -34,11 +30,3 @@ In a copy of the example set the remote title back to Draft. Expect Review, loca
 ## Apply reviewed conflict decisions
 
 For a frozen set of three snapshots, supply `resolutions` by JSON Pointer, for example {"/title":"local"}. Choosing the missing side preserves deletion. Unresolved conflicts withhold the document. Regenerate decisions after any revision change because the same path may contain new values. Enforce revision checks when saving.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Resolve the sample title in favor of local. Repeat after remote has independently returned to Draft using the same resolution.
-
-**Expected evidence** · Preserve rank 2 and the team tag in the first run. Reject the stale decision in the second.

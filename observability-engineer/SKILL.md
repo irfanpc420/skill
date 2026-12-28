@@ -23,10 +23,6 @@ From this skill folder, run `python3 scripts/tool.py examples/case.json` to see 
 
 Use spans with id, parent (null for root), name, start and end in milliseconds. The example contains two overlapping calls totalling 120 ms inside a 100 ms request. Coverage is 90 ms. Uncovered time can include uninstrumented waits. A trace with missing parents is partial. The tool does not compute CPU time or a distributed critical path.
 
-## Delivery
-
-Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
-
 ## Investigate gaps on the timeline
 
 Read `gaps_ms` as half-open spans of parent time without direct child coverage. For the widest gap, correlate timestamps with queueing, thread scheduling and local work. Add one scoped span and replay the same request. Confirm that coverage changes while parent duration remains comparable. Missing instrumentation alone cannot diagnose CPU saturation.
@@ -34,11 +30,3 @@ Read `gaps_ms` as half-open spans of parent time without direct child coverage. 
 ## Distinguish concurrency from wall time
 
 Use `parallel_ms` for wall time with at least two direct children active. It counts triple overlap once. Check `peak_children` for fan-out, then compare with queue or pool saturation. Span overlap alone cannot establish CPU parallelism. Touching interval endpoints count as sequential.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Slide the example cache span start from 45 to 75 ms while keeping the end fixed.
-
-**Expected evidence** · Parallel duration falls from 30 to zero. Coverage stays 90 ms and peak direct children drops from two to one.

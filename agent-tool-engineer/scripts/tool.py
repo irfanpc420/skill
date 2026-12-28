@@ -134,8 +134,17 @@ def main():
         if not isinstance(case, dict):
             raise ValueError("Expected an object")
         print(json.dumps(run(case), indent=2, allow_nan=False))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
-        parser.error("Invalid input. Compare fields and types with examples/case.json.")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError) as exc:
+        if isinstance(exc, KeyError):
+            detail = f"Missing key {exc}"
+        elif isinstance(exc, FileExistsError):
+            detail = "Output exists. Choose a new path"
+        elif isinstance(exc, OSError):
+            detail = exc.strerror or "File access failed"
+        else:
+            detail = str(exc) or "Check the input structure"
+        clean = "".join(c if c.isprintable() else " " for c in detail)
+        parser.error(f"{type(exc).__name__}: {clean[:240]}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,591 @@
+{
+  "runtime": "0.3.38",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "cases_sha256": "04a68f442110676313cbf11460f2aa6f4c8d5dcfd177aae2635f45b0c5e188a2",
+  "guides": {
+    "api-contract-engineer": "cc6e8a733e2c628729b44ac8b1afca20aa2a5f37eb537c159a906dc5a66edc6d",
+    "android-frame-engineer": "ca010b7523c2183693cc3301700a16aec4f2976f51290c321ac7c28bdf9e7dee",
+    "agent-recovery-engineer": "01e4ab39c6f1f12a27329b194c8300f45ff597e71dedfedda5122ea8d6f8ee5f",
+    "llm-cache-engineer": "044c3e342edd51e67447c348330e760debafbaa70026f53cc87d9f6f8f5eb768",
+    "streaming-tool-engineer": "06376d4d82aca22b0e25a5ca85ac0d8ae9a01c25093a0ba1ca29552f16343c6f"
+  },
+  "summary": {
+    "api-contract-engineer": {
+      "n": 12,
+      "without": 5,
+      "with_skill": 5,
+      "gained": 1,
+      "lost": 1
+    },
+    "android-frame-engineer": {
+      "n": 12,
+      "without": 4,
+      "with_skill": 5,
+      "gained": 1,
+      "lost": 0
+    },
+    "agent-recovery-engineer": {
+      "n": 12,
+      "without": 5,
+      "with_skill": 5,
+      "gained": 2,
+      "lost": 2
+    },
+    "llm-cache-engineer": {
+      "n": 12,
+      "without": 5,
+      "with_skill": 8,
+      "gained": 4,
+      "lost": 1
+    },
+    "streaming-tool-engineer": {
+      "n": 12,
+      "without": 4,
+      "with_skill": 4,
+      "gained": 1,
+      "lost": 1
+    }
+  },
+  "rows": [
+    {
+      "skill": "api-contract-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 75,
+      "with": "A",
+      "with_tokens": 412
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 75,
+      "with": "A",
+      "with_tokens": 412
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 75,
+      "with": "C",
+      "with_tokens": 412
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 82,
+      "with": "A",
+      "with_tokens": 419
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 82,
+      "with": "C",
+      "with_tokens": 419
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "B",
+      "without_tokens": 82,
+      "with": "B",
+      "with_tokens": 419
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 3,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "B",
+      "with_tokens": 410
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 3,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "A",
+      "with_tokens": 410
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 3,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "A",
+      "with_tokens": 410
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 4,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 75,
+      "with": "A",
+      "with_tokens": 412
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 4,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 75,
+      "with": "A",
+      "with_tokens": 412
+    },
+    {
+      "skill": "api-contract-engineer",
+      "item": 4,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 75,
+      "with": "A",
+      "with_tokens": 412
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 94,
+      "with": "A",
+      "with_tokens": 458
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 94,
+      "with": "A",
+      "with_tokens": 458
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 94,
+      "with": "A",
+      "with_tokens": 458
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 95,
+      "with": "A",
+      "with_tokens": 459
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 95,
+      "with": "A",
+      "with_tokens": 459
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 95,
+      "with": "B",
+      "with_tokens": 459
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 3,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 64,
+      "with": "A",
+      "with_tokens": 428
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 3,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 64,
+      "with": "A",
+      "with_tokens": 428
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 3,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 64,
+      "with": "A",
+      "with_tokens": 428
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 4,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 74,
+      "with": "A",
+      "with_tokens": 438
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 4,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 74,
+      "with": "B",
+      "with_tokens": 438
+    },
+    {
+      "skill": "android-frame-engineer",
+      "item": 4,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 74,
+      "with": "A",
+      "with_tokens": 438
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 77,
+      "with": "A",
+      "with_tokens": 426
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 77,
+      "with": "C",
+      "with_tokens": 426
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 77,
+      "with": "B",
+      "with_tokens": 426
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 417
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 417
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "B",
+      "with_tokens": 417
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 3,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 69,
+      "with": "C",
+      "with_tokens": 418
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 3,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 69,
+      "with": "B",
+      "with_tokens": 418
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 3,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 69,
+      "with": "A",
+      "with_tokens": 418
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 4,
+      "correct": "A",
+      "without": "B",
+      "without_tokens": 73,
+      "with": "B",
+      "with_tokens": 422
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 4,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "A",
+      "with_tokens": 422
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "item": 4,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 73,
+      "with": "C",
+      "with_tokens": 422
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "B",
+      "without_tokens": 86,
+      "with": "A",
+      "with_tokens": 386
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "B",
+      "without_tokens": 86,
+      "with": "A",
+      "with_tokens": 386
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "B",
+      "without_tokens": 86,
+      "with": "A",
+      "with_tokens": 386
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "A",
+      "with_tokens": 370
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "A",
+      "with_tokens": 370
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "A",
+      "with_tokens": 370
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 3,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 72,
+      "with": "A",
+      "with_tokens": 372
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 3,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 72,
+      "with": "C",
+      "with_tokens": 372
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 3,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 72,
+      "with": "B",
+      "with_tokens": 372
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 4,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "A",
+      "with_tokens": 373
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 4,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 73,
+      "with": "C",
+      "with_tokens": 373
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "item": 4,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "B",
+      "with_tokens": 373
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 81,
+      "with": "A",
+      "with_tokens": 395
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 81,
+      "with": "A",
+      "with_tokens": 395
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 81,
+      "with": "C",
+      "with_tokens": 395
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 80,
+      "with": "A",
+      "with_tokens": 394
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 80,
+      "with": "A",
+      "with_tokens": 394
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 80,
+      "with": "A",
+      "with_tokens": 394
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 3,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 77,
+      "with": "C",
+      "with_tokens": 391
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 3,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 77,
+      "with": "C",
+      "with_tokens": 391
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 3,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 77,
+      "with": "C",
+      "with_tokens": 391
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 4,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 82,
+      "with": "A",
+      "with_tokens": 396
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 4,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 82,
+      "with": "A",
+      "with_tokens": 396
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "item": 4,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 82,
+      "with": "A",
+      "with_tokens": 396
+    }
+  ]
+}

@@ -23,10 +23,6 @@ From this skill folder, run `python3 scripts/tool.py examples/case.json` to see 
 
 Supply npm package-lock files using versions 2 or 3. The sample upgrades a direct dependency and leaves an older nested copy. The report compares paths, versions, origin or integrity metadata and lifecycle flags. It lists newly observed install scripts for review. Workspaces and linked packages may require separate inspection. Keep the report private because paths can contain internal package names.
 
-## Delivery
-
-Respect project instructions and existing edits. For implementation requests, make the change in the project, include the regression test and rerun the relevant checks. For review requests, report evidence and locations. Record before and after results, remaining uncertainty and the rollback path. Keep private inputs and generated reports outside the installed skill.
-
 ## Investigate source drift
 
 Keep a package version and its install hook constant while changing only its resolved source in a copy of the lockfile. Verify the path appears in `review_install_scripts`. Trace that path to the requesting workspace, compare the source with the approved registry configuration and inspect changes offline before executing any lifecycle code.
@@ -34,11 +30,3 @@ Keep a package version and its install hook constant while changing only its res
 ## Review unchanged versions
 
 Inspect `source_review` before running install scripts. Check a same-version change against the approved registry and lockfile generator. Missing integrity may reflect a workspace link. Confirm that transition explicitly. The report names package paths and reasons without printing registry URLs or credentials.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Compare two local npm v3 package entries with the same version and a removed integrity value.
-
-**Expected evidence** · Flag integrity removal and source drift without fetching packages. Verify the unchanged pair is quiet.

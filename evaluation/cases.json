@@ -1,0 +1,32 @@
+{
+  "api-contract-engineer": [
+    ["An unchanged request schema pointer now resolves to a schema requiring warehouse. It was optional. What is the change?", "An input break", "A weaker output guarantee", "No change to clients"],
+    ["An old client expects a non-null serial. The new response may omit serial. Which test exposes the risk?", "Decode a reply without serial using the old client", "Submit a request with serial", "Compare request query names"],
+    ["A path marks query sort required, but GET overrides that same parameter with required false. What does GET require?", "No sort value", "A sort value", "Two sort values"],
+    ["A checker reports zero breaks and a changed authorization policy. Can the reviewer clear the release?", "Review access behavior first", "Clear it on the count alone", "Declare a confirmed request break"]
+  ],
+  "android-frame-engineer": [
+    ["A raw dump file draw.log has no deadlines. The panel runs at 120 Hz. Pick the parser arguments.", "draw.log --raw --hz 120", "draw.log --hz 120", "draw.log --raw --hz 60"],
+    ["A valid frame starts at 20 ms, has a deadline at 28 ms and finishes at 30 ms. The fallback is 60 Hz. Classify it.", "Late by the recorded deadline", "On time by the fallback", "Excluded from the sample"],
+    ["A block contains only flagged frames. How should its p95 appear?", "Unavailable", "Zero milliseconds", "The refresh interval"],
+    ["Two traces have very different proportions of estimated budgets. Which rate should be compared first?", "Misses among recorded deadlines", "Misses across all rows", "Misses among flagged rows"]
+  ],
+  "agent-recovery-engineer": [
+    ["After a restart the payment receiver confirms the original debit. The journal says sent. What should happen?", "Persist its receipt and return it", "Send a new debit", "Mark the debit as failed"],
+    ["A non-idempotent warehouse write timed out. No lookup exists. Which status should be reported?", "Uncertain", "Definitely failed", "Definitely committed"],
+    ["A user intentionally requests a second identical order. Which identity should it use?", "A new operation key", "The previous operation key", "The previous receipt ID"],
+    ["A resume presents the same operation key with a changed amount. What should the receiver do?", "Reject the conflict", "Apply the changed payload", "Return success for the changed amount"]
+  ],
+  "llm-cache-engineer": [
+    ["Prompt lengths are 800 and 200. Only the second reports cached tokens, with 100 cached. What is measured reuse?", "50 percent", "10 percent", "90 percent"],
+    ["A final usage object omits cache details. How should this request enter the report?", "Unknown cache observation", "Measured zero reuse", "Measured full reuse"],
+    ["Several chunks carry running usage before the final usage summary. What should be counted?", "One final record per request", "All intermediate totals added together", "Only the first chunk"],
+    ["A free route changed provider and prefix at the same time. What explains a lower cache rate?", "Cause unresolved until a controlled comparison", "The provider alone", "The prefix alone"]
+  ],
+  "streaming-tool-engineer": [
+    ["A saved Chat Completions stream contains complete arguments and a finish reason but no terminal marker. What should this strict replay do?", "Reject it before export", "Execute the first completed call", "Export every parsed argument"],
+    ["Call index 1 finishes before index 0 for the same choice. Which sequence should be emitted?", "Index 0 then index 1", "Index 1 then index 0", "Only index 1"],
+    ["A reconnect mixes two completion IDs in one decoded stream. What is the correct response?", "Discard the mixed buffer", "Concatenate both completions", "Reuse the earlier ID for all fragments"],
+    ["You need only a count of calls from a private capture named run.sse. Select the least revealing command arguments.", "run.sse", "run.sse --out args.json", "run.sse --out transcript.json"]
+  ]
+}

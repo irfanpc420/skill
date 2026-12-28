@@ -13,9 +13,9 @@
 
 **53 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **Version 9** · [Product analytics](#product-analytics) · [Build an offline dashboard](ANALYTICS.md) · [53 field exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation)
+> **Version 10** · [Small-model comparison](evaluation/README.md) · [OpenAPI reference checks](api-contract-engineer/README.md) · [Product analytics](#product-analytics) · [Build an offline dashboard](ANALYTICS.md) · [53 field exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation)
 >
-> Five new skills audit events, trace conversion, measure retention, check experiments and reconcile subscriber revenue. Run `python3 analytics.py --out ../review` to explore the local sample.
+> Practice answers now live outside the installed skills. Run `python3 hub.py run api-contract-engineer api-contract-engineer/examples/references.json` to reproduce the local reference comparison.
 >
 > **Microsoft Office** · [Eight Office skills](#microsoft-office) · [From Excel to PowerPoint and Word](OFFICE.md)
 
@@ -50,6 +50,20 @@ Start a fresh session in your project and try a specific request.
 
 > $agent-tool-engineer Reproduce the lost tool result in this local transcript. Fix the adapter and test out-of-order replies with fake tools.
 
+## Inspect one saved file
+
+For smaller models, the host can pass a selected file directly to the hub. The hub chooses among five local tools and prints the selected name on stderr. Stdout contains the tool's JSON. No model or network connection is required.
+
+```sh
+python3 hub.py inspect api-contract-engineer/examples/references.json
+python3 hub.py inspect llm-cache-engineer/examples/case.json
+python3 hub.py inspect agent-recovery-engineer/examples/case.json
+python3 hub.py inspect streaming-tool-engineer/examples/stream.sse
+python3 hub.py inspect android-frame-engineer/examples/case.json
+```
+
+For a raw Android log use `python3 hub.py inspect frames.txt --hz 120` with the captured rate. Inputs must be local files up to 32 MiB. JSON selection uses before/after, usage/responses, policies, sse or dump. Unknown or overlapping formats stop before dispatch. Use `hub.py run NAME` for explicit control. Inspect findings even after a successful exit.
+
 ## Practice and evaluation
 
 Pick a [field exercise](EXERCISES.md) and give the printed prompt to an agent with the corresponding skill installed. Ask for baseline evidence, one changed input and a reproducible check. For example, switch one completion ID in a saved event stream and verify that the adapter refuses to assemble the two responses together.
@@ -61,7 +75,7 @@ python3 hub.py drill --pack agents --json
 python3 hub.py drill --all --answers --json
 ```
 
-By default the command only reads the skill documents. `--answers` includes the expected evidence. The skills themselves contain the criteria, so these are open-book exercises. `--check` runs each selected package’s decision tests in a fresh temporary installation. It returns 1 for a failure, timeout, skip or fewer than two tests. Use `python3 hub.py test NAME` to see detailed failures. Browser checks need the [test dependencies](EVALUATION.md). Use the agent's actual artifacts and an independent input to grade its work.
+The command reads [the evaluator guide](EXERCISES.md) in the checkout. Only `--answers` prints the criteria. Install the selected package in a separate workspace and keep the guide with the evaluator. Use unseen inputs for comparisons because public examples and tests can suggest answers. `--check` runs each selected package’s decision tests in a fresh temporary installation. It returns 1 for a failure, timeout, skip or fewer than two tests. Use `python3 hub.py test NAME` to see detailed failures. Browser checks need the [test dependencies](EVALUATION.md). Use the agent's actual artifacts and an independent input to grade its work.
 
 ## Skill packs
 

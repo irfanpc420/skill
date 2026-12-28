@@ -18,16 +18,6 @@ Actions support fill by textbox name and exact value, or click by button name an
 
 Use trusted self-contained HTML only. The replay uses a fresh Chromium context and routes HTTP requests locally. This is a test harness and executes fixture JavaScript. No external site or live profile is required. Exit 1 identifies a failed action and phase, exit 2 a setup or input problem.
 
-Return a minimal reproduction, the change or decision, the exact verification command and remaining uncertainty. Keep private input files outside the installed skill.
-
 ## Catch form drift before a click
 
 Enable `"guard_fills": true` in the JSON case. Every fill since the last confirmed click is read back again by frame and exact textbox name. A missing field, hidden field or changed value can stop the action at `pre_click`. Reproduce the rerender and inspect controlled state. A final read cannot guarantee atomic submission, so still verify the saved payload.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Use the local draft editor. Fill a second field that silently resets Title just before Save. Enable guard_fills.
-
-**Expected evidence** · Stop at pre_click without submitting or logging field contents. Fix the reset and demonstrate one confirmed save.

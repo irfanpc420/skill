@@ -1,0 +1,81 @@
+{
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "0.3.38",
+  "rows": [
+    {
+      "skill": "api-contract-engineer",
+      "usage": "usage: tool.py [-h] case",
+      "guide_sha256": "0b3d7eccfec0e36106b0d50a616c6e96c82d1198c0674950fee5b3c23c5d1282",
+      "without": {
+        "arguments": "",
+        "accepted": false,
+        "verified": null
+      },
+      "with": {
+        "arguments": "2 before.json after.json",
+        "accepted": false,
+        "verified": null
+      }
+    },
+    {
+      "skill": "android-frame-engineer",
+      "usage": "usage: tool.py [-h] [--hz HZ] [--raw] case",
+      "guide_sha256": "ca010b7523c2183693cc3301700a16aec4f2976f51290c321ac7c28bdf9e7dee",
+      "without": {
+        "arguments": "120 scroll.log",
+        "accepted": false,
+        "verified": null
+      },
+      "with": {
+        "arguments": "120 scroll.log --raw",
+        "accepted": false,
+        "verified": null
+      }
+    },
+    {
+      "skill": "agent-recovery-engineer",
+      "usage": "usage: tool.py [-h] case",
+      "guide_sha256": "d945a81f6fcf1179e8161034ecb2e28da0f16e5b0a4cd44950fabd8e262f4b8e",
+      "without": {
+        "arguments": "",
+        "accepted": false,
+        "verified": null
+      },
+      "with": {
+        "arguments": "1",
+        "accepted": false,
+        "verified": null
+      }
+    },
+    {
+      "skill": "llm-cache-engineer",
+      "usage": "usage: tool.py [-h] case",
+      "guide_sha256": "044c3e342edd51e67447c348330e760debafbaa70026f53cc87d9f6f8f5eb768",
+      "without": {
+        "arguments": "",
+        "accepted": false,
+        "verified": null
+      },
+      "with": {
+        "arguments": "2023-04-01.json",
+        "accepted": false,
+        "verified": null
+      }
+    },
+    {
+      "skill": "streaming-tool-engineer",
+      "usage": "usage: tool.py [-h] [--out OUT] case",
+      "guide_sha256": "79f3cd34c14145809afb9eb07b8e2bb4034fa799e15622518854a4d0ceafd065",
+      "without": {
+        "arguments": "--out OUT case",
+        "accepted": false,
+        "verified": null
+      },
+      "with": {
+        "arguments": "capture.sse --out calls.json",
+        "accepted": false,
+        "verified": null
+      }
+    }
+  ]
+}

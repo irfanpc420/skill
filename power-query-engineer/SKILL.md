@@ -27,10 +27,4 @@ python3 scripts/tool.py examples/case.json --out combine.pq
 python3 -B -m unittest discover -s tests -v
 ```
 
-Use the [example case](examples/case.json) as the input contract. The [CLI](scripts/tool.py) accepts paths relative to the calling directory. Running the tool without an output path leaves generated files in memory. Review the [decision tests](tests/test_decision.py) and [additional checks](tests/test_tool.py) when extending the implementation.
-
-## Local exercise
-
-Combine the two differently ordered CSV files. Duplicate the north invoice in the south file in a temporary copy.
-
-**Expected evidence** · The clean inputs give two text invoice IDs. The modified copy fails before M export. Check SourceFile and the typed column list.
+Adapt a private copy of the [example](examples/case.json). Omit output paths for an in-memory check.

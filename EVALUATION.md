@@ -1,5 +1,9 @@
 # Skill Hub acceptance checks
 
+## Measured model behavior
+
+[Read the small-model results and limitations](evaluation/README.md). A paired decision probe and an argument generation test measure different abilities. Keep the checkout, answer key and recorded results outside the evaluation workspace. Give each arm equivalent tool access, and change only the supplied instructions. For a deployment comparison record the actual artifact, model and route, input and output tokens, retries, duration, execution errors and a separately verified success criterion. Use a fresh task after revising instructions.
+
 ## Reproduce tool checks
 
 Use a POSIX development host with Python 3.10+, sh, awk and Godot 4 (tested with 4.7.2). Run from the repository root. Use a Python virtual environment. Install browser support once.

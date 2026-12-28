@@ -26,6 +26,25 @@ Each trial runs in a temporary directory with an agent journal and a separate re
 
 Use a nonempty subset of the three policies in the example. Set resumes between 1 and 10. The blind policy is an adverse control confined to temporary data. This exercise tests a single logical operation across process failure. It cannot establish exactly-once delivery across arbitrary external systems, disk failure or a real distributed race.
 
+## Resume a side effect
+
+Locate the last durable checkpoint for the operation. Keep the original actor, workspace, operation key and normalized payload together. A repeated key with a changed payload is a conflict. A new intentional request gets its own key.
+
+| Evidence | Next action |
+| --- | --- |
+| Prepared, never sent | Persist intent and dispatch once |
+| Sent, outcome unknown | Query the receiver by the original key. A timeout alone proves nothing |
+| Receiver committed | Recover the receipt and confirm locally. Do not send a second mutation |
+| Confirmation persisted, user reply interrupted | Replay the stored result only |
+
+Retry an uncertain dispatch only with atomic receiver deduplication under the same key or authoritative proof of no effect. Without either, report uncertainty. Check receipt identity and independent effect count even after an apparently successful response.
+
+## Prove the fix
+
+Run `python3 scripts/tool.py examples/case.json` from this folder. Use one to ten resumes and a subset of `idempotent`, `uncertain`, `blind_retry`. Blind retry is a negative control for disposable data only. Each trial kills a worker between durable checkpoints and reopens separate SQLite stores.
+
+Read `unverified_points` before recommending a policy. In a disposable adapter test race two resumes, expire a lease and deliver a late receipt. Require one receiver write, one truthful result and successful execution of a distinct second request. This fixture alone cannot prove exactly-once behavior on a remote service.
+
 ## Install
 
 Keep the folder intact. Use `~/.agents/skills/agent-recovery-engineer` for Codex, `~/.claude/skills/agent-recovery-engineer` for Claude Code or the active Hermes profile's skills directory. In other agents with file and terminal access, open this directory and ask the agent to follow SKILL.md. Run private captures in your own workspace.

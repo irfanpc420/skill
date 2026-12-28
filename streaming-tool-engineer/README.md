@@ -27,6 +27,17 @@ The sample finishes call 1 before call 0. The result preserves call order and re
 
 For a regression exercise remove the terminal marker. Require a nonzero exit and no new calls file. Keep raw captures out of source control.
 
+## Reconstruct Chat Completions tool calls
+
+From this folder run `python3 scripts/tool.py capture.sse` on a private UTF-8 export. The default output gives counts. Add `--out calls.json` only for a fresh private file containing arguments. For JSON input use [this envelope](examples/case.json). The checker never dispatches tools.
+
+1. Decode bytes incrementally. Separate network chunks from blank-line-delimited SSE events. Join data lines within each event. Keep usage-only chunks separate from calls.
+2. Buffer by request, choice index and tool index. Append argument fragments in arrival order for that slot. Keep IDs stable. Parse each complete argument object once. Emit by tool index even when another call finishes first.
+3. Reject mixed completion IDs, duplicate calls, a missing finish or a missing terminal `[DONE]` in this dialect. On interruption discard partial buffers, reconnect separately and reconcile prior effects before retry. Dispatch nothing from an incomplete turn.
+4. Choose one completed choice. Verify tool names, argument schemas, permissions and receipt IDs before dispatch. Playback proves structure only. Reproduce split UTF-8, interleaved calls and truncation in the project's decoder.
+
+This adapter concatenates name fragments. Normalize providers that repeat entire names upstream. Responses API events need a separate parser.
+
 ## Install
 
 Keep the folder intact. Use `~/.agents/skills/streaming-tool-engineer` for Codex, `~/.claude/skills/streaming-tool-engineer` for Claude Code or the active Hermes profile's skills directory. In other agents with file and terminal access, open this directory and ask the agent to follow SKILL.md. Run private captures in your own workspace.

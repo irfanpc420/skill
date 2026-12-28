@@ -26,8 +26,9 @@ def run(case):
     results = []
     for window, lines in enumerate(windows(case["dump"]), 1):
         source = csv.DictReader(lines)
-        if not {"Flags", "IntendedVsync", "FrameCompleted"} <= set(source.fieldnames or []):
-            raise ValueError("Missing framestats columns")
+        missing = {"Flags", "IntendedVsync", "FrameCompleted"} - set(source.fieldnames or [])
+        if missing:
+            raise ValueError(f"Missing framestats columns in block {window}: " + ", ".join(sorted(missing)))
         frames, exclusions, bursts, active = [], {"flagged": 0, "invalid": 0}, [], None
         last = None
         for index, row in enumerate(source, 1):
@@ -101,7 +102,16 @@ def main():
 
         print(json.dumps(result, indent=2, allow_nan=False))
     except (KeyError, TypeError, ValueError, OSError, AttributeError, OverflowError, IndexError) as exc:
-        parser.error(f"{type(exc).__name__}. Check input against the documented format and use fresh output paths.")
+        if isinstance(exc, KeyError):
+            detail = f"Missing key {exc}"
+        elif isinstance(exc, FileExistsError):
+            detail = "Output exists. Choose a new path"
+        elif isinstance(exc, OSError):
+            detail = exc.strerror or "File access failed"
+        else:
+            detail = str(exc) or "Check the input structure"
+        clean = "".join(c if c.isprintable() else " " for c in detail)
+        parser.error(f"{type(exc).__name__}: {clean[:240]}")
 
 
 if __name__ == "__main__":

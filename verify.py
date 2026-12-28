@@ -35,6 +35,8 @@ def run(cwd, argv):
 def structure():
     for skill in SKILLS:
         content = (skill / "SKILL.md").read_text(encoding="utf-8")
+        require("## Local exercise" not in content and "**Expected evidence**" not in content,
+                "Keep evaluation material outside " + skill.name)
         header = content.split("---", 2)
         require(len(header) == 3 and "name: " + skill.name in header[1].splitlines()
                 and "description:" in header[1], skill.name)
@@ -343,6 +345,114 @@ def game(folder):
     return "pickup, return, pause, touch, timeout, fall and retry"
 
 
+def diagnostics(folder):
+    expected = {
+        "agent-recovery-engineer": "policies", "agent-tool-engineer": "tools",
+        "android-frame-engineer": "dump", "android-startup-engineer": "baseline",
+        "browser-interaction-engineer": "steps", "canary-release-engineer": "policy",
+        "excel-formula-auditor": "rows", "excel-model-studio": "price",
+        "excel-reconciliation-engineer": "tolerance", "gltf-performance-engineer": "asset",
+        "llm-cache-engineer": "usage", "mcp-server-developer": "requests",
+        "offline-web-engineer": "public", "power-query-engineer": "files",
+        "powerpoint-layout-auditor": "boxes", "powerpoint-story-studio": "title",
+        "retrieval-evaluation-engineer": "documents", "streaming-tool-engineer": "sse",
+        "subtitle-timing-engineer": "srt", "word-report-studio": "title",
+        "word-template-engineer": "values",
+    }
+    directory = folder / "diagnostics"
+    directory.mkdir()
+    source = directory / "case.json"
+    (directory / "form.html").write_text("<title>Invalid input</title>", encoding="utf-8")
+
+    def reject(name, message, *args):
+        result = subprocess.run(PY + [str(ROOT/name/"scripts/tool.py"), str(source), *args],
+                                cwd=directory, capture_output=True, text=True, timeout=20)
+        require(result.returncode == 2 and message in result.stderr and not result.stdout
+                and "Traceback" not in result.stderr and "PRIVATE_MARKER" not in result.stderr,
+                f"{name} diagnostic failed: {result.stderr[-280:]}")
+
+    source.write_text('{"unrelated":"PRIVATE_MARKER"}', encoding="utf-8")
+    for name, key in expected.items():
+        reject(name, f"Missing key '{key}'")
+    source.write_text("---PROFILEDATA---\nFlags,Vsync\n0,100\n---PROFILEDATA---\n", encoding="utf-8")
+    reject("android-frame-engineer", "Missing framestats columns in block 1: FrameCompleted, IntendedVsync", "--raw")
+    source.write_text('{"usage":{"prompt_tokens":-1}}', encoding="utf-8")
+    reject("llm-cache-engineer", "Expected a nonnegative token count")
+    source.write_text('{"sse":"data: PRIVATE_MARKER"}', encoding="utf-8")
+    reject("streaming-tool-engineer", "Unterminated SSE event")
+    return f"{len(expected)} missing keys, frame header, token count and truncated SSE"
+
+
+def inspection_checks(folder):
+    from evaluation.invocations import CASES, accepted, fixture
+    from evaluation.probe import HERE, digest
+
+    root = folder / "input files"
+    root.mkdir()
+    cmd = PY + [str(ROOT / "hub.py"), "inspect"]
+    saved = json.loads((HERE/"invocations.json").read_text(encoding="utf-8"))
+    require(len(saved["rows"]) == len(CASES), "Missing invocation results")
+    for case, row in zip(CASES, saved["rows"]):
+        name, _, filename, example, args, path, expected = case
+        require(name == row["skill"] and digest(ROOT/name/"SKILL.md") == row["guide_sha256"],
+                "Invocation guide mismatch")
+        for condition in ("without", "with"):
+            trial = row[condition]
+            valid = accepted(trial["arguments"], args)
+            require(valid == trial["accepted"] and trial["verified"] == (expected if valid else None),
+                    "Recorded argument score mismatch")
+        target = root / filename
+        fixture(target, ROOT/name, example)
+        flags = ["--hz", "120"] if filename == "scroll.log" else []
+        result = subprocess.run(cmd + [filename, *flags], cwd=root, capture_output=True,
+                                text=True, timeout=30)
+        require(result.returncode == 0 and result.stderr.strip() == "Using " + name, result.stderr)
+        value = json.loads(result.stdout)
+        for key in path:
+            value = value[key]
+        require(value == expected, "Incorrect output for " + name)
+
+    for text, flags, hint in [
+        ('{"dump":"x","policies":[]}', [], "Ambiguous"),
+        ('{"unknown":true}', [], "unknown"),
+        ('{"usage":{},"usage":{}}', [], "Duplicate"),
+        ('{"usage":{}}', ["--hz", "90"], "only for frames"),
+        ('---PROFILEDATA---\n', [], "Supply --hz"),
+    ]:
+        (root / "bad.json").write_text(text, encoding="utf-8")
+        error = subprocess.run(cmd + ["bad.json", *flags], cwd=root, capture_output=True,
+                               text=True, timeout=20)
+        require(error.returncode == 2 and hint in error.stderr and not error.stdout
+                and "Using " not in error.stderr, "Unexpected tool dispatch")
+    return "Five fixed routes verified on the same inputs, five invalid requests declined"
+
+
+def probe_integrity():
+    from evaluation.probe import HERE, digest, summarize, trials
+    data = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    path = HERE / "cases.json"
+    tasks = json.loads(path.read_text(encoding="utf-8"))
+    require(digest(path) == data["cases_sha256"], "Update probe after case edits")
+    require(data["guides"] == {name: digest(ROOT/name/"SKILL.md") for name in tasks},
+            "Rerun probe for changed instructions")
+    rows = data["rows"]
+    expected = [(name, n, answer) for name, n, _, _, answer in trials(tasks)]
+    require([(r["skill"], r["item"], r["correct"]) for r in rows] == expected, "Probe coverage")
+    require(all(r[a] in list("ABC") for r in rows for a in ("with", "without")), "Missing answer")
+    require(summarize(rows) == data["summary"], "Check score calculation")
+    import hashlib
+    first = json.loads((HERE / "first.json").read_text(encoding="utf-8"))
+    guides = json.loads((HERE / "first-guides.json").read_text(encoding="utf-8"))
+    require(first["guides"] == {k: hashlib.sha256(s.encode()).hexdigest() for k, s in guides.items()},
+            "Initial guide snapshot mismatch")
+    require(first["cases_sha256"] == data["cases_sha256"] and first["model_sha256"] == data["model_sha256"]
+            and summarize(first["rows"]) == first["summary"], "Initial probe mismatch")
+    require([(r["skill"], r["item"], r["correct"], r["without"]) for r in rows] ==
+            [(r["skill"], r["item"], r["correct"], r["without"]) for r in first["rows"]],
+            "Unequal probe controls")
+    return f"{len(rows)} recorded pairs checked for provenance and scoring, no model inference"
+
+
 def main():
     from analytics_checks import run as analytics_checks
     parser = argparse.ArgumentParser(description=__doc__)
@@ -357,6 +467,9 @@ def main():
                   "packs": lambda: pack_checks(folder),
                   "exercises": lambda: exercises(folder),
                   "release_scenarios": lambda: release_scenarios(folder),
+                  "diagnostics": lambda: diagnostics(folder),
+                  "probe_integrity": probe_integrity,
+                  "inspection": lambda: inspection_checks(folder),
                   "office": lambda: office_checks(folder),
                   "analytics": lambda: analytics_checks(folder),
                   "engineering": lambda: engineering_checks(folder),

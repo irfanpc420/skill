@@ -28,10 +28,4 @@ python3 scripts/tool.py examples/case.json --out reconciliation.xlsx
 python3 -B -m unittest discover -s tests -v
 ```
 
-Use the [example case](examples/case.json) as the input contract. The [CLI](scripts/tool.py) accepts paths relative to the calling directory. Running the tool without an output path leaves generated files in memory. Review the [decision tests](tests/test_decision.py) and [additional checks](tests/test_tool.py) when extending the implementation.
-
-## Local exercise
-
-Match the two example ledgers within one cent, then set tolerance to zero and compare exceptions.
-
-**Expected evidence** · ID 004 remains ambiguous despite equal sums. ID 001 moves from tolerance to amount. The signed difference stays at -1806 cents.
+Adapt a private copy of the [example](examples/case.json). Omit output paths for an in-memory check.

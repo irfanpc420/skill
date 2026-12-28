@@ -52,11 +52,3 @@ Inspect `phases` in both HAR summaries. Each phase includes its own available co
 ## Compare release timing by media type
 
 Use `timing_by_type` on sanitized HARs from the same local build journey. Compare timed and unknown counts alongside p95. A larger image share can shift the overall percentile without any script slowdown. Keep URLs, cookies, request bodies and original captures private.
-
-Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
-
-## Local exercise
-
-Compare two sanitized local HARs with equal image counts but one missing image timing in the second.
-
-**Expected evidence** · Show the count of timed and unknown image entries beside p95. Keep absent timings separate from zero and exclude URLs and headers from the report.

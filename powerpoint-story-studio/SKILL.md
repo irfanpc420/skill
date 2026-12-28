@@ -30,10 +30,4 @@ python3 scripts/tool.py examples/case.json --out review.pptx
 python3 -B -m unittest discover -s tests -v
 ```
 
-Use the [example case](examples/case.json) as the input contract. The [CLI](scripts/tool.py) accepts paths relative to the calling directory. Running the tool without an output path leaves generated files in memory. Review the [decision tests](tests/test_decision.py) and [additional checks](tests/test_tool.py) when extending the implementation.
-
-## Local exercise
-
-Build the sample review. Add a seventh period with forecast 5 and plan 6, then inspect the native chart and notes.
-
-**Expected evidence** · The deck grows from four to five slides. Variance moves from -2025 to -2026. Both series contain seven values.
+Adapt a private copy of the [example](examples/case.json). Omit output paths for an in-memory check.

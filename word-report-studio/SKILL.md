@@ -28,10 +28,4 @@ python3 scripts/tool.py examples/case.json --out memo.docx
 python3 -B -m unittest discover -s tests -v
 ```
 
-Use the [example case](examples/case.json) as the input contract. The [CLI](scripts/tool.py) accepts paths relative to the calling directory. Running the tool without an output path leaves generated files in memory. Review the [decision tests](tests/test_decision.py) and [additional checks](tests/test_tool.py) when extending the implementation.
-
-## Local exercise
-
-Turn the example into a memo. Add a seventh period and verify the appendix transition.
-
-**Expected evidence** · The original total row shows 4350, 6375 and -2025. The expanded document moves figures to a new page and repeats column headings.
+Adapt a private copy of the [example](examples/case.json). Omit output paths for an in-memory check.

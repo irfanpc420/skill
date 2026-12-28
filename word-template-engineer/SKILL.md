@@ -28,10 +28,4 @@ python3 scripts/tool.py examples/case.json --out letter.docx
 python3 -B -m unittest discover -s tests -v
 ```
 
-Use the [example case](examples/case.json) as the input contract. The [CLI](scripts/tool.py) accepts paths relative to the calling directory. Running the tool without an output path leaves generated files in memory. Review the [decision tests](tests/test_decision.py) and [additional checks](tests/test_tool.py) when extending the implementation.
-
-## Local exercise
-
-Split a client token across bold and plain runs and repeat it in a header. Put the order token in a table.
-
-**Expected evidence** · Three replacements use two fields. The client inherits the first run style and order 0007 keeps every zero. Missing data blocks publication.
+Adapt a private copy of the [example](examples/case.json). Omit output paths for an in-memory check.
