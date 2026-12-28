@@ -31,3 +31,15 @@ At a 99% target use 99 responses exactly on the latency threshold and one slow s
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Estimate recovery volume
+
+Read `clean_requests_needed` as the minimum additional good requests to restore the cumulative objective with no new failures. For a rolling window, recompute as old events expire. Keep the observation window fixed during comparisons and never manufacture traffic to meet the objective.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Calculate how many future good events the sample needs to return to its cumulative SLO. Confirm both sides of the boundary.
+
+**Expected evidence** · Two bad events in five require 195 clean events at 99 percent. With 194 the objective still fails. Do not double-count the slow 503.

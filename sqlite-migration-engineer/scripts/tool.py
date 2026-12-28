@@ -47,6 +47,19 @@ def run(case):
                 finally:
                     db.execute("ROLLBACK TO probe")
                     db.execute("RELEASE probe")
+            for statement, params in case.get("reject_probes", []):
+                if statement.split(None, 1)[0].upper() not in {"INSERT", "UPDATE", "DELETE"}:
+                    raise ValueError("Expected DML for rejection probe")
+                db.execute("SAVEPOINT rejected")
+                try:
+                    db.execute(statement, params)
+                except sqlite3.IntegrityError:
+                    pass
+                else:
+                    raise ValueError("Expected an immediate constraint rejection")
+                finally:
+                    db.execute("ROLLBACK TO rejected")
+                    db.execute("RELEASE rejected")
             return digest
 
         try:
@@ -58,7 +71,7 @@ def run(case):
                 raise ValueError("Reapplication differs")
         except sqlite3.Error as error:
             raise ValueError(str(error)) from error
-        return {"sqlite": sqlite3.sqlite_version, "rollback": "identical",
+        return {"rejections_per_run": len(case.get("reject_probes", [])), "sqlite": sqlite3.sqlite_version, "rollback": "identical",
                 "reapplied": True, "probes_per_run": len(case.get("write_probes", [])), "checks_per_run": len(case["checks"]), "after": first}
 
 

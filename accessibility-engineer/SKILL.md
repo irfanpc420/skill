@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Trace a label that looks correct
 
 A matching ID can still target a wrapper or a hidden input. For `non_labelable_target`, move the ID to the intended native control and update every referring element. Test two repeated rows with different values. Clicking each label must focus only its own editable field. Check custom form-associated elements in the browser.
+
+## Audit composite widgets
+
+Inspect ownership, flow order and active descendant references after rendering each open state. Resolve duplicate tokens, self-ownership and multiple active IDs before replaying arrow-key navigation. Verify focus announcements in a screen reader because a valid ID alone says nothing about the target role or keyboard behavior.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Give a listbox id x, aria-owns "x x" and aria-activedescendant "a b". Reproduce and repair the references.
+
+**Expected evidence** · Show self-ownership, repeated ownership, multiple active IDs and two missing targets. Verify one active option and no repeated IDs after repair.

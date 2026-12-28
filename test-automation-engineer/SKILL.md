@@ -1,6 +1,6 @@
 ---
 name: test-automation-engineer
-description: "Design regression suites and pairwise test matrices. Use for constrained device coverage, flaky tests and test automation."
+description: "Design regression suites with pairwise or three-way test matrices. Use for constrained device coverage, flaky tests and test automation."
 ---
 
 # Test Automation Engineer
@@ -31,3 +31,15 @@ Exclude Firefox for all devices in the sample. Expect 16 feasible combinations a
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Cover three-way regressions
+
+Set `strength` to 3 for interacting device, language and connectivity defects. Limit the raw product to 512. Pin the observed failure first, retain exclusions, and compare `interactions` against the feasible triples. The pairs field still reports distinct pairs. Run the selected rows on real targets before claiming coverage.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Run the constrained sample at strength three. Verify coverage with an independent enumeration and keep the pinned row first.
+
+**Expected evidence** · Cover every feasible triple without Firefox on phone. Compare counts against the default pairwise run and report unused levels.

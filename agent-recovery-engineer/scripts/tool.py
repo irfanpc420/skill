@@ -65,8 +65,12 @@ def run(case):
     if (not isinstance(policies, list) or not policies or len(set(policies)) != len(policies)
             or not set(policies) <= {"uncertain", "idempotent", "blind_retry"}):
         raise ValueError("Unknown policies")
-    return {"trials": [trial(point, policy, resumes) for policy in policies
-                       for point in ("prepared", "sent", "committed", "confirmed")]}
+    trials = [trial(point, policy, resumes) for policy in policies
+                       for point in ("prepared", "sent", "committed", "confirmed")]
+    blocked = {p: [r["crash_after"] for r in trials
+                   if r["policy"] == p and r["outcome"] != "verified"] for p in policies}
+    return {"trials": trials, "unverified_points": blocked,
+            "verified_policies": [p for p in policies if not blocked[p]]}
 
 
 if __name__ == "__main__" and len(sys.argv) == 4 and sys.argv[1] == "_worker":

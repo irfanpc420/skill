@@ -22,3 +22,15 @@ Triangle lists use index count divided by three or POSITION count for nonindexed
 The sample is a synthetic metadata fixture. One regular quad and four instances of the same mesh total ten triangles across two logical submissions. Scene one selects a different strip with two triangles.
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Select a mesh for LOD work
+
+Use `mesh_costs` to rank repeated geometry across all visible-scene nodes in the file, including GPU instance counts. Check the matching primitive rows before simplifying. Compare the same scene and camera on target hardware. A high triangle share suggests an LOD experiment, while high submissions warrant a batching experiment. Visibility and GPU time require runtime traces.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Compare both example scenes. Identify the mesh that should get the first LOD experiment and explain repeated use.
+
+**Expected evidence** · Scene zero charges ten triangles and two primitive submissions to mesh zero. Scene one charges two triangles to mesh one.

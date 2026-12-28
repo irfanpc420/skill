@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Locate the transfer to investigate
 
 Use `largest_known` to open up to five one-based entry positions in the private HAR. Check the initiator and route before changing a bundle. Repeat a cold load with the same cache policy. An unknown image size can hide a larger transfer, so report missing counts alongside any measured saving. Keep URLs and headers out of shared reports.
+
+## Detect request fan-out
+
+Supply `max_requests` alongside byte budgets, for example {"total":30,"script":6}. HAR entries with unknown body size still count toward request caps. Compare equivalent cold navigations and check redirects and chunk splitting before consolidating assets. Evaluate warm navigations separately.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Cap the example at three requests overall and zero images. Keep the unknown image body size.
+
+**Expected evidence** · Report the total request count within budget and the image count over budget. Total bytes remain incomplete.

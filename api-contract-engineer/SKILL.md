@@ -31,3 +31,15 @@ Check new constraints on previously unrestricted query values, removed request m
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Check output guarantees
+
+For each changed status, compare the response content types and top-level required fields of inline JSON object schemas. Replay an old client against a response omitting each lost guarantee. Resolve references, composition and wildcard media manually before deciding compatibility. Optional output can break callers that previously relied on presence.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+In the sample 201 response add an inline JSON object that requires id only before the change. Keep the existing input change.
+
+**Expected evidence** · Name the lost id guarantee and new required currency separately. Provide minimal old request and new response examples that expose both risks.

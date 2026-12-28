@@ -22,3 +22,15 @@ Duration is FrameCompleted minus IntendedVsync in nanoseconds. The fallback is 1
 The sample has four valid frames, one flagged row and three late frames. Row 5 takes 10 ms and exceeds its own deadline even though a fixed 60 Hz budget would admit it. A block with no valid frames has no percentile.
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Separate recorded deadlines from estimates
+
+Compare `by_basis.deadline.late_fraction` between equal journeys first. A null fraction means there is no sample. Recompute the fallback group at the device refresh rate. A changing mix of estimated frames can move the combined rate even when measured performance is stable. Overrun sums are frame costs and may overlap in wall time.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Replay the same sample dump with and without the FrameDeadline column name at 60 Hz.
+
+**Expected evidence** · Three of four measured frames miss deadline. Two of four estimates miss. Retain the flagged exclusion and explain the change of basis.

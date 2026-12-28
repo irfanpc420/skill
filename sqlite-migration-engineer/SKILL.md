@@ -31,3 +31,15 @@ Add `SELECT count(*) FROM notes` with expected value 1 to the second sample writ
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Prove invalid writes fail
+
+Add `reject_probes` as [SQL, parameters] pairs for immediate constraints. Try a duplicate ID with otherwise valid values and a matching positive probe with a fresh ID. Only an integrity exception satisfies the probe. Isolate one constraint at a time because any integrity error qualifies. Test deferred failures at commit separately.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Probe a duplicate primary key after the sample migration and then try a fresh key as a negative control for the rejection test.
+
+**Expected evidence** · The duplicate must raise an integrity failure twice. The fresh key must fail the rejection expectation. Preserve the rollback digest.

@@ -83,7 +83,14 @@ def snapshot(case, root):
     size = sum(map(len, assets.values()))
     if size > limit:
         raise ValueError("Budget includes worker and registration script")
-    return assets, dict(bytes=size, version=version, cached=sorted(hashes))
+    prior = case.get("previous_hashes", {})
+    if not isinstance(prior, dict) or any(not isinstance(v, str) or not re.fullmatch("[a-f0-9]{64}", v)
+                                          for v in prior.values()):
+        raise ValueError("Expected a previous asset hash map")
+    changed = sorted(k for k in hashes if prior.get(k) != hashes[k])
+    delta = dict(changed_or_new=changed, removed=sorted(prior.keys()-hashes.keys()),
+                 changed_bytes=sum(len(assets[k]) for k in changed))
+    return assets, dict(hashes=hashes, delta=delta, bytes=size, version=version, cached=sorted(hashes))
 
 
 def run(case, root, out=None):

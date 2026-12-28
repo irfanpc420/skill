@@ -22,7 +22,10 @@ def analyze(values, fps):
 
     def pct(p):
         return data[math.ceil(len(data) * p) - 1]
-    return dict(worst_frame=values.index(data[-1]) + 1, longest_streak=longest, first_frame_of_streak=start,
+    slow = data[-math.ceil(len(data)/100):]
+    slow_fps = round(1000*len(slow)/math.fsum(slow), 2)
+    return dict(slowest_percent_fps=slow_fps, slow_sample_count=len(slow),
+                worst_frame=values.index(data[-1]) + 1, longest_streak=longest, first_frame_of_streak=start,
                 excess_ms=round(excess, 3), frames=len(data), budget_ms=round(budget, 3),
                 effective_fps=round(1000 * len(data) / sum(data), 2),
                 p50_ms=pct(.5), p95_ms=pct(.95), p99_ms=pct(.99),
@@ -39,7 +42,7 @@ def report(path, fps, baseline=None):
     if baseline:
         previous = load(baseline)
         delta = {key: round(current[key] - previous[key], 3)
-                 for key in ("effective_fps", "p95_ms", "p99_ms", "worst_ms")}
+                 for key in ("slowest_percent_fps", "effective_fps", "p95_ms", "p99_ms", "worst_ms")}
         delta["over_budget_fraction"] = (current["over_budget"]/current["frames"]
                                          - previous["over_budget"]/previous["frames"])
         current.update(baseline=previous, delta=delta)

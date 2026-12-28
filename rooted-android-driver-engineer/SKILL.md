@@ -47,3 +47,15 @@ Run `python3 scripts/profile.py examples/gaming.json --summarize examples/sample
 ## Pinpoint a missing reading
 
 Run `python3 scripts/profile.py examples/gaming.json --summarize examples/samples.csv --details`. The CPU policy is missing at sample 2 and battery temperature is outside the profile at sample 3. Check the sample indices against the capture clock before comparing signed current. Keep unavailable readings distinct from zero and preserve the original CSV. These observations alone do not justify changing thermal controls.
+
+## Separate sensor loss from threshold excursions
+
+Run the summary with `--details`. Compare the inclusive sample ranges in `episodes` across metrics. A missing sample breaks a continuous excursion. Check sensor availability first when several channels drop together. Preserve the sampling interval and avoid inferring continuous thermal exposure from point readings.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Summarize the existing gaming CSV with details and separate missing CPU readings from battery excursions.
+
+**Expected evidence** · Show missing CPU sample 2 and battery temperature outside range at sample 3. Keep native units and avoid changing any device settings.

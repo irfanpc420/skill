@@ -88,6 +88,19 @@ def validate(data, release=False):
     return data
 
 
+def shortcuts(stops):
+    links = {s["id"]: s.get("paths", []) for s in stops}
+    start = stops[0]["id"]
+    paths = {start: [start]}
+    pending = [start]
+    for src in pending:
+        for dest in links[src]:
+            if dest not in paths:
+                paths[dest] = paths[src]+[dest]
+                pending.append(dest)
+    return dict(routes=paths, outside_shortcuts=sorted(links.keys()-paths.keys()))
+
+
 def asset(root, name, suffixes):
     p = (root / name).resolve()
     check(p.is_relative_to(root) and p.is_file() and p.suffix.lower() in suffixes,
@@ -169,7 +182,8 @@ def main():
     try:
         path = args.project.resolve()
         data = validate(json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique), args.release)
-        report = dict(mode=data["mode"], sample=data["sample"], stops=[s["id"] for s in data["stops"]])
+        report = dict(shortcuts=shortcuts(data["stops"]), mode=data["mode"],
+                      sample=data["sample"], stops=[s["id"] for s in data["stops"]])
         if args.out:
             report["bytes"] = build(data, path.parent, args.out.absolute(), args.max_mib)
         print(json.dumps(report, indent=2))

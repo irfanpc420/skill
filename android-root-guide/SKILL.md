@@ -52,3 +52,15 @@ Try `python3 scripts/preflight.py --compare examples/adb.json examples/fastboot.
 ## Reconcile product names before a device decision
 
 Read `product_comparison` beside the slot and lock observations. Different Android device and Fastboot product strings cause a hold and can indicate an OEM alias. Resolve the exact variant, region and installed build against vendor records. Missing strings remain unknown. Even matching product names across reports cannot establish device identity or authorize a write. Capture again after any cable or device change.
+
+## Reconcile verified boot evidence
+
+Read `review` before interpreting slot agreement. Yellow can indicate a custom trust root on a locked device. Orange normally indicates an unlocked device. Stop on conflicts or an unrecognized reported state and check the OEM documentation for that build. An omitted property supplies no evidence. Cross-mode agreement never authorizes relocking.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Add a yellow verified boot observation to the supplied locked ADB sample. Compare it against Fastboot offline.
+
+**Expected evidence** · Hold for custom trust review despite consistent lock bits. Show that neither comparison establishes device identity. Perform no device changes.

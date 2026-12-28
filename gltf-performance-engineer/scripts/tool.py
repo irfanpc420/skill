@@ -70,7 +70,13 @@ def run(case):
     for key, limit in case.get("budgets", {}).items():
         if totals[key] > integer(limit):
             over.append(key)
-    return dict(scene=scene, totals=totals, over=sorted(over),
+    costs = {}
+    for row in rows:
+        entry = costs.setdefault(row["mesh"], dict(mesh=row["mesh"], triangles=0, submissions=0))
+        entry["triangles"] += row["triangles"]
+        entry["submissions"] += 1
+    ranked = sorted(costs.values(), key=lambda r: (-r["triangles"], r["mesh"]))
+    return dict(mesh_costs=ranked, scene=scene, totals=totals, over=sorted(over),
                 heaviest=sorted(rows, key=lambda r: -r["triangles"])[:10])
 
 

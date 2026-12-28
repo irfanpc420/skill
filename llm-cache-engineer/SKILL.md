@@ -19,3 +19,15 @@ Accepts one OpenAI-compatible response or a responses array in chronological ord
 The example measures 1,600 reused tokens across 4,400 measured input tokens. A further 1,500 tokens lack cache data. The denominator excludes that request. An explicit zero is measured. Null reuse_fraction means no measured prompt volume. The last response switches model, provider and prefix together, so rerun with only one variable changed. Cache writes, billing discounts, tokenization and provider eligibility require separate evidence.
 
 Return a minimal reproduction, the change or decision, the exact verification command and remaining uncertainty. Keep private input files outside the installed skill.
+
+## Bound missing cache telemetry
+
+Read `reuse_bounds` per route. The endpoints assign zero or full reuse to all unmeasured tokens. If two builds have overlapping bounds, recover final usage chunks before attributing an improvement. Compare `token_coverage` alongside request counts because one missing long context can dominate the estimate. These are deterministic bounds on captured traffic, independent of billing.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Estimate total prompt reuse in the bundled OpenRouter example while preserving missing telemetry.
+
+**Expected evidence** · Show coverage of 4400/5900 and bounds of 1600/5900 to 3100/5900. Identify the simultaneous route and prefix changes.

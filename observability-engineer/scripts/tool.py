@@ -40,7 +40,16 @@ def run(case):
             cursor = max(cursor, y)
         if cursor < b:
             gaps.append([cursor, b])
-        output.append({"gaps_ms": gaps, "id": key, "name": s["name"], "duration_ms": b-a,
+        events = sorted((t, step) for x, y in intervals for t, step in ((x, 1), (y, -1)))
+        peak = active = overlap = 0
+        previous = a
+        for t, step in events:
+            if active >= 2:
+                overlap += t-previous
+            active += step
+            peak = max(active, peak)
+            previous = t
+        output.append({"parallel_ms": overlap, "peak_children": peak, "gaps_ms": gaps, "id": key, "name": s["name"], "duration_ms": b-a,
                        "covered_ms": covered, "uncovered_ms": max(0, b-a-covered)})
     return {"spans": output, "orphans": sorted(detached), "clipped": sorted(clipped),
             "roots": sorted(children.get(None, []))}

@@ -32,3 +32,15 @@ Inspect `ignored_events` and replay the reported step against the real ViewModel
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Find recovery paths in a reducer
+
+Set `goals` to acceptable states such as ["Ready"]. Replay each reachable error state's shortest `goal_paths` sequence in a fresh UI test. For `trapped` states, add a recovery transition or explicitly document a terminal screen. A path shows possibility. Exercise cancellation and asynchronous failure separately.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Set Ready as the reducer goal. Remove the Retry transition and replay a fresh trace without the Retry event.
+
+**Expected evidence** · Show Failed entering the trapped set. Restore Retry and demonstrate the Retry, Success recovery path.

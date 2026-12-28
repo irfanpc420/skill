@@ -31,3 +31,15 @@ Append a valid row for order 004 after its rejected price. Check that the invali
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Reconcile accepted amounts
+
+Compare `accepted_totals` with independent control totals for the accepted population. Counts exclude duplicates and rejected rows. Numeric totals are exact decimal strings. Sum only additive measures in a common currency and ignore identifiers. Investigate a matching row count with a different amount before publishing.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Reconcile the example sales CSV and explain why summing every numeric-looking cell would overstate the load.
+
+**Expected evidence** · Show two accepted rows, quantity 5 and price column sum 10.54. Identify the duplicate and invalid decimal. Keep price sum separate from revenue.

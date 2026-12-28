@@ -48,7 +48,11 @@ def run(case):
         if state == "ready" and item["until"] > now:
             state = "delayed"
         backlog[state].append(key)
-    return {"trace": trace, "jobs_at_last_event_per_key": jobs,
+    timers = [{"job": k, "at": jobs[k]["until"], "reason": reason}
+              for state, reason in (("leased", "lease_expiry"), ("delayed", "retry"))
+              for k in backlog[state]]
+    timers.sort(key=lambda timer: (timer["at"], timer["job"]))
+    return {"timers": timers, "trace": trace, "jobs_at_last_event_per_key": jobs,
             "as_of": now, "backlog": backlog}
 
 

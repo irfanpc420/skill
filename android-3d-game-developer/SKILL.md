@@ -39,3 +39,15 @@ Keep frames in capture order. Open the CPU and GPU tracks at `first_frame_of_str
 ## Compare two device captures
 
 Run `python3 scripts/frame_budget.py after.csv --fps 60 --baseline before.csv`. Read `delta` as candidate minus baseline. For unequal run lengths compare the over-budget fraction. Use the one-based `worst_frame` to find a spike and the longest streak for sustained load. Walk the same route with identical graphics settings and record shader warm-up separately. A positive FPS delta can coexist with a worse p99.
+
+## Measure the worst one percent
+
+Replay an identical camera route after warming shaders. `slowest_percent_fps` converts the mean interval of the slowest ceil(N/100) frames to FPS. Check `slow_sample_count` before comparing builds. Collect several thousand frames to reduce single-stall sensitivity and pair a negative delta with the longest streak and a profiler trace.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Replay the bundled CSV at 60 FPS and replace only the 80 ms stall with 16 ms. Compare the tail and identify what still misses budget.
+
+**Expected evidence** · Tail FPS moves from 12.5 to 25. The 18 and 40 ms frames still exceed budget. Both tail samples contain one frame.

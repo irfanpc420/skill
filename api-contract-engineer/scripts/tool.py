@@ -51,6 +51,16 @@ def run(case):
                     issue("response removed: " + status, "break")
                 elif response != new["responses"][status]:
                     issue("response changed: " + status)
+                    prev = response.get("content", {})
+                    curr = new["responses"][status].get("content", {})
+                    for media in sorted(prev.keys() - curr.keys()):
+                        issue(f"response media missing: {status} {media}")
+                    media = "application/json"
+                    if media in prev and media in curr:
+                        a, b = (m[media].get("schema", {}) for m in (prev, curr))
+                        if all(isinstance(s, dict) and s.get("type") == "object" for s in (a, b)):
+                            for field in sorted(set(a.get("required", [])) - set(b.get("required", []))):
+                                issue(f"response guarantee lost: {status} {field}", "break")
             left, right = (op.get("requestBody", {}) for op in (old, new))
             if left == right:
                 continue

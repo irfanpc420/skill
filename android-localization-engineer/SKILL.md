@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Reorder an indexed receipt
 
 Change the translated receipt in a copy of the example to `%2$d %% for %1$s`. The format check should clear. Render it with a name containing RTL text and the integer 12. Confirm the percent sign appears once and the arguments are attached to the intended words. Exercise nearby plural quantities on a real locale before accepting the change.
+
+## Audit locale-specific plural coverage
+
+Supply `required_quantities` as a JSON array from your supported locale and Android version. For example use ["one", "few", "many", "other"] for a Polish integer review. Verify with 1, 2, 5, 12 and 22 in a localized build. Keep placeholder checks independent because category counts can differ across languages.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Require the few quantity in the example resource review and preserve the supplied receipt formatting bug.
+
+**Expected evidence** · Report both a missing quantity and a signature mismatch. Fix both without changing the argument positions used by callers.

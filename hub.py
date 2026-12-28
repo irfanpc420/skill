@@ -3,9 +3,11 @@ import argparse
 import filecmp
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
 
@@ -99,6 +101,33 @@ def install(source, directory):
     return target
 
 
+def drill(source, answers=False, check=False):
+    """Read an exercise without importing skill code. Optionally test a fresh install."""
+    text = (source / "SKILL.md").read_text(encoding="utf-8")
+    task, marker, evidence = text.partition("\n## Local exercise\n")[2].partition("**Expected evidence** · ")
+    if not marker or not task.strip() or not evidence.strip():
+        raise ValueError(f"Incomplete exercise in {source.name}")
+    row = dict(name=source.name, prompt=f"Use ${source.name}. Work on a disposable copy of the "
+               f"local examples. {task.strip()} Report the command, observed result and limitations.")
+    if answers:
+        row["expected"] = evidence.strip()
+    if check:
+        with tempfile.TemporaryDirectory() as tmp:
+            installed = install(source, Path(tmp))
+            cmd = [sys.executable, "-B", "-m", "unittest", "discover",
+                   "-s", "tests", "-p", "test_decision.py"]
+            try:
+                result = subprocess.run(cmd, cwd=installed, timeout=90, capture_output=True,
+                                        text=True, encoding="utf-8", errors="replace")
+                match = re.search(r"Ran (\d+) tests?", result.stderr)
+                count = int(match[1]) if match else 0
+                passed = result.returncode == 0 and count >= 2 and result.stderr.strip().endswith("OK")
+                row["fixture_tests"] = dict(passed=passed, count=count)
+            except subprocess.TimeoutExpired:
+                row["fixture_tests"] = dict(passed=False, error="timeout")
+    return row
+
+
 def main():
     names = catalog()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -111,6 +140,13 @@ def main():
     runner.add_argument("args", nargs=argparse.REMAINDER, help="Arguments for the skill tool")
     groups = packs(names)
     commands.add_parser("packs", help="Show task-based groups")
+    practice = commands.add_parser("drill", help="Print practice tasks and optionally test fresh copies")
+    practice.add_argument("skill", nargs="*")
+    practice.add_argument("--pack", action="append", choices=groups, default=[])
+    practice.add_argument("--all", action="store_true", help="Include every skill")
+    practice.add_argument("--answers", action="store_true", help="Include the assessment criteria")
+    practice.add_argument("--check", action="store_true", help="Run local regression tests in fresh installs")
+    practice.add_argument("--json", action="store_true")
     for action in ("test", "demo"):
         commands.add_parser(action).add_argument("skill", choices=names)
     for action in ("install", "status"):
@@ -121,6 +157,28 @@ def main():
         if action == "install":
             sub.add_argument("--dry-run", action="store_true", help="Check paths without copying")
     args = parser.parse_args()
+    if args.action == "drill":
+        wanted = args.skill + [name for key in args.pack for name in groups[key]]
+        if args.all:
+            wanted.extend(names)
+        if not wanted or set(wanted) - names.keys():
+            parser.error("Specify skill names, --pack or --all")
+        try:
+            rows = [drill(ROOT / k, args.answers, args.check) for k in dict.fromkeys(wanted)]
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for row in rows:
+                print(row["prompt"])
+                if args.answers:
+                    print("Expected evidence ·", row["expected"])
+                if args.check:
+                    ok = row["fixture_tests"]["passed"]
+                    print("Fixture tests passed" if ok else "Check failed. Run hub.py test " + row["name"])
+                print()
+        return int(args.check and any(not r["fixture_tests"]["passed"] for r in rows))
     if args.action == "packs":
         for key, members in groups.items():
             print(f"{key:<12} {' '.join(members)}")

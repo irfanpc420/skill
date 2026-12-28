@@ -112,7 +112,15 @@ def plan(project):
             number(track.get("start", 0), 0, total-1, True)
             number(track.get("gain", 1), 0, 4)
             audio[name] = track
-    return dict(fps=fps, size=size, frames=total, seconds=total/fps,
+    review = []
+    for i, shot in enumerate(result):
+        outgoing = result[i+1]["overlap"] if i+1 < len(result) else 0
+        first, stop = shot["start"]+shot["overlap"], shot["end"]-outgoing
+        review.append(dict(id=shot["id"], solo_start=first, solo_end_exclusive=stop,
+                           poster_frame=(first+stop-1)//2,
+                           caption_starts_in_transition=[n for n, c in enumerate(captions, 1)
+                                                         if shot["start"] <= c["start"] < first]))
+    return dict(review=review, fps=fps, size=size, frames=total, seconds=total/fps,
                 continuity=project.get("continuity", ""), shots=result, captions=captions, **audio)
 
 

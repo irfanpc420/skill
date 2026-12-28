@@ -8,6 +8,8 @@ from playwright.sync_api import Error, expect, sync_playwright
 
 
 def validate(case):
+    if type(case.get("guard_fills", False)) is not bool:
+        raise ValueError("guard_fills must be a boolean")
     steps = case["steps"]
     if not isinstance(steps, list) or not steps:
         raise ValueError("Expected actions")
@@ -39,6 +41,7 @@ def replay(browser, html, case, timeout=3000):
         page = context.new_page()
         page.set_default_timeout(timeout)
         page.goto(origin)
+        pending = {}
         for index, step in enumerate(case["steps"], 1):
             op = step["action"]
             phase = "resolve"
@@ -56,16 +59,24 @@ def replay(browser, html, case, timeout=3000):
                     target.fill(step["value"])
                     phase = "readback"
                     expect(target).to_have_value(step["value"], timeout=timeout)
+                    if case.get("guard_fills"):
+                        pending[step.get("frame"), step["name"]] = (target, step["value"])
                 else:
                     status = scope.get_by_role("status")
                     expect(status).to_have_count(1, timeout=timeout)
                     if " ".join(status.inner_text().split()) == " ".join(step["status"].split()):
                         return dict(passed=False, step=index, phase="stale_status")
+                    if pending:
+                        phase = "pre_click"
+                        for field, expected in pending.values():
+                            if field.count() != 1 or not field.is_visible() or field.input_value() != expected:
+                                return dict(passed=False, step=index, phase=phase)
                     phase = "click"
                     target.click()
                     phase = "confirm"
                     expect(status).to_have_text(step["status"], timeout=timeout)
                     expect(status).to_be_visible(timeout=timeout)
+                    pending.clear()
             except (Error, AssertionError):
                 return dict(passed=False, step=index, phase=phase)
         return dict(passed=True, completed=len(case["steps"]))

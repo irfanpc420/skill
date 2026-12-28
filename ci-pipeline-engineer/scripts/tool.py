@@ -46,7 +46,12 @@ def run(case):
         ready_at = max((finish[parent] for parent in deps[item["job"]]), default=0)
         item["queue_seconds"] = item["start"] - ready_at
     bound = (sum(seconds.values()) + capacity - 1) // capacity
-    return {"critical_path": chain, "unlimited_seconds": rank[chain[0]],
+    earliest = {}
+    for key in order:
+        earliest[key] = max((earliest[k] + seconds[k] for k in deps[key]), default=0)
+    slack = {k: rank[chain[0]] - rank[k] - earliest[k] for k in order}
+    return {"slack_seconds": slack, "runner_utilization": sum(seconds.values())/(capacity*now),
+            "critical_path": chain, "unlimited_seconds": rank[chain[0]],
             "lower_bound": max(bound, rank[chain[0]]), "makespan": now, "schedule": plan}
 
 

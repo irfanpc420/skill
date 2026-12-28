@@ -19,3 +19,15 @@ Choose one exact name, className and params in selection. The embedded reports u
 The example rises from 436 ms to 485 ms against a 25 ms allowance. The decision uses the median only. The p90 needs manual review. Matching build metadata cannot prove equivalent thermal or compilation state.
 
 Return a minimal reproduction, the change or decision, the exact verification command and remaining uncertainty. Keep private input files outside the installed skill.
+
+## Catch a slow tail
+
+Set an independent `max_p90_increase_ms` alongside the median budget. If only p90 breaches, collect more alternating runs and inspect slow traces for compilation or I/O. With fewer than ten samples nearest-rank p90 equals the maximum. A device or build hold takes precedence over either threshold.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Set median and p90 increase caps to 50 and 39 ms respectively in the startup benchmark.
+
+**Expected evidence** · Only the tail breaches. Explain the 49 ms median and 40 ms p90 increases and the sensitivity of seven runs.

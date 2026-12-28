@@ -11,7 +11,11 @@ def totals(rows):
     measured = [(p, c) for p, c in rows if c is not None]
     denominator = sum(p for p, _ in measured)
     cached = sum(c for _, c in measured)
-    return dict(requests=len(rows), prompt_tokens=sum(p for p, _ in rows),
+    volume = sum(p for p, _ in rows)
+    unknown = volume - denominator
+    return dict(token_coverage=denominator/volume if volume else None,
+                reuse_bounds=[cached/volume, (cached+unknown)/volume] if volume else None,
+                requests=len(rows), prompt_tokens=sum(p for p, _ in rows),
                 measured_requests=len(measured), unknown_requests=len(rows)-len(measured),
                 measured_prompt_tokens=denominator, cached_tokens=cached,
                 measured_hit_requests=sum(c > 0 for _, c in measured),

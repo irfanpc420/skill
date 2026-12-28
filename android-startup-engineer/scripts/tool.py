@@ -41,9 +41,13 @@ def run(case):
         reasons.append("few_runs")
     delta = right["median_ms"] - left["median_ms"]
     over = delta > number(case["max_increase_ms"])
-    return dict(metric=metric, baseline=left, candidate=right, median_delta_ms=delta,
+    tail = right["p90_ms"] - left["p90_ms"]
+    breaches = ["median"] if over else []
+    if "max_p90_increase_ms" in case and tail > number(case["max_p90_increase_ms"]):
+        breaches.append("p90")
+    return dict(breaches=breaches, metric=metric, baseline=left, candidate=right, median_delta_ms=delta,
                 p90_delta_ms=right["p90_ms"]-left["p90_ms"], hold_reasons=reasons,
-                verdict="hold" if reasons else ("regressed" if over else "within"))
+                verdict="hold" if reasons else ("regressed" if breaches else "within"))
 
 
 def main():

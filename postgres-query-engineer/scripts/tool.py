@@ -33,6 +33,11 @@ def run(case):
                 row["factor"] = round(max(actual, estimate) / min(actual, estimate), 3)
             elif actual != estimate:
                 row["zero_mismatch"] = True
+        hits, reads = (number(node, "Shared " + key + " Blocks") for key in ("Hit", "Read"))
+        row["shared_hit_fraction"] = (hits/(hits+reads) if hits is not None and reads is not None
+                                      and hits+reads else None)
+        row["shared_reads"] = reads
+        row["rows_across_loops"] = actual*loops if actual is not None and loops else None
         rows.append(row)
         children = node.get("Plans", [])
         for index in reversed(range(len(children))):

@@ -37,3 +37,15 @@ Use dialogue as the timing reference. Prevent duplicate dialogue under overdubs.
 ## 5. Deliver evidence
 
 Return the playable export, editable input JSON and asset map, captions where applicable, review grid and technical report. Include a short note on duration, format, sound, important decisions, any generated content, known defects and checks actually performed. Keep source licenses and private production notes out of a public delivery. Recheck the exact final file after any revision.
+
+## Pick clean stills and check caption entrances
+
+Use `plan` and inspect each zero-based `review.poster_frame` between the incoming and outgoing overlaps. Extract that frame from the final encode and both neighbors of each transition boundary. Review one-based `caption_starts_in_transition` for contrast across both shots. The solo interval excludes the end frame.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Place captions at frames 78 and 96 in the example plan. Pick a clean still from the middle shot.
+
+**Expected evidence** · Only the first caption starts during the incoming fade. The middle solo range is [96,156) and the suggested frame is 125. Verify it in the render.

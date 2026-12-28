@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Distinguish runner delay from dependency time
 
 Read `queue_seconds` per job. In the sample, unit waits five seconds after build completes while publish starts immediately once all prerequisites finish. Compare the same graph with a third runner. If the critical path is unchanged, measure the browser step itself and avoid claiming that lower aggregate queue time improved end-to-end completion.
+
+## Find competing critical paths
+
+Inspect all jobs with zero `slack_seconds` under unlimited runners, including ties omitted from the displayed chain. Compare queue time in the constrained schedule. Shorten a zero-slack step or change capacity separately, then repeat with measured durations. The example unit job can slip 10 seconds before extending the unbounded schedule.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Extend unit to 80 seconds. Explain why optimizing just browser may leave the unrestricted schedule unchanged.
+
+**Expected evidence** · Show both tied jobs at zero slack and an unrestricted path of 130 seconds. Separate runner queueing from dependencies.

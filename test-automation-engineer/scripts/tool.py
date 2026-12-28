@@ -11,6 +11,11 @@ def run(case):
     for values in axes.values():
         if not values or not all(isinstance(x, str) for x in values) or len(values) != len(set(values)):
             raise ValueError("Expected unique string levels")
+    strength = case.get("strength", 2)
+    if type(strength) is not int or strength not in (2, 3) or strength > len(keys):
+        raise ValueError("Choose pairwise or three-way coverage within the axis count")
+    if strength == 3 and prod(map(len, axes.values())) > 512:
+        raise ValueError("Limit three-way enumeration to 512 combinations")
     for rule in case["exclude"]:
         if not rule or any(k not in axes or v not in axes[k] for k, v in rule.items()):
             raise ValueError("Bad exclusion")
@@ -19,7 +24,7 @@ def run(case):
         row = dict(zip(keys, values))
         if any(rule.items() <= row.items() for rule in case["exclude"]):
             continue
-        candidates.append((row, set(combinations(row.items(), 2))))
+        candidates.append((row, set(combinations(row.items(), strength))))
     if not candidates:
         raise ValueError("Infeasible matrix")
     uncovered = set().union(*(pairs for _, pairs in candidates))
@@ -30,9 +35,9 @@ def run(case):
             raise ValueError("Pinned cases must be unique, complete and feasible")
         selected = {key: row[key] for key in keys}
         chosen.append(selected)
-        uncovered.difference_update(combinations(selected.items(), 2))
+        uncovered.difference_update(combinations(selected.items(), strength))
     initial = len(chosen)
-    if len(keys) == 2:
+    if len(keys) == strength:
         chosen.extend(row for row, pair in candidates if pair & uncovered)
     else:
         while uncovered:
@@ -40,7 +45,10 @@ def run(case):
             chosen.append(row)
             uncovered.difference_update(pairs)
     absent = [[k, v] for k in keys for v in axes[k] if not any(row[k] == v for row in chosen)]
-    return {"pinned_count": initial, "feasible": len(candidates), "pairs": total, "unused_levels": absent, "cases": chosen}
+    pairs = {pair for row in chosen for pair in combinations(row.items(), 2)}
+    return {"strength": strength, "interactions": total, "pinned_count": initial,
+            "feasible": len(candidates), "pairs": len(pairs),
+            "unused_levels": absent, "cases": chosen}
 
 
 def main():

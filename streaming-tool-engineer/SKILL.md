@@ -22,3 +22,15 @@ The sample finishes call 1 before call 0. The result preserves call order and re
 For a regression exercise remove the terminal marker. Require a nonzero exit and no new calls file. Keep raw captures out of source control.
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Detect replayed provider fragments
+
+Capture each retry in a separate SSE file. The parser compares completion IDs across events, including usage chunks. On mismatch discard the mixed buffer and inspect the reconnect boundary. An omitted ID leaves identity unproven. Use the transcript checker on the resulting calls before any dispatch.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Insert two different completion IDs across the bundled SSE events. Retry with one consistent ID.
+
+**Expected evidence** · The mixed stream fails before export. The consistent stream assembles two calls in index order. Dispatch nothing.

@@ -66,7 +66,13 @@ def run(case):
                 active = None
             last = start
         times = sorted(f["duration_ms"] for f in frames)
-        results.append(dict(window=window, valid=len(frames), excluded=exclusions,
+        basis = {}
+        for label in ("deadline", "fallback"):
+            group = [f for f in frames if f["basis"] == label]
+            basis[label] = dict(count=len(group),
+                                late_fraction=sum(f["late"] for f in group)/len(group) if group else None,
+                                overrun_ms=round(math.fsum(f["overrun_ms"] for f in group), 3))
+        results.append(dict(by_basis=basis, window=window, valid=len(frames), excluded=exclusions,
                             late=sum(f["late"] for f in frames),
                             estimated=sum(f["basis"] == "fallback" for f in frames),
                             p95_ms=times[math.ceil(.95*len(times))-1] if times else None,

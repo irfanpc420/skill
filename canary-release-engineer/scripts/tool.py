@@ -44,6 +44,7 @@ def run(case):
         if (type(start) is not int or type(end) is not int or start >= end
                 or last is not None and start < last):
             raise ValueError("Use ordered, disjoint time intervals")
+        gap_before = 0 if last is None else start-last
         if start != last:
             clear = alarm = 0
         last = end
@@ -61,7 +62,9 @@ def run(case):
         alarm = alarm + 1 if state == "breach" else 0
         if alarm >= streak and stop is None:
             stop = end
-        rows.append(dict(end=end, control=control, candidate=trial, state=state))
+        rows.append(dict(gap_before=gap_before, clear_streak=clear, breach_streak=alarm,
+                         observed_delta=trial["observed"]-control["observed"] if trial and control else None,
+                         end=end, control=control, candidate=trial, state=state))
     return dict(windows=rows, first_stop_at=stop,
                 recommendation="rollback_review" if stop is not None else
                 ("advance_review" if clear >= streak else "hold"))

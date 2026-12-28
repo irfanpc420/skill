@@ -13,7 +13,11 @@
 
 **40 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **New in v6** · [Agent recovery](agent-recovery-engineer/) · [Streaming tools](streaming-tool-engineer/) · [MCP](mcp-server-developer/) · [Retrieval](retrieval-evaluation-engineer/) · [Offline web](offline-web-engineer/) · [Android frames](android-frame-engineer/) · [glTF](gltf-performance-engineer/) · [Subtitles](subtitle-timing-engineer/)
+> **Version 7** · [40 practical exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation) · [Check your installation](#skill-packs)
+>
+> Each skill includes a new executable capability, two regression tests and an exercise with an expected outcome. Start with [form drift](browser-interaction-engineer/SKILL.md#local-exercise), [cache coverage](llm-cache-engineer/SKILL.md#local-exercise) or [clean video stills](video-production-studio/SKILL.md#local-exercise).
+
+> **Added in v6** · [Agent recovery](agent-recovery-engineer/) · [Streaming tools](streaming-tool-engineer/) · [MCP](mcp-server-developer/) · [Retrieval](retrieval-evaluation-engineer/) · [Offline web](offline-web-engineer/) · [Android frames](android-frame-engineer/) · [glTF](gltf-performance-engineer/) · [Subtitles](subtitle-timing-engineer/)
 
 > **Immersive web** · [Threshold Studio](threshold-studio/) · [Five original walk-in websites](https://github.com/irfanpc420/threshold-studio) · [Interactive tour testing](threshold-studio/references/acceptance.md)
 
@@ -43,6 +47,19 @@ python3 hub.py install agent-tool-engineer --to ~/.agents/skills
 Start a fresh session in your project and try a specific request.
 
 > $agent-tool-engineer Reproduce the lost tool result in this local transcript. Fix the adapter and test out-of-order replies with fake tools.
+
+## Practice and evaluation
+
+Pick a [field exercise](EXERCISES.md) and give the printed prompt to an agent with the corresponding skill installed. Ask for baseline evidence, one changed input and a reproducible check. For example, switch one completion ID in a saved event stream and verify that the adapter refuses to assemble the two responses together.
+
+```sh
+python3 hub.py drill streaming-tool-engineer
+python3 hub.py drill streaming-tool-engineer --answers --check
+python3 hub.py drill --pack agents --json
+python3 hub.py drill --all --answers --json
+```
+
+By default the command only reads the skill documents. `--answers` includes the expected evidence. The skills themselves contain the criteria, so these are open-book exercises. `--check` runs each selected package’s decision tests in a fresh temporary installation. It returns 1 for a failure, timeout, skip or fewer than two tests. Use `python3 hub.py test NAME` to see detailed failures. Browser checks need the [test dependencies](EVALUATION.md). Use the agent's actual artifacts and an independent input to grade its work.
 
 ## Skill packs
 

@@ -8,6 +8,9 @@ def validate(spec):
     if len(set(fields)) != len(fields) or not isinstance(spec["where"],dict):
         raise ValueError("Duplicate field or invalid filter")
 
+    defaults = spec.get("defaults", {})
+    if not isinstance(defaults, dict) or defaults.keys()-set(fields):
+        raise ValueError("Defaults must refer to selected fields")
     rename = spec.get("rename", {})
     if not isinstance(rename, dict) or not rename.keys() <= set(fields):
         raise ValueError("Rename selected keys only")
@@ -32,7 +35,7 @@ def transform(spec, row):
     if any(k not in row or not equal(row[k], v) for k,v in spec["where"].items()):
         return None
     rename = spec.get("rename", {})
-    return {rename.get(k, k): row[k] for k in spec["select"]}
+    return {rename.get(k, k): (row[k] if k in row else spec.get("defaults", {})[k]) for k in spec["select"]}
 
 
 def run(case):

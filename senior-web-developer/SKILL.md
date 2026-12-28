@@ -56,3 +56,15 @@ Use Playwright 1.44+ for `["accessible_name", "#name", "Display name"]`. Assert 
 ## Test editable preferences
 
 For a single native select use `["select", "#region", "eu"]`. The runner reads back the selected value. Pair `["uncheck", "#alerts"]` with `["unchecked", "#alerts"]` after saving and reloading. Exercise each viewport and inspect the persisted record for the same user. Use `--headed` on a desktop to inspect the same flow visually. A custom listbox requires a separate keyboard and focus test.
+
+## Verify interactive state at each breakpoint
+
+Add ["attribute", "#menu", "aria-expanded", "true"] after opening a disclosure. Use ["in_viewport", "#save"] to require full viewport intersection before Playwright can scroll it into view, and ["editable", "#name"] before typing. Check keyboard focus and persisted data separately. Intersection cannot detect an opaque overlay.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Extend the sample form journey with a full-intersection assertion before the first click and editable and maxlength checks for the input.
+
+**Expected evidence** · Verify all three viewport reports, the value after reload and the maxlength of 48. Demonstrate that an incorrect attribute expectation fails.

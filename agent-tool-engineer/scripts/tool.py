@@ -1,5 +1,36 @@
 """Check OpenAI-style chat tool turns offline without dispatching any calls."""
 import json
+import math
+
+
+def conforms(value, schema):
+    if type(schema) is bool:
+        return schema
+    if not isinstance(schema, dict):
+        raise ValueError("Invalid property schema")
+    kinds = {"string": str, "number": (int, float), "integer": int, "boolean": bool,
+             "array": list, "object": dict, "null": type(None)}
+    kind = schema.get("type")
+    if isinstance(kind, list):
+        return any(conforms(value, dict(schema, type=k)) for k in kind)
+    if kind is not None and (not isinstance(kind, str) or kind not in kinds):
+        raise ValueError("Invalid schema type")
+    if kind in kinds:
+        allowed = kinds[kind]
+        if type(value) not in (allowed if isinstance(allowed, tuple) else (allowed,)):
+            return False
+    if isinstance(value, float) and not math.isfinite(value):
+        return False
+    if isinstance(value, dict):
+        fields = schema.get("properties", {})
+        if set(schema.get("required", [])) - value.keys():
+            return False
+        if schema.get("additionalProperties") is False and value.keys() - fields.keys():
+            return False
+        return all(conforms(v, fields.get(k, schema.get("additionalProperties", {}))) for k, v in value.items())
+    if isinstance(value, list):
+        return all(conforms(v, schema.get("items", {})) for v in value)
+    return True
 
 
 def arguments(raw):
@@ -21,6 +52,7 @@ def arguments(raw):
 
 def run(case):
     required, seen, pending, errors = {}, set(), {}, []
+    schemas = {}
     for tool in case["tools"]:
         f = tool["function"]
         name = f["name"]
@@ -30,6 +62,7 @@ def run(case):
                 or not all(isinstance(k, str) for k in keys)):
             raise ValueError("Invalid tool declaration")
         required[name] = set(keys)
+        schemas[name] = f.get("parameters", {})
     rows = case["messages"]
     if not isinstance(rows, list) or not rows:
         raise ValueError("Expected a nonempty conversation")
@@ -81,6 +114,8 @@ def run(case):
                 continue
             if required.get(name, set()) - obj.keys():
                 issue(i, "missing_required")
+            elif name in schemas and not conforms(obj, schemas[name]):
+                issue(i, "argument_schema")
     for position in pending.values():
         issue(position, "missing_result")
     return dict(valid=not errors, distinct_calls=len(seen), matched_results=results, issues=errors)

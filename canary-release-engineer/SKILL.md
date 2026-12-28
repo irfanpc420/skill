@@ -19,3 +19,15 @@ Use integer start and end times in the same unit for ordered half-open intervals
 Gaps reset consecutive counts. A previous stop stays visible. The sample triggers its second breach at 180. These bounds are a screening rule. They do not provide a joint confidence guarantee under repeated checks, correlated requests or selection bias. The tool cannot deploy or roll back a service.
 
 Return a minimal reproduction, the change or decision, the exact verification command and remaining uncertainty. Keep private input files outside the installed skill.
+
+## Explain a held rollout
+
+Trace `clear_streak` and `breach_streak` next to `gap_before`. A telemetry gap interrupts consecutive evidence. Restore the missing window or restart the streak. Use `observed_delta` for triage only and retain the uncertainty checks. An earlier stop remains latched after subsequent clear windows.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Introduce a one-unit telemetry gap before the last window. Compare the recommendation against the contiguous example.
+
+**Expected evidence** · The gap restarts the breach streak at one and changes rollback review to hold. Preserve raw counts.

@@ -15,6 +15,10 @@ def run(case):
     if not all(isinstance(x, dict) for x in docs):
         raise ValueError("Use JSON objects for record snapshots")
     conflicts = []
+    decisions = case.get("resolutions", {})
+    used = set()
+    if not isinstance(decisions, dict) or any(v not in ("local", "remote") for v in decisions.values()):
+        raise ValueError("Use local or remote per conflicting pointer")
 
     def merge(base, local, remote, path):
         if same(local, remote) or same(remote, base):
@@ -30,12 +34,17 @@ def run(case):
                 if value is not MISSING:
                     result[key] = value
             return result
+        if path in decisions:
+            used.add(path)
+            return local if decisions[path] == "local" else remote
         conflicts.append({"path": path, "kind": "delete_vs_edit" if
                           local is MISSING or remote is MISSING else "concurrent_edit"})
         return MISSING
 
     document = merge(*docs, "")
-    return {"conflicts": conflicts, "merged": None if conflicts else document}
+    if decisions.keys()-used:
+        raise ValueError("Resolution no longer matches a conflict")
+    return {"resolved": sorted(used), "conflicts": conflicts, "merged": None if conflicts else document}
 
 
 def main():

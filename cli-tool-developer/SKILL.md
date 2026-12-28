@@ -31,3 +31,15 @@ Alternate paid and pending records, then repeat a paid record at the end. Compar
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Project sparse records
+
+Use `defaults` keyed by the original selected names to backfill missing fields in JSON and JSONL. Filters run against the input first. Preserve explicit null, zero and false. Leave required fields without a default so a missing value still fails. Compare renamed output keys before replacing a pipeline stage.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Default amount to zero for paid records. Supply one missing amount, one explicit null and an unpaid record.
+
+**Expected evidence** · Show zero, null and exclusion respectively. Check the same projection through JSONL and the in-memory function.

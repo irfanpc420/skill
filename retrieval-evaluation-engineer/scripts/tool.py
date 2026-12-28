@@ -54,7 +54,10 @@ def run(case):
                 fused[d] += 1/(60+rank)
         hybrid = sorted(fused, key=lambda d: (-fused[d], d))
         before, after = [metrics(r, grades, k) for r in (lexical, hybrid)]
-        rows.append(dict(id=name, group=q.get("group", "default"), lexical=lexical[:k],
+        relevant = {d for d, grade in grades.items() if grade}
+        lost = sorted((set(lexical[:k]) - set(hybrid[:k])) & relevant)
+        unjudged = [d for d in hybrid[:k] if d not in grades]
+        rows.append(dict(lost_relevant=lost, unjudged=unjudged, id=name, group=q.get("group", "default"), lexical=lexical[:k],
                          hybrid=hybrid[:k], before=before, after=after,
                          delta_ndcg=after["ndcg"]-before["ndcg"]))
 

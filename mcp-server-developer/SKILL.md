@@ -22,3 +22,15 @@ The reference server implements a small MCP 2025-06-18 subset with ping, initial
 The server is for local development. It omits streaming HTTP, authorization, concurrent dispatch, cancellation and schema negotiation across multiple protocol versions. Check compatibility with the actual host before release. [Protocol specification](https://modelcontextprotocol.io/specification/2025-06-18)
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Check structured tool consumers
+
+Discover `outputSchema` from tools/list. Verify the structured result against both required integer fields, then compare with the text JSON fallback for older consumers. Run a multibyte input so a byte count accidentally substituted for code points becomes visible. For `isError`, surface the diagnostic and skip success decoding.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Discover the text tool, call it with Café and then send 10001 characters over local stdio.
+
+**Expected evidence** · The first result has four code points and five bytes in both representations. The second is a tool error without successful structured output.

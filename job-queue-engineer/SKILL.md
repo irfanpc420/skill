@@ -31,3 +31,15 @@ Insert a generation-one renewal at timestamp 5 immediately before the second cla
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Replay scheduler wakeups
+
+Inspect `timers` at the snapshot. Advance `as_of` to the earliest deadline and repeat with and without a just-in-time renewal. Ready work can run immediately. A lease timer only predicts expiration, so recheck the generation before acting. Dead jobs require explicit operator review.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Keep only enqueue and first claim in the example, renew generation one at time four and inspect snapshots at five and nine.
+
+**Expected evidence** · The timer moves to nine. At nine the job is ready and the old lease has no future timer.

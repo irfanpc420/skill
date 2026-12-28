@@ -14,7 +14,7 @@ else:
     from check_page import local_url
 
 SIZES = {"phone": (360, 800), "tablet": (768, 1024), "desktop": (1440, 900)}
-OPS = {"click": 1, "fill": 2, "press": 2, "text": 2, "focus": 1,
+OPS = {"attribute": 3, "in_viewport": 1, "editable": 1, "click": 1, "fill": 2, "press": 2, "text": 2, "focus": 1,
        "visible": 1, "count": 2, "reload": 0, "check": 1, "value": 2, "accessible_name": 2,
        "disabled": 1, "enabled": 1, "hidden": 1, "checked": 1, "select": 2, "unchecked": 1, "uncheck": 1}
 
@@ -43,7 +43,13 @@ def perform(page, step):
             raise AssertionError("Reload failed")
         return
     element = page.locator(args[0])
-    if op == "text":
+    if op == "attribute":
+        expect(element).to_have_attribute(args[1], args[2])
+    elif op == "in_viewport":
+        expect(element).to_be_in_viewport(ratio=1)
+    elif op == "editable":
+        expect(element).to_be_editable()
+    elif op == "text":
         expect(element).to_have_text(args[1])
     elif op == "value":
         expect(element).to_have_value(args[1])

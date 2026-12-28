@@ -66,7 +66,26 @@ def run(case):
         visited.update(group)
         if len(group) > 1:
             groups.append(sorted(group))
-    return {"edges":{k:sorted(v) for k,v in edges.items()}, "cycles":sorted(groups),
+    rules = case.get("forbidden_imports", [])
+    violations = []
+    for source, target in rules:
+        if source not in edges or target not in edges:
+            raise ValueError("Unknown module in boundary rule")
+        parents = {source: None}
+        pending = [source]
+        for caller in pending:
+            for dep in sorted(edges[caller]):
+                if dep not in parents:
+                    parents[dep] = caller
+                    pending.append(dep)
+            if target in parents:
+                break
+        if source != target and target in parents:
+            path = [target]
+            while path[-1] != source:
+                path.append(parents[path[-1]])
+            violations.append(path[::-1])
+    return {"violations": violations, "edges":{k:sorted(v) for k,v in edges.items()}, "cycles":sorted(groups),
             "affected":sorted(next_hop), "next_dependency":next_hop}
 
 

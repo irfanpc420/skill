@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Investigate source drift
 
 Keep a package version and its install hook constant while changing only its resolved source in a copy of the lockfile. Verify the path appears in `review_install_scripts`. Trace that path to the requesting workspace, compare the source with the approved registry configuration and inspect changes offline before executing any lifecycle code.
+
+## Review unchanged versions
+
+Inspect `source_review` before running install scripts. Check a same-version change against the approved registry and lockfile generator. Missing integrity may reflect a workspace link. Confirm that transition explicitly. The report names package paths and reasons without printing registry URLs or credentials.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Compare two local npm v3 package entries with the same version and a removed integrity value.
+
+**Expected evidence** · Flag integrity removal and source drift without fetching packages. Verify the unchanged pair is quiet.

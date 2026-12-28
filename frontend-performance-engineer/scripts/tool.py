@@ -40,8 +40,13 @@ def run(case):
         row = buckets[key]
         verdicts[key] = ("over" if row["known_bytes"] > limit else
                          "incomplete" if row["unknown"] else "within")
+    request_verdicts = {}
+    for key, cap in case.get("max_requests", {}).items():
+        if key not in buckets or type(cap) is not int or cap < 0:
+            raise ValueError("Use a known category and a nonnegative request cap")
+        request_verdicts[key] = "over" if buckets[key]["requests"] > cap else "within"
     largest.sort(key=lambda row: -row["bytes"])
-    return {"largest_known": largest[:5], "buckets": buckets, "budgets": verdicts}
+    return {"request_budgets": request_verdicts, "largest_known": largest[:5], "buckets": buckets, "budgets": verdicts}
 
 
 def main():

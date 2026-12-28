@@ -31,3 +31,15 @@ Add a single trailing newline to assets/theme.css in a copy of the sample. Compa
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Review archive drift
+
+Put a previously approved manifest under `baseline` in a JSON case. Compare `delta` before approval. Equal file hashes and a changed archive hash point to packaging drift such as ordering or metadata. A rename appears as removal and addition. Check the baseline origin independently before using it as evidence.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Use the sample manifest as baseline. Change the release notes and rename the CSS file without changing its bytes.
+
+**Expected evidence** · Report a modified README, a removed old path and an added new path. Verify a repeated build produces identical ZIP bytes.

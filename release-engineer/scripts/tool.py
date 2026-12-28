@@ -47,7 +47,14 @@ def manifest(files, data):
 
 def run(case):
     files = {name:text.encode("utf-8") for name,text in case["files"].items()}
-    return manifest(files, archive(files))
+    current = manifest(files, archive(files))
+    if "baseline" in case:
+        prior = case["baseline"]["files"]
+        now = current["files"]
+        current["delta"] = {
+            "added": sorted(now.keys()-prior.keys()), "removed": sorted(prior.keys()-now.keys()),
+            "modified": sorted(k for k in now.keys() & prior.keys() if now[k] != prior[k])}
+    return current
 
 
 def main():

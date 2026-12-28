@@ -31,3 +31,15 @@ Remove the import from pricing.rules to billing.totals in a copy of the example.
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Enforce module boundaries
+
+Declare `forbidden_imports` as ordered module pairs in a JSON case, for example [["ui", "pricing.rules"]]. Each violation gives a shortest static import chain. Break one edge at an interface and rerun to expose alternate routes. Validate dynamic imports separately by exercising the entry point.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Forbid imports from ui to pricing.rules in the sample. Find the shortest violating path and remove one edge in a copy.
+
+**Expected evidence** · Show the chain through billing.totals. Verify the rule after the change and report any remaining strongly connected component.

@@ -39,3 +39,15 @@ These are independent studies in [irfanpc420/threshold-studio](https://github.co
 Run [the review tool](scripts/review.py) on the generated folder. Follow [the acceptance checklist](references/acceptance.md). Inspect the actual images at every stop. Test a meaningful route manually including an alternate path, reverse movement and closing a detail. Validate unavailable media, reduced motion, a fresh deep link and the end action. Resolve failures in the source and rebuild. Avoid overstating coverage when the host lacks a browser, network or physical device.
 
 Return the runnable site, editable project and optional media, reference links, build and review commands, actual results, remaining placeholders and any deployment prerequisites. Keep publication separate from a local preview.
+
+## Rehearse alternate tour routes
+
+Use `shortcuts.routes` to replay the fewest explicit path choices from the entrance. Check the visited stop, focus and back navigation at each hop. A stop listed in `outside_shortcuts` may still be reachable by normal scrolling. Verify the primary call to action by both routes.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Review the example entrance shortcuts and add a direct route to the stop outside their graph in a temporary copy.
+
+**Expected evidence** · Opening initially requires another navigation mode. Confirm a two-stop shortcut from threshold after editing and preserve the return path from terrace.

@@ -24,10 +24,17 @@ class Relationships(HTMLParser):
             self.issue("missing_alt", line)
         if tag == "label" and "for" in values:
             self.references.append(("for", values["for"], line))
-        for attr in ("aria-labelledby", "aria-describedby", "aria-controls",
+        for attr in ("aria-owns", "aria-flowto", "aria-labelledby", "aria-describedby", "aria-controls",
                      "aria-errormessage", "aria-activedescendant", "aria-details"):
             if attr in values:
-                for ref in (values[attr] or "").split() or [""]:
+                tokens = (values[attr] or "").split()
+                if len(tokens) != len(set(tokens)):
+                    self.issue("duplicate_reference_" + attr, line)
+                if attr == "aria-activedescendant" and len(tokens) > 1:
+                    self.issue("multiple_active_descendants", line)
+                if attr == "aria-owns" and key in tokens:
+                    self.issue("self_ownership", line)
+                for ref in tokens or [""]:
                     self.references.append((attr, ref, line))
         if "tabindex" in values:
             try:

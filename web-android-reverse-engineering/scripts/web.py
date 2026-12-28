@@ -95,6 +95,7 @@ def summary(data):
     groups = Counter()
     status = Counter()
     timings = []
+    distributions = {}
     phases = {name: [] for name in ("blocked", "dns", "connect", "send", "wait", "receive")}
     sizes = 0
     known = 0
@@ -120,6 +121,7 @@ def summary(data):
         value = row.get("time")
         if type(value) in (int, float) and math.isfinite(value) and value >= 0:
             timings.append(value)
+            distributions.setdefault(group, []).append(value)
         size = response.get("bodySize")
         if type(size) is int and size >= 0:
             sizes += size
@@ -129,6 +131,11 @@ def summary(data):
         return timings[math.ceil(p * len(timings)) - 1] if timings else None
     breakdown = {k: {"known": len(v), "p95_ms": sorted(v)[math.ceil(.95*len(v))-1] if v else None}
                  for k, v in phases.items()}
-    return dict(phases=breakdown, entries=len(rows), types=dict(groups), status_classes=dict(status),
+    by_type = {}
+    for kind, count in groups.items():
+        series = sorted(distributions.get(kind, []))
+        by_type[kind] = dict(unknown=count-len(series), timed=len(series),
+                             p95_ms=series[math.ceil(.95*len(series))-1] if series else None)
+    return dict(timing_by_type=by_type, phases=breakdown, entries=len(rows), types=dict(groups), status_classes=dict(status),
                 known_body_bytes=sizes, known_body_count=known, timed=len(timings),
                 p50_ms=percentile(.50), p95_ms=percentile(.95))

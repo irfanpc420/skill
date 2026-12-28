@@ -22,3 +22,15 @@ The lexical baseline applies Unicode NFKC normalization, case folding and word t
 In the example, top-one nDCG stays at two thirds. Billing improves while cancellation regresses. Increase k to 2. Cancellation recall recovers but its reciprocal rank remains one half. Inspect that distinction before expanding a production context window. This baseline needs language-specific tokenization for segmented scripts and technical identifiers.
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Inspect displaced results
+
+For each regression, compare `lost_relevant` against the hybrid list. Blindly judge `unjudged` candidates before tuning fusion. An explicit grade zero records a negative judgment. An absent grade still scores zero but remains pending review. Freeze judgments and rerun both rankers at the same cutoff.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Explain the sample cancellation regression. Mark the displaced result's replacement explicitly irrelevant and rerun.
+
+**Expected evidence** · The relevant b drops out of the cutoff. Candidate a moves from unjudged to judged zero with the same score. Preserve per-query evidence.

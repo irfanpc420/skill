@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Test commutativity and replay
 
 In a copy of the example set the remote title back to Draft. Expect Review, local rank 2 and the remote team tag. Swap the clients and repeat, then merge the resolved result again with the same base. Require identical output for this disjoint-edit case. Reintroduce the title conflict and verify the storage layer keeps both revisions until resolution.
+
+## Apply reviewed conflict decisions
+
+For a frozen set of three snapshots, supply `resolutions` by JSON Pointer, for example {"/title":"local"}. Choosing the missing side preserves deletion. Unresolved conflicts withhold the document. Regenerate decisions after any revision change because the same path may contain new values. Enforce revision checks when saving.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Resolve the sample title in favor of local. Repeat after remote has independently returned to Draft using the same resolution.
+
+**Expected evidence** · Preserve rank 2 and the team tag in the first run. Reject the stale decision in the second.

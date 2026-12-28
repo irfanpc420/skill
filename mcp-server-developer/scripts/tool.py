@@ -8,6 +8,12 @@ TOOL = {"name": "measure_text", "description": "Count Unicode code points and UT
                         "required": ["text"], "additionalProperties": False}}
 
 
+TOOL["outputSchema"] = {
+    "type": "object", "required": ["codepoints", "utf8_bytes"], "additionalProperties": False,
+    "properties": {k: {"type": "integer", "minimum": 0} for k in ("codepoints", "utf8_bytes")}
+}
+
+
 class Server:
     def __init__(self):
         self.phase = "new"
@@ -61,7 +67,7 @@ class Server:
                 result = {"isError": True, "content": [{"type": "text", "text": "Text limit exceeded"}]}
             else:
                 counts = dict(codepoints=len(text), utf8_bytes=len(text.encode("utf-8")))
-                result = {"content": [{"type": "text", "text": json.dumps(counts)}]}
+                result = {"structuredContent": counts, "content": [{"type": "text", "text": json.dumps(counts)}]}
         else:
             return error(-32601, "Method not found")
         return dict(base, result=result)

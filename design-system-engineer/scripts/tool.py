@@ -46,7 +46,15 @@ def run(case):
                            alternatives=alternatives))
     css = "\n".join(f"  --{k.replace('_', '-')}: {v};" for k,v in resolved.items())
     kt = "\n".join(f"val token_{k} = Color(0xFF{v[1:]})" for k,v in resolved.items())
-    return {"css": ":root {\n" + css + "\n}", "compose": kt, "contrast": checks}
+    themes = {}
+    for name, overrides in case.get("themes", {}).items():
+        if not isinstance(overrides, dict) or overrides.keys()-colors.keys():
+            raise ValueError("Override declared tokens only")
+        variant = run(dict(colors={**colors, **overrides}, pairs=case["pairs"]))
+        variant["regressions"] = [b["pair"] for a, b in zip(checks, variant["contrast"])
+                                  if a["passes"] and not b["passes"]]
+        themes[name] = variant
+    return {"themes": themes, "css": ":root {\n" + css + "\n}", "compose": kt, "contrast": checks}
 
 
 def main():

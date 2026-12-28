@@ -20,6 +20,10 @@ def stamp(n, vtt):
 
 
 def align(case):
+    cps = case.get("max_cps", 20)
+    if type(cps) is not int or not 1 <= cps <= 100:
+        raise ValueError("Use an integer reading rate between 1 and 100")
+    reading = []
     pairs = case.get("anchors_ms", [[0, 0]])
     if not isinstance(pairs, list) or not pairs:
         raise ValueError("Missing anchors")
@@ -51,14 +55,18 @@ def align(case):
         if start < 0 or end <= start or any("-->" in s for s in body):
             raise ValueError("Negative, collapsed or invalid cue")
         chars = sum(len(s.strip()) for s in body)
-        checks = dict(overlap=start < high, fast=1000*chars > 20*(end-start),
+        needed = (1000*chars + cps-1)//cps
+        reading.append(dict(cue=index, required_ms=needed, extra_ms=max(0, needed-(end-start))))
+        checks = dict(overlap=start < high, fast=1000*chars > cps*(end-start),
                       long_line=max(map(len, body)) > 42, excess_lines=len(body) > 2)
         for kind, issue in checks.items():
             if issue:
                 findings.append({"cue": index, "issue": kind})
         cues.append((start, end, "\n".join(body)))
         high = max(high, end)
-    return cues, dict(cues=len(cues), last_ms=high, findings=findings)
+    for row, (_, end, _), (following, _, _) in zip(reading, cues, cues[1:]):
+        row["gap_ms"] = max(0, following-end)
+    return cues, dict(reading=reading, cues=len(cues), last_ms=high, findings=findings)
 
 
 def encode(cues, vtt):

@@ -218,6 +218,48 @@ def engineering_checks(folder):
     return "SSE to transcript, SRT to video, Android dump, glTF and public shell"
 
 
+def exercises(folder):
+    cmd = PY + [str(ROOT / "hub.py"), "drill"]
+    tasks = json.loads(run(folder, cmd + ["--all", "--json"]))
+    expected = [s.name for s in SKILLS]
+    require([r["name"] for r in tasks] == expected, "Incomplete drill selection")
+    require(all(set(r) == {"name", "prompt"} and "$" + r["name"] + "." in r["prompt"]
+                for r in tasks), "Unexpected answer or missing invocation")
+    rows = json.loads(run(folder, cmd + ["--all", "--answers", "--check", "--json"]))
+    require([r["name"] for r in rows] == expected, "Missing installations")
+    require(len({r["expected"] for r in rows}) == len(rows), "Repeated exercise criteria")
+    require(all(r["fixture_tests"]["passed"] for r in rows), "Regression in a copied package")
+    selected = json.loads(run(folder, cmd + ["--pack", "agents", "--pack", "web", "--json"]))
+    require(sum(r["name"] == "browser-interaction-engineer" for r in selected) == 1,
+            "Duplicate pack exercise")
+    total = sum(r["fixture_tests"]["count"] for r in rows)
+    return f"{len(rows)} prompts, {total} regression tests repeated in fresh installs"
+
+
+def release_scenarios(folder):
+    cmd = PY + [str(ROOT / "hub.py"), "run"]
+
+    def evaluate(name, **updates):
+        data = json.loads((ROOT / name / "examples/case.json").read_text(encoding="utf-8"))
+        path = folder / "scenario input.json"
+        path.write_text(json.dumps({**data, **updates}), encoding="utf-8")
+        return json.loads(run(folder, cmd + [name, path]))
+
+    reuse = evaluate("llm-cache-engineer")["total"]
+    require(reuse["reuse_bounds"] == [1600/5900, 3100/5900], "Unknown cache telemetry")
+    retrieval = evaluate("retrieval-evaluation-engineer")
+    pairs = {side: {q["id"]: q[metric]["ndcg"] for q in retrieval["queries"]}
+             for side, metric in (("baseline", "before"), ("candidate", "after"))}
+    verdict = evaluate("ai-evaluation-engineer", **pairs, critical=["cancel"], slices={}, min_slice_delta={})
+    require(verdict["critical_failures"] == ["cancel"] and verdict["decision"] == "block",
+            "Lost result hidden by constant mean")
+    startup = evaluate("android-startup-engineer", max_increase_ms=50, max_p90_increase_ms=39)
+    require(startup["breaches"] == ["p90"] and startup["verdict"] == "regressed", "Slow tail")
+    matrix = evaluate("test-automation-engineer", strength=3)
+    require(matrix["strength"] == 3 and matrix["interactions"] > matrix["pairs"], "Triple matrix")
+    return "Cache bounds, retrieval to release decision, Android tail and three-way matrix"
+
+
 def module_check(folder):
     output = folder / "device"
     run(DRIVER, PY + ["scripts/profile.py", "examples/gaming.json", str(output)])
@@ -268,6 +310,8 @@ def main():
                   "demos_and_install": lambda: demos(folder),
                   "hub_commands": lambda: hub_checks(folder),
                   "packs": lambda: pack_checks(folder),
+                  "exercises": lambda: exercises(folder),
+                  "release_scenarios": lambda: release_scenarios(folder),
                   "engineering": lambda: engineering_checks(folder),
                   "native_inputs": lambda: native_inputs(folder),
                   "profile_to_zip": lambda: module_check(folder),

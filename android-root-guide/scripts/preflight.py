@@ -87,8 +87,15 @@ def compare_modes(adb, fastboot):
     product = "unknown"
     if all(isinstance(p, str) and p.strip() and "[redacted]" not in p for p in products):
         product = "match" if products[0] == products[1] else "review"
-    return {"observations": checks, "product_comparison": product, "identity_verified": False,
-            "result": "consistent_only" if product != "review" and checks == {
+    boot = adb.get("ro.boot.verifiedbootstate")
+    expected = {"green": "1", "yellow": "1", "orange": "0"}
+    review = []
+    if boot is not None and (boot not in expected or expected[boot] != adb.get("ro.boot.flash.locked")):
+        review.append("verified_boot_conflict_or_unknown")
+    if boot == "yellow":
+        review.append("custom_trust_root")
+    return {"review": review, "observations": checks, "product_comparison": product, "identity_verified": False,
+            "result": "consistent_only" if not review and product != "review" and checks == {
                 "slot": "consistent", "lock": "consistent", "mode": "bootloader"} else "hold"}
 
 

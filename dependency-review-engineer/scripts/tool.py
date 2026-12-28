@@ -14,6 +14,7 @@ def inventory(doc):
 
 def run(case):
     a, b = inventory(case["before"]), inventory(case["after"])
+    provenance = []
     changed, hooks, copies = [], [], {}
     fields = ("name", "version", "integrity", "resolved", "hasInstallScript", "link",
               "dev", "optional", "dependencies", "peerDependencies", "optionalDependencies")
@@ -23,6 +24,11 @@ def run(case):
                 or any(old.get(k) != row.get(k) for k in ("version", "integrity", "resolved"))):
             hooks.append(path)
         if path in a:
+            if old.get("integrity") and not row.get("integrity"):
+                provenance.append([path, "integrity_removed"])
+            if old.get("version") and old.get("version") == row.get("version") and any(
+                    old.get(k) != row.get(k) for k in ("resolved", "integrity")):
+                provenance.append([path, "same_version_source_change"])
             reasons = [key for key in fields if old.get(key) != row.get(key)]
             if reasons:
                 changed.append({"path": path, "fields": reasons, "before": old.get("version"),
@@ -30,7 +36,7 @@ def run(case):
         name = row.get("name") or path.rsplit("node_modules/", 1)[-1]
         if row.get("version") and not row.get("link"):
             copies.setdefault(name, set()).add(row["version"])
-    return {"added": sorted(b.keys()-a.keys()), "removed": sorted(a.keys()-b.keys()),
+    return {"source_review": provenance, "added": sorted(b.keys()-a.keys()), "removed": sorted(a.keys()-b.keys()),
             "changed": changed, "review_install_scripts": hooks,
             "multiple_versions": {k: sorted(v) for k, v in copies.items() if len(v) > 1}}
 

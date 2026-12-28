@@ -31,3 +31,15 @@ Use opaque black and white in both directions with a 21 threshold. Resolve one t
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Compare theme overrides
+
+Use `themes` with named token overrides such as {"night":{"paper":"#101112"}}. Each theme resolves aliases from scratch and emits CSS, Compose and contrast results. Inspect `regressions` first, then existing failures. Verify the rendered states after opacity, overlays and font weight are applied.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Override paper with #101112 for a night theme. Find a formerly readable foreground and repair its alias without altering the day theme.
+
+**Expected evidence** · Identify ink on surface as a regression, verify its unrounded threshold and return the updated theme tokens for both platforms.

@@ -30,3 +30,15 @@ Respect project instructions and existing edits. For implementation requests, ma
 ## Test the investigation threshold
 
 Compare 199 and 200 actual rows with a 20-row estimate at the root. Only the latter reaches the tenfold review threshold. Inspect the earliest divergent child and compare representative parameter distributions before changing an index. Record actual loop counts and avoid adding inclusive parent and child timing.
+
+## Separate repeated work and buffer activity
+
+Review `rows_across_loops` against `shared_reads`. Actual Rows is a per-loop average while buffer counters already span loops. Keep each node separate because parent counters can include children. A shared read can be served from the OS cache. A null hit fraction indicates missing counters or zero accesses.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Add 90 shared hit blocks and 10 reads to the sample Bitmap Heap Scan. Explain the total rows and hit ratio.
+
+**Expected evidence** · Show 1000 rows across 20 loops and 90 percent hits. Keep reads at ten. Avoid summing parent and child timings.

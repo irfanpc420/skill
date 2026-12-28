@@ -22,3 +22,15 @@ The service worker checks fetched bytes against the build digest and rejects pri
 For browser tests install Playwright and Chromium, or set SKILL_CHROMIUM to a system executable. The integration test creates a disposable loopback server, waits for control, disables networking and verifies the document, stylesheet and query isolation.
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Plan a service worker update
+
+Pass the previous report's `hashes` as `previous_hashes`. Check `delta.removed` for missing offline routes and `changed_bytes` for asset churn. This excludes sw.js. The installer still fetches the entire manifest. Test an old tab through activation and a fresh offline navigation before retiring assets.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Use the first public snapshot hashes as the baseline. Rebuild unchanged and then change only the stylesheet in a temporary copy.
+
+**Expected evidence** · First delta is zero. Second delta identifies only the stylesheet and changes the worker version. Confirm a network-disabled reload.

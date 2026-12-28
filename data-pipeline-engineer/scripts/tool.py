@@ -1,7 +1,7 @@
 """Validate a CSV sample and retain an auditable reconciliation summary."""
 import csv
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from io import StringIO
 import re
 
@@ -59,7 +59,14 @@ def run(case):
                 valid.append(row)
     except csv.Error as exc:
         raise ValueError("Malformed CSV") from exc
-    return {"duplicates": duplicates, "input_rows":len(valid)+len(rejected), "accepted":valid, "rejected":rejected}
+    totals = {}
+    for field, kind in schema.items():
+        if kind in ("decimal", "int"):
+            numbers = [str(row[field]) for row in valid]
+            with localcontext() as ctx:
+                ctx.prec = 2*max(map(len, numbers), default=1) + len(str(len(numbers))) + 4
+                totals[field] = format(sum(map(Decimal, numbers), Decimal(0)), "f")
+    return {"accepted_totals": totals, "duplicates": duplicates, "input_rows":len(valid)+len(rejected), "accepted":valid, "rejected":rejected}
 
 
 def main():

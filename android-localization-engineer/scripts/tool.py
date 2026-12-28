@@ -58,6 +58,15 @@ def run(case):
         forms = target[key][1]
         if kind == "plurals" and ("other" not in forms or "other" not in original):
             issues.append([name, "missing_other"])
+        if kind == "plurals":
+            allowed = {"zero", "one", "two", "few", "many", "other"}
+            required = case.get("required_quantities", [])
+            if not isinstance(required, list) or set(required)-allowed:
+                raise ValueError("Unknown plural category")
+            for form in sorted(forms.keys()-allowed):
+                issues.append([name, "invalid_quantity", form])
+            for form in sorted(set(required)-forms.keys()-{"other"}):
+                issues.append([name, "missing_quantity", form])
         for form, text in sorted(forms.items()):
             left = signature(original.get(form, original.get("other", "")))
             right = signature(text)

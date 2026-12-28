@@ -107,7 +107,15 @@ def summarize(spec, stream, details=False):
               for key, v in values.items()}
     if details:
         for key, rows in warnings.items():
-            result[key]["warnings"] = sorted(rows, key=lambda row: row["sample"])
+            ordered = sorted(rows, key=lambda row: row["sample"])
+            result[key]["warnings"] = ordered
+            runs = []
+            for row in ordered:
+                n = row["sample"]
+                if not runs or runs[-1]["last"]+1 != n or runs[-1]["status"] != row["status"]:
+                    runs.append(dict(first=n, status=row["status"]))
+                runs[-1]["last"] = n
+            result[key]["episodes"] = runs
     return result
 
 

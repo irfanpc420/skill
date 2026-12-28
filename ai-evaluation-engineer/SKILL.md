@@ -31,3 +31,15 @@ Freeze `min_slice_delta` before scoring the candidate. The example allows mobile
 ## Acceptance and handoff
 
 Reproduce the original problem or capture baseline behavior first. Run the narrow regression test and the project's relevant checks again after changes. State what changed, which checks actually ran, where to find the result, and any failure or environment you could not exercise. Keep destructive operations and external publication separate from local verification.
+
+## Gate paired changes
+
+Declare `allowed_loss` on the 0–1 score scale before looking at results. Critical and slice failures block. An interval wholly below the negative margin blocks too. A crossing interval or fewer than 20 pairs needs more evidence. Sample independent tasks and group repeated runs by task before pairing. The bootstrap assumes independent pairs.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Explain why the sample benchmark should block a release despite its mean improvement. Repeat with both candidate scores and baseline scores identical and no critical tasks.
+
+**Expected evidence** · Show b and the mobile slice failing first. Four tied pairs leave the second decision inconclusive.

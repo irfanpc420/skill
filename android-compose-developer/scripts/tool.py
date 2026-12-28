@@ -44,7 +44,21 @@ def run(case):
     rejected = [{"step": i, "state": src, "event": event,
                  "available": sorted(e for s, e in edges if s == src)}
                 for i, (src, event, _, accepted) in enumerate(history, 1) if not accepted]
-    return dict(ignored_events=rejected, final=state, trace=history, unreachable=sorted(set(states)-routes.keys()),
+    goals = case.get("goals", [])
+    if not isinstance(goals, list) or set(goals)-set(states):
+        raise ValueError("Unknown reducer goal")
+    recovery = {s: [] for s in goals}
+    pending = list(recovery)
+    incoming = {s: [] for s in states}
+    for (src, event), dst in sorted(edges.items()):
+        incoming[dst].append((src, event))
+    for dst in pending:
+        for src, event in incoming[dst]:
+            if src not in recovery:
+                recovery[src] = [event] + recovery[dst]
+                pending.append(src)
+    return dict(goal_paths=recovery, trapped=sorted(routes.keys()-recovery.keys()) if goals else [],
+                ignored_events=rejected, final=state, trace=history, unreachable=sorted(set(states)-routes.keys()),
                 uncovered_transitions=missing, shortest_traces=routes,
                 kotlin="\n".join(code))
 

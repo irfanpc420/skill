@@ -28,3 +28,15 @@ Each trial runs in a temporary directory with an agent journal and a separate re
 Use a nonempty subset of the three policies in the example. Set resumes between 1 and 10. The blind policy is an adverse control confined to temporary data. This exercise tests a single logical operation across process failure. It cannot establish exactly-once delivery across arbitrary external systems, disk failure or a real distributed race.
 
 Report the user-visible outcome, the exact checks performed, the key evidence and remaining limitations. Clearly distinguish results from the fixture and results from the user's system.
+
+## Choose a resume policy
+
+Require every interruption in `unverified_points` to be resolved before calling a policy verified. A sent record without a receipt needs a receiver lookup using the original key. A duplicate requires reconciliation even when the final receipt matches. Repeat with the real adapter in a disposable environment before enabling automatic retries.
+
+Run the [decision tests](tests/test_decision.py) with `python3 -B -m unittest discover -s tests -p test_decision.py -v` from this skill directory.
+
+## Local exercise
+
+Compare the three bundled retry policies when the receiver committed before the reply was lost.
+
+**Expected evidence** · Show one confirmed write with receiver deduplication, two writes with blind retry and one unresolved write with the uncertain policy.

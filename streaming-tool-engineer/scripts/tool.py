@@ -36,6 +36,7 @@ def index(n):
 def assemble(raw):
     done = False
     streams = {}
+    completion = None
     for data in events(raw):
         if done:
             raise ValueError("Data after terminal marker")
@@ -43,6 +44,11 @@ def assemble(raw):
             done = True
             continue
         row = strict(data)
+        if "id" in row:
+            cid = row["id"]
+            if not isinstance(cid, str) or not cid.strip() or completion not in (None, cid):
+                raise ValueError("Mixed or invalid completion IDs")
+            completion = cid
         if "error" in row:
             raise ValueError("Provider error")
         for choice in row["choices"]:
