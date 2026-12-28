@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threshold Studio"
+  short_description: "Build and test interactive scroll tours and 360° sites"
+  default_prompt: "Use $threshold-studio to design an immersive tour for my place with a working visitor action. Build it, test both directions on mobile and desktop, and hand off the editable project."

@@ -28,6 +28,10 @@ For hands-on testing, make copies of the input files outside the installed skill
 | [Spans](observability-engineer/examples/case.json) | Move the cache call's start to 75 | Coverage remains 90 ms as the overlap disappears |
 | [Compose events](android-compose-developer/examples/case.json) | Append Refresh to the trace | The uncovered list becomes empty |
 
+## Check the immersive website builder
+
+[Threshold Studio](threshold-studio/) exercises local site generation, frame extraction, panoramas, accessible navigation, a touch branch, media loss, script-free reading, reload and saved stops. The tests require FFmpeg with VP9 and WebP, Pillow and Playwright Chromium. Unit tests run offline. [Original reference sources](https://github.com/irfanpc420/threshold-studio) are linked separately and pinned by revision and file digest for optional import.
+
 ## Check the new workflows
 
 The verifier checks all pack memberships, previews an install without writing, installs two overlapping packs and detects an added, edited and missing file. Test each standalone skill with `python3 hub.py test NAME`. Browser tests use a fresh Chromium context. For a visible replay on a desktop run `python3 hub.py run browser-interaction-engineer browser-interaction-engineer/examples/case.json --headed`.

@@ -1,0 +1,29 @@
+{
+  "revision": "2a27670e1ed9fc74abc226b5ca7e854592571b54",
+  "studies": {
+    "vesper": {
+      "project.json": "d46a00e41ae70b68af84dfa3ae9233f28a7737b1eabcfded8f2a9b6a309bc27f",
+      "README.md": "075f828a0d1545140b37f169605f45ae286c45859ba4a420e14cd992b3f643b6"
+    },
+    "meridian": {
+      "project.json": "93cbcbccffe52dc6c894a238d995554a220fcf1b4f492a031d22bb146f820861",
+      "README.md": "576a229e6e943bac7874955123bd63cc3c1bc56e59afbe85cda1fa04764952f3",
+      "morning.webp": "ae0e2d6b5a63c8a2d69cead428caad972e8c2a2470831cc8f3292b4ea752d76b",
+      "evening.webp": "c8eef314b20def18db22bcc2cd789f5ff3ddb1570edf52ae2efc892e39ac7677",
+      "night.webp": "7f07c53ffc0522346abf6853a2f42f44039144a69911b669e03d0687a7e2e264"
+    },
+    "phase": {
+      "project.json": "40ebc473c727f42fb111a07d5d5456811f5d62e0f1aecf18b0d4cf1a4c2f3860",
+      "README.md": "a765078b532aa640dbf6c44d11d78252527ceeef5f11a57ae992a704d385132e",
+      "light.webm": "1a0322ad5826129c6a0a50e677d3ef44d89540674aef773b15785f7a8936655a"
+    },
+    "pelagia": {
+      "project.json": "1cae9af8943202657dc574dfa3b83217d133155628d4053e0a121720b7f73b48",
+      "README.md": "40343fe448ec457105a88a613553819e8122abcb6c3511baebeadb12e4a3f5c4"
+    },
+    "aphelion": {
+      "project.json": "948c3f7d58dff8c122284185e59182324e4c7aa02dbfce31a16a5f9b6b22c6dd",
+      "README.md": "be42a120b83cff8b0d80a7e410d6357d8f1a330e78b60d420ea0350a7f21e1bc"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "brand": "Vesper",
+  "label": "Architecture walk",
+  "mode": "arcade",
+  "accent": "#ffd196",
+  "action": "My visit",
+  "stops": [
+    {
+      "id": "threshold",
+      "at": 0,
+      "title": "House of Light",
+      "copy": "Walk through a hillside pavilion as the last light of day reaches the lake.",
+      "spot": "The entry arch",
+      "detail": "The path begins in shadow. Follow the edges of the stone floor to the point where they meet, just below the sun.",
+      "paths": [
+        "vaults",
+        "terrace"
+      ]
+    },
+    {
+      "id": "vaults",
+      "at": 0.32,
+      "title": "The Arcade",
+      "copy": "Follow the rhythm of the vaults through alternating bands of shade and gold.",
+      "spot": "Casting shadows",
+      "detail": "Watch the edge of the nearest arch. Its shadow moves across the floor faster than the distant shoreline."
+    },
+    {
+      "id": "opening",
+      "at": 0.66,
+      "title": "Open Air",
+      "copy": "The stone recedes. A strip of water appears beyond the last pair of pillars.",
+      "spot": "Framing the lake",
+      "detail": "The final opening is an outdoor room. Notice how the horizon divides its warm upper half from the dark water below."
+    },
+    {
+      "id": "terrace",
+      "at": 1,
+      "title": "Lake Terrace",
+      "copy": "Stay for the light on the water. Save a list of the spaces you want to revisit.",
+      "spot": "Golden hour",
+      "detail": "Trace the narrow trail of reflections below the sun. The ridges disappear into the haze one layer at a time.",
+      "paths": [
+        "threshold"
+      ]
+    }
+  ],
+  "sample": true
+}

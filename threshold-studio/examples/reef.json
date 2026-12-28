@@ -1,0 +1,49 @@
+{
+  "brand": "Pelagia",
+  "label": "Ocean observatory",
+  "mode": "reef",
+  "accent": "#8de9da",
+  "action": "Dive log",
+  "stops": [
+    {
+      "id": "surface",
+      "at": 0,
+      "title": "Below Blue",
+      "copy": "Dive from the sunlit surface into a drifting bloom of moon jellies.",
+      "spot": "Surface light",
+      "detail": "The brightest shafts of light mark the path back to the waterline. Follow the smaller specks to see the current.",
+      "paths": [
+        "bloom",
+        "deep"
+      ]
+    },
+    {
+      "id": "bloom",
+      "at": 0.37,
+      "title": "The Bloom",
+      "copy": "Look closely at the translucent bells moving through the water.",
+      "spot": "Bell anatomy",
+      "detail": "Each pulse of the bell moves water behind the animal. The fine tentacles trail below, ready to catch tiny prey."
+    },
+    {
+      "id": "midnight",
+      "at": 0.68,
+      "title": "Last Light",
+      "copy": "Watch the surface fade and the silhouettes draw closer.",
+      "spot": "Fading color",
+      "detail": "Water absorbs longer wavelengths of visible light first. Blue light travels much deeper than red."
+    },
+    {
+      "id": "deep",
+      "at": 1,
+      "title": "Deep Drift",
+      "copy": "Collect the moments you want to keep from this illustrated descent.",
+      "spot": "Field note",
+      "detail": "These stylized illustrations explore transparency and light. The scene is an artistic study rather than a measured dive.",
+      "paths": [
+        "surface"
+      ]
+    }
+  ],
+  "sample": true
+}

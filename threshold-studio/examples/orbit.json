@@ -1,0 +1,49 @@
+{
+  "brand": "Aphelion",
+  "label": "Orbital atlas",
+  "mode": "orbit",
+  "accent": "#fac7a6",
+  "action": "My atlas",
+  "stops": [
+    {
+      "id": "approach",
+      "at": 0,
+      "title": "Far Orbit",
+      "copy": "A silent flight through the rings of an imagined copper world.",
+      "spot": "Survey 01",
+      "detail": "Observe the bright limb. The illuminated edge marks the angle of the system’s distant star.",
+      "paths": [
+        "shadow",
+        "exit"
+      ]
+    },
+    {
+      "id": "shadow",
+      "at": 0.35,
+      "title": "Night Line",
+      "copy": "Travel along the boundary where sunlight gives way to night.",
+      "spot": "Survey 02",
+      "detail": "The dark side still has a faint edge. Reflected light from the rings gives the planet its blue silhouette."
+    },
+    {
+      "id": "rings",
+      "at": 0.7,
+      "title": "Ring Plane",
+      "copy": "Glide past ribbons of dust and rock against a field of distant stars.",
+      "spot": "Survey 03",
+      "detail": "The thin bands share a tilt. From a lower orbit, their shadows would read like strokes of ink."
+    },
+    {
+      "id": "exit",
+      "at": 1,
+      "title": "The Drift",
+      "copy": "Mark your discoveries before returning to the outer orbit.",
+      "spot": "Survey 04",
+      "detail": "The close pass ends here. Rewind to compare the motion of the stars with the planet.",
+      "paths": [
+        "approach"
+      ]
+    }
+  ],
+  "sample": true
+}

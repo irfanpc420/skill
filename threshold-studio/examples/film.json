@@ -1,0 +1,74 @@
+{
+  "brand": "Phase",
+  "label": "Light installation",
+  "mode": "film",
+  "accent": "#b4edff",
+  "action": "Set list",
+  "sample": true,
+  "video": "light.webm",
+  "count": 64,
+  "focus": 0.58,
+  "stops": [
+    {
+      "id": "gate",
+      "at": 0,
+      "title": "Signal Path",
+      "copy": "Move through a tunnel of light. Scroll back at any point to reverse the installation.",
+      "spot": "The gate",
+      "detail": "Each luminous frame rotates around a point beyond the room. Watch a single corner as it gets closer.",
+      "paths": [
+        "spiral",
+        "loop"
+      ]
+    },
+    {
+      "id": "spiral",
+      "at": 0.31,
+      "title": "The Helix",
+      "copy": "The tunnel starts to twist as the nearest lights slip out of view.",
+      "spot": "Rotation",
+      "detail": "Depth changes the apparent size of each frame. A small change in rotation turns a square into a spiral."
+    },
+    {
+      "id": "pulse",
+      "at": 0.69,
+      "title": "Blue Shift",
+      "copy": "Watch the light move from warm violet to electric blue.",
+      "spot": "The pulse",
+      "detail": "The light bands share a center. Their apparent speed increases as they approach the camera."
+    },
+    {
+      "id": "loop",
+      "at": 1,
+      "title": "Return",
+      "copy": "Retrace your path to see the tunnel fold back into itself.",
+      "spot": "Second pass",
+      "detail": "Try moving backward slowly through the final section and follow the outermost line.",
+      "paths": [
+        "gate"
+      ]
+    }
+  ],
+  "curve": [
+    [
+      0,
+      0
+    ],
+    [
+      0.27,
+      0.34
+    ],
+    [
+      0.35,
+      0.34
+    ],
+    [
+      0.72,
+      0.79
+    ],
+    [
+      1,
+      1
+    ]
+  ]
+}

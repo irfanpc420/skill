@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 31 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 32 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -11,9 +11,11 @@
 
 # Skill Hub
 
-**31 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+**32 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **New** · [Video Production Studio](video-production-studio/) · [Direction and generation](video-production-studio/references/direction.md) · [Editing template](video-production-studio/examples/edit.json)
+> **New** · [Threshold Studio](threshold-studio/) · [Five original walk-in websites](https://github.com/irfanpc420/threshold-studio) · [Interactive tour testing](threshold-studio/references/acceptance.md)
+
+> **Video** · [Video Production Studio](video-production-studio/) · [Direction and generation](video-production-studio/references/direction.md) · [Editing template](video-production-studio/examples/edit.json)
 
 > **Added in v5** · [Browser actions](browser-interaction-engineer/) · [Tool calls](agent-tool-engineer/) · [LLM cache](llm-cache-engineer/) · [Android startup](android-startup-engineer/) · [Canary releases](canary-release-engineer/)
 
@@ -46,7 +48,7 @@ Start a fresh session in your project and try a specific request.
 | --- | --- | ---: |
 | [Agents and browsers](#agents-and-browsers) | `agents` | 4 |
 | [Video production](#video-production) | `video` | 3 |
-| [Web and design](#web-and-design) | `web` | 5 |
+| [Web and design](#web-and-design) | `web` | 6 |
 | [Android apps and games](#android-apps-and-games) | `android` | 4 |
 | [Device diagnostics](#device-diagnostics) | `device` | 3 |
 | [Backend and data](#backend-and-data) | `backend` | 6 |
@@ -110,6 +112,7 @@ python3 hub.py run video-production-studio render video-production-studio/exampl
 
 | Skill | Use it when | Working example |
 | --- | --- | --- |
+| [Threshold Studio](threshold-studio/) | Build interactive walk-in sites from video, panoramas or procedural scenes | [Vesper pavilion](https://github.com/irfanpc420/threshold-studio/tree/main/vesper) |
 | [Senior Web Developer](senior-web-developer/) | Connect responsive UI, API and persistent storage | [Lost booking response](senior-web-developer/examples/workshop.py) |
 | [Accessibility Engineer](accessibility-engineer/) | Repair label associations, ARIA and keyboard flow | [Broken references](accessibility-engineer/examples/case.json) |
 | [Frontend Performance Engineer](frontend-performance-engineer/) | Find script weight regressions from local HAR files | [Body byte budgets](frontend-performance-engineer/examples/case.json) |

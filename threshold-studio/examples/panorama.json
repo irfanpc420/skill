@@ -1,0 +1,47 @@
+{
+  "brand": "Meridian",
+  "label": "City panorama",
+  "mode": "panorama",
+  "accent": "#facbb5",
+  "sample": true,
+  "action": "Lookouts",
+  "stops": [
+    {
+      "id": "morning",
+      "at": 0,
+      "title": "First Light",
+      "copy": "Drag across the skyline to look around the harbor before the city wakes.",
+      "spot": "East quay",
+      "detail": "Follow the bright horizon to the first high towers. A low mist separates the far shore from the water.",
+      "yaw": 3,
+      "image": "morning.webp",
+      "paths": [
+        "evening",
+        "night"
+      ]
+    },
+    {
+      "id": "evening",
+      "at": 0.5,
+      "title": "Sunset Pier",
+      "copy": "Turn to face the evening sky as the last ferries cross the bay.",
+      "spot": "Skyline",
+      "detail": "The stepped silhouettes frame a strip of clear sky. Watch where the colors of the city meet their reflections.",
+      "yaw": -28,
+      "image": "evening.webp"
+    },
+    {
+      "id": "night",
+      "at": 1,
+      "title": "After Hours",
+      "copy": "Explore the same harbor in the blue hours of the night.",
+      "spot": "Night lights",
+      "detail": "The towers now appear through rows of light. Turn around to find the dark shore beyond the district.",
+      "yaw": 60,
+      "image": "night.webp",
+      "paths": [
+        "morning"
+      ]
+    }
+  ]
+}
