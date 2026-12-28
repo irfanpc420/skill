@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint Layout Auditor"
+  short_description: "Check deck geometry and presentation readiness"
+  default_prompt: "Use $powerpoint-layout-auditor to inspect my deck without editing it, map layout risks to slide and shape IDs and verify the repaired slides visually."

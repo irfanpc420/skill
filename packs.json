@@ -57,5 +57,15 @@
     "design-system-engineer",
     "accessibility-engineer",
     "subtitle-timing-engineer"
+  ],
+  "office": [
+    "excel-model-studio",
+    "excel-formula-auditor",
+    "excel-reconciliation-engineer",
+    "power-query-engineer",
+    "powerpoint-story-studio",
+    "powerpoint-layout-auditor",
+    "word-report-studio",
+    "word-template-engineer"
   ]
 }

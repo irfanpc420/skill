@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel Reconciliation Engineer"
+  short_description: "Reconcile ledgers into an exception workbook"
+  default_prompt: "Use $excel-reconciliation-engineer to reconcile my two exports by exact ID, isolate duplicates and give me an Excel review queue and independent control totals."

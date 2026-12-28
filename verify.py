@@ -260,6 +260,50 @@ def release_scenarios(folder):
     return "Cache bounds, retrieval to release decision, Android tail and three-way matrix"
 
 
+def office_checks(folder):
+    from office import verify_data
+    from docx import Document
+    from openpyxl import load_workbook
+    from pptx import Presentation
+
+    location = folder / "office checks"
+    cmd = PY + [str(ROOT / "office.py"), "--out", str(location)]
+    report = json.loads(run(folder, cmd))
+    require(report["controls"]["Review!D4"] == -2025 and report["period_values_matched"],
+            "Office totals differ")
+    require(sum(report["workbook"]["formulas"].values()) == 65 and report["deck"]["slides"] == 4,
+            "Expected four slides and 65 formulas")
+    require(subprocess.run(cmd, cwd=folder, capture_output=True, timeout=15).returncode != 0,
+            "Existing Office folder overwritten")
+    for name, loader, change in (
+        ("memo.docx", Document, lambda doc: setattr(doc.tables[0].cell(1,1), "text", "123")),
+        ("review.pptx", Presentation, lambda ppt: setattr(
+            next(s.table for s in ppt.slides[2].shapes if s.has_table).cell(1,1), "text", "321")),
+        ("model.xlsx", load_workbook, lambda book: setattr(book["Model"]["G4"], "value", 999)),
+    ):
+        path = location/name
+        original = path.read_bytes()
+        obj = loader(path)
+        change(obj)
+        obj.save(path)
+        try:
+            verify_data(location)
+        except ValueError:
+            path.write_bytes(original)
+        else:
+            raise ValueError(f"Edited {name} went unnoticed")
+    verify_data(location)
+    for name, file in (("power-query-engineer", "combine.pq"),
+                       ("excel-reconciliation-engineer", "ledger.xlsx"),
+                       ("word-template-engineer", "letter.docx")):
+        run(folder, PY + [str(ROOT / "hub.py"), "run", name, ROOT/name/"examples/case.json",
+                          "--out", location/file])
+    require("Table.Distinct" in (location/"combine.pq").read_text(encoding="utf-8"), "M key guard")
+    require(load_workbook(location/"ledger.xlsx")["Full ledger"]["A4"].value == "001", "Ledger ID")
+    require("0007" in Document(location/"letter.docx").paragraphs[0].text, "Template lost zeroes")
+    return "Office pack, cross-file totals and rejection of three independent edits"
+
+
 def module_check(folder):
     output = folder / "device"
     run(DRIVER, PY + ["scripts/profile.py", "examples/gaming.json", str(output)])
@@ -312,6 +356,7 @@ def main():
                   "packs": lambda: pack_checks(folder),
                   "exercises": lambda: exercises(folder),
                   "release_scenarios": lambda: release_scenarios(folder),
+                  "office": lambda: office_checks(folder),
                   "engineering": lambda: engineering_checks(folder),
                   "native_inputs": lambda: native_inputs(folder),
                   "profile_to_zip": lambda: module_check(folder),

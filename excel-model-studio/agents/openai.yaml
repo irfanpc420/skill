@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel Model Studio"
+  short_description: "Forecast and stress-test an operating plan"
+  default_prompt: "Use $excel-model-studio to build a formula-driven Excel operating model, verify the scenario switch and tie the summary back to its inputs."

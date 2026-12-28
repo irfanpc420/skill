@@ -6,6 +6,7 @@ Use a POSIX development host with Python 3.10+, sh, awk and Godot 4 (tested with
 
 ```sh
 python3 -m pip install "playwright>=1.44" pillow numpy
+python3 -m pip install -r requirements-office.txt
 python3 -m playwright install chromium
 python3 -B verify.py --report results.json
 ```
@@ -27,6 +28,10 @@ For hands-on testing, make copies of the input files outside the installed skill
 | [Capture](frontend-performance-engineer/examples/case.json) | Replace the unknown image body size with 1000 | The total fits its cap while the script still exceeds its own |
 | [Spans](observability-engineer/examples/case.json) | Move the cache call's start to 75 | Coverage remains 90 ms as the overlap disappears |
 | [Compose events](android-compose-developer/examples/case.json) | Append Refresh to the trace | The uncovered list becomes empty |
+
+## Version 8 acceptance
+
+The [Office workflow](OFFICE.md) uses eight independent packages. The full runner opens all three generated documents, checks 65 formulas in the sample workbook, compares period values and deliberately changes a cell in each format in turn. Each change must be detected. A separate check verifies the M output, text ledger IDs and merged order number. The suite checks generated files locally. Use `office.py --render` in a fresh output directory for the optional LibreOffice pass. Test the M query in the target host before relying on its refresh behavior.
 
 ## Version 7 acceptance
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel Formula Auditor"
+  short_description: "Find hidden spreadsheet formula changes"
+  default_prompt: "Use $excel-formula-auditor to audit the workbook without modifying it, isolate suspect cells and verify approved controls after recalculation."

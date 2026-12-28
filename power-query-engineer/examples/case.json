@@ -1,0 +1,15 @@
+{
+  "files": [
+    "north.csv",
+    "south.csv"
+  ],
+  "columns": {
+    "Invoice": "text",
+    "Posted": "date",
+    "Units": "integer",
+    "Price": "decimal"
+  },
+  "keys": [
+    "Invoice"
+  ]
+}

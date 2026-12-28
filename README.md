@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 40 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 48 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -11,11 +11,11 @@
 
 # Skill Hub
 
-**40 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+**48 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **Version 7** · [40 practical exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation) · [Check your installation](#skill-packs)
+> **Version 8** · [Microsoft Office pack](#microsoft-office) · [Excel to PowerPoint and Word](OFFICE.md) · [48 practical exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation) · [Check your installation](#skill-packs)
 >
-> Each skill includes a new executable capability, two regression tests and an exercise with an expected outcome. Start with [form drift](browser-interaction-engineer/SKILL.md#local-exercise), [cache coverage](llm-cache-engineer/SKILL.md#local-exercise) or [clean video stills](video-production-studio/SKILL.md#local-exercise).
+> Eight new packages build, inspect and reconcile editable Office files. Each package includes regression tests and an exercise with expected evidence. Start with [form drift](browser-interaction-engineer/SKILL.md#local-exercise), [cache coverage](llm-cache-engineer/SKILL.md#local-exercise) or [clean video stills](video-production-studio/SKILL.md#local-exercise).
 
 > **Added in v6** · [Agent recovery](agent-recovery-engineer/) · [Streaming tools](streaming-tool-engineer/) · [MCP](mcp-server-developer/) · [Retrieval](retrieval-evaluation-engineer/) · [Offline web](offline-web-engineer/) · [Android frames](android-frame-engineer/) · [glTF](gltf-performance-engineer/) · [Subtitles](subtitle-timing-engineer/)
 
@@ -65,6 +65,7 @@ By default the command only reads the skill documents. `--answers` includes the 
 
 | Explore by task | Pack name | Skills |
 | --- | --- | ---: |
+| [Microsoft Office](#microsoft-office) | `office` | 8 |
 | [Agents and browsers](#agents-and-browsers) | `agents` | 8 |
 | [Video production](#video-production) | `video` | 4 |
 | [Web and design](#web-and-design) | `web` | 7 |
@@ -105,6 +106,27 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 ```
 
 ## Catalog
+
+### Microsoft Office
+
+Install the [Office dependencies](requirements-office.txt) in a Python virtual environment. [Run the complete local workflow](OFFICE.md) or choose one standalone package.
+
+```sh
+python3 -m pip install -r requirements-office.txt
+python3 hub.py install --pack office --to ~/.agents/skills
+python3 hub.py drill --pack office --check
+```
+
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Excel Model Studio](excel-model-studio/) | Forecast and stress-test an operating plan | [Case](excel-model-studio/examples/case.json) |
+| [Excel Formula Auditor](excel-formula-auditor/) | Find hidden spreadsheet formula changes | [Case](excel-formula-auditor/examples/case.json) |
+| [Excel Reconciliation Engineer](excel-reconciliation-engineer/) | Reconcile ledgers into an exception workbook | [Case](excel-reconciliation-engineer/examples/case.json) |
+| [Power Query Engineer](power-query-engineer/) | Compile typed, repeatable CSV imports | [Case](power-query-engineer/examples/case.json) |
+| [PowerPoint Story Studio](powerpoint-story-studio/) | Publish an editable decision deck | [Case](powerpoint-story-studio/examples/case.json) |
+| [PowerPoint Layout Auditor](powerpoint-layout-auditor/) | Check deck geometry and presentation readiness | [Case](powerpoint-layout-auditor/examples/case.json) |
+| [Word Report Studio](word-report-studio/) | Build a structured decision memo | [Case](word-report-studio/examples/case.json) |
+| [Word Template Engineer](word-template-engineer/) | Fill styled Word templates without rebuilding them | [Case](word-template-engineer/examples/case.json) |
 
 ### Agents and browsers
 
@@ -219,7 +241,7 @@ python3 hub.py test job-queue-engineer
 python3 verify.py --report results.json
 ```
 
-The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium, Godot 4, NumPy, FFmpeg and ffprobe. Read [setup and evaluation tasks](EVALUATION.md) first. The eight v6 tools use the Python standard library for their sample runs. The offline web integration suite also needs Chromium and Playwright. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
+The full [verification runner](verify.py) needs the [Office packages](requirements-office.txt), a POSIX shell, Python, Pillow, Playwright, Chromium, Godot 4, NumPy, FFmpeg and ffprobe. Read [setup and evaluation tasks](EVALUATION.md) first. The eight v6 tools use the Python standard library for their sample runs. The offline web integration suite also needs Chromium and Playwright. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
 
 <details>
 <summary><strong>Adding a skill or upgrading the original Android installation</strong></summary>

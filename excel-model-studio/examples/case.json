@@ -1,0 +1,41 @@
+{
+  "title": "Workshop capacity",
+  "currency": "USD",
+  "source": "Illustrative bookings and costs, 2026",
+  "price": 120,
+  "cost": 45,
+  "fixed": 9000,
+  "scenario": "Base",
+  "periods": [
+    {
+      "label": "Jan",
+      "units": 84,
+      "plan": 100
+    },
+    {
+      "label": "Feb",
+      "units": 100,
+      "plan": 110
+    },
+    {
+      "label": "Mar",
+      "units": 122,
+      "plan": 130
+    },
+    {
+      "label": "Apr",
+      "units": 134,
+      "plan": 145
+    },
+    {
+      "label": "May",
+      "units": 158,
+      "plan": 155
+    },
+    {
+      "label": "Jun",
+      "units": 180,
+      "plan": 165
+    }
+  ]
+}

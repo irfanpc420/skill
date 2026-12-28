@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power Query Engineer"
+  short_description: "Compile typed, repeatable CSV imports"
+  default_prompt: "Use $power-query-engineer to compile a refreshable Power Query import from my local CSV schema, check types and prove duplicate keys stop the load."

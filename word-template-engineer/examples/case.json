@@ -1,0 +1,7 @@
+{
+  "template": "Hello {{client}}. Your order {{order}} is ready.",
+  "values": {
+    "client": "Nora",
+    "order": "0007"
+  }
+}

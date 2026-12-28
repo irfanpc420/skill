@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint Story Studio"
+  short_description: "Publish an editable decision deck"
+  default_prompt: "Use $powerpoint-story-studio to turn my figures into a decision deck with editable charts, concise notes and verified period totals."

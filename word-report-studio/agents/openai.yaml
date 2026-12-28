@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word Report Studio"
+  short_description: "Build a structured decision memo"
+  default_prompt: "Use $word-report-studio to write an editable Word decision memo from the reviewed figures, reconcile its totals and check the print layout."

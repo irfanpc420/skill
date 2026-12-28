@@ -1,0 +1,53 @@
+{
+  "title": "Workshop capacity",
+  "currency": "USD",
+  "source": "Illustrative bookings and costs, 2026",
+  "scenario": "Base",
+  "metric": "Operating profit",
+  "periods": [
+    {
+      "label": "Jan",
+      "forecast": -2700,
+      "plan": -1500
+    },
+    {
+      "label": "Feb",
+      "forecast": -1500,
+      "plan": -750
+    },
+    {
+      "label": "Mar",
+      "forecast": 150,
+      "plan": 750
+    },
+    {
+      "label": "Apr",
+      "forecast": 1050,
+      "plan": 1875
+    },
+    {
+      "label": "May",
+      "forecast": 2850,
+      "plan": 2625
+    },
+    {
+      "label": "Jun",
+      "forecast": 4500,
+      "plan": 3375
+    }
+  ],
+  "decision": "Can we fill the remaining January and February seats?",
+  "context": "The first two months account for most of the shortfall. June is ahead of plan.",
+  "actions": [
+    {
+      "task": "Confirm bookings for the first two months",
+      "owner": "Sales lead",
+      "due": "2025-12-12"
+    },
+    {
+      "task": "Review the cost of adding a session",
+      "owner": "Finance lead",
+      "due": "2025-12-16"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "decision": "Can we fill the remaining January and February seats?",
+  "context": "The first two months account for most of the shortfall. June is ahead of plan.",
+  "actions": [
+    {
+      "task": "Confirm bookings for the first two months",
+      "owner": "Sales lead",
+      "due": "2025-12-12"
+    },
+    {
+      "task": "Review the cost of adding a session",
+      "owner": "Finance lead",
+      "due": "2025-12-16"
+    }
+  ]
+}

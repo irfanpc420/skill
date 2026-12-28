@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word Template Engineer"
+  short_description: "Fill styled Word templates without rebuilding them"
+  default_prompt: "Use $word-template-engineer to fill my template in a new DOCX, preserve the surrounding styles and check for missing and unused merge fields."

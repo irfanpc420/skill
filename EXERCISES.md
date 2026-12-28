@@ -243,3 +243,51 @@ Run `python3 hub.py drill --pack agents --json` for prompts or add `--answers` f
 **Compare release timing by media type** · Compare two sanitized local HARs with equal image counts but one missing image timing in the second.
 
 [Source tests](web-android-reverse-engineering/tests/test_decision.py) · `python3 hub.py drill web-android-reverse-engineering --check`
+
+## [Excel Model Studio](excel-model-studio/SKILL.md#local-exercise)
+
+Build a model with a fixed plan and three volume scenarios. Switch Base to High and explain which totals move.
+
+[Source tests](excel-model-studio/tests/test_decision.py) · `python3 hub.py drill excel-model-studio --check`
+
+## [Excel Formula Auditor](excel-formula-auditor/SKILL.md#local-exercise)
+
+Find a constant and a divergent calculation in the sales column. Repair a copy using the approved first formula.
+
+[Source tests](excel-formula-auditor/tests/test_decision.py) · `python3 hub.py drill excel-formula-auditor --check`
+
+## [Excel Reconciliation Engineer](excel-reconciliation-engineer/SKILL.md#local-exercise)
+
+Match the two example ledgers within one cent, then set tolerance to zero and compare exceptions.
+
+[Source tests](excel-reconciliation-engineer/tests/test_decision.py) · `python3 hub.py drill excel-reconciliation-engineer --check`
+
+## [Power Query Engineer](power-query-engineer/SKILL.md#local-exercise)
+
+Combine the two differently ordered CSV files. Duplicate the north invoice in the south file in a temporary copy.
+
+[Source tests](power-query-engineer/tests/test_decision.py) · `python3 hub.py drill power-query-engineer --check`
+
+## [PowerPoint Story Studio](powerpoint-story-studio/SKILL.md#local-exercise)
+
+Build the sample review. Add a seventh period with forecast 5 and plan 6, then inspect the native chart and notes.
+
+[Source tests](powerpoint-story-studio/tests/test_decision.py) · `python3 hub.py drill powerpoint-story-studio --check`
+
+## [PowerPoint Layout Auditor](powerpoint-layout-auditor/SKILL.md#local-exercise)
+
+Repair the sample boxes and keep the smallest type at or above 12 points.
+
+[Source tests](powerpoint-layout-auditor/tests/test_decision.py) · `python3 hub.py drill powerpoint-layout-auditor --check`
+
+## [Word Report Studio](word-report-studio/SKILL.md#local-exercise)
+
+Turn the example into a memo. Add a seventh period and verify the appendix transition.
+
+[Source tests](word-report-studio/tests/test_decision.py) · `python3 hub.py drill word-report-studio --check`
+
+## [Word Template Engineer](word-template-engineer/SKILL.md#local-exercise)
+
+Split a client token across bold and plain runs and repeat it in a header. Put the order token in a table.
+
+[Source tests](word-template-engineer/tests/test_decision.py) · `python3 hub.py drill word-template-engineer --check`
