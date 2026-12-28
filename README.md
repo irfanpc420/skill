@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 30 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 31 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -11,9 +11,11 @@
 
 # Skill Hub
 
-**30 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+**31 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **New in v5** · [Browser actions](browser-interaction-engineer/) · [Tool calls](agent-tool-engineer/) · [LLM cache](llm-cache-engineer/) · [Android startup](android-startup-engineer/) · [Canary releases](canary-release-engineer/)
+> **New** · [Video Production Studio](video-production-studio/) · [Direction and generation](video-production-studio/references/direction.md) · [Editing template](video-production-studio/examples/edit.json)
+
+> **Added in v5** · [Browser actions](browser-interaction-engineer/) · [Tool calls](agent-tool-engineer/) · [LLM cache](llm-cache-engineer/) · [Android startup](android-startup-engineer/) · [Canary releases](canary-release-engineer/)
 
 ## Quick start
 
@@ -43,6 +45,7 @@ Start a fresh session in your project and try a specific request.
 | Explore by task | Pack name | Skills |
 | --- | --- | ---: |
 | [Agents and browsers](#agents-and-browsers) | `agents` | 4 |
+| [Video production](#video-production) | `video` | 3 |
 | [Web and design](#web-and-design) | `web` | 5 |
 | [Android apps and games](#android-apps-and-games) | `android` | 4 |
 | [Device diagnostics](#device-diagnostics) | `device` | 3 |
@@ -90,6 +93,18 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 | [LLM Cache Engineer](llm-cache-engineer/) | Measure observed prompt reuse by provider and model | [Cache coverage](llm-cache-engineer/examples/case.json) |
 | [Browser Interaction Engineer](browser-interaction-engineer/) | Verify clicks and typed values after DOM updates | [Draft editor](browser-interaction-engineer/examples/case.json) |
 | [AI Evaluation Engineer](ai-evaluation-engineer/) | Check whether an assistant change hurt critical tasks | [Paired evaluation](ai-evaluation-engineer/examples/case.json) |
+
+### Video production
+
+| Skill | Use it when | Working example |
+| --- | --- | --- |
+| [Video Production Studio](video-production-studio/) | Generate original motion, cut footage, mix dialogue and verify exports | [First Light](video-production-studio/examples/case.json) |
+
+The video pack also includes [Design System Engineer](design-system-engineer/) and [Accessibility Engineer](accessibility-engineer/) for consistent colors and accessible video player controls. Run `python3 hub.py demo video-production-studio` to preview the timeline. See [setup](video-production-studio/README.md) before rendering.
+
+```sh
+python3 hub.py run video-production-studio render video-production-studio/examples/case.json --out ../first-light
+```
 
 ### Web and design
 
@@ -171,7 +186,7 @@ python3 hub.py test job-queue-engineer
 python3 verify.py --report results.json
 ```
 
-The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium and Godot 4. Read [setup and evaluation tasks](EVALUATION.md) first. The 24 non-browser JSON case tools use the Python standard library. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
+The full [verification runner](verify.py) needs a POSIX shell, Python, Pillow, Playwright, Chromium, Godot 4, NumPy, FFmpeg and ffprobe. Read [setup and evaluation tasks](EVALUATION.md) first. The 24 non-browser JSON case tools use the Python standard library. The browser action demo requires Playwright and Chromium. Some samples intentionally contain regressions. A successful process means the analysis ran. Inspect the reported findings.
 
 <details>
 <summary><strong>Adding a skill or upgrading the original Android installation</strong></summary>

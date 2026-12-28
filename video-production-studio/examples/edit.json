@@ -1,0 +1,56 @@
+{
+  "fps": 30,
+  "size": "vertical",
+  "shots": [
+    {
+      "id": "wide",
+      "file": "footage/studio.mp4",
+      "in": 1.25,
+      "frames": 90,
+      "fit": "cover",
+      "focus": [
+        0.65,
+        0.5
+      ],
+      "gain": 0.2
+    },
+    {
+      "id": "hands",
+      "file": "footage/detail.mp4",
+      "frames": 105,
+      "speed": 0.8,
+      "gain": 0,
+      "transition": {
+        "type": "fade",
+        "frames": 15
+      }
+    },
+    {
+      "id": "card",
+      "file": "art/end.png",
+      "fit": "contain",
+      "frames": 60
+    }
+  ],
+  "voice": {
+    "file": "dialogue.wav",
+    "start": 6,
+    "gain": 1
+  },
+  "bed": {
+    "file": "ambience.wav",
+    "gain": 0.25
+  },
+  "captions": [
+    {
+      "start": 8,
+      "end": 75,
+      "text": "The first turn of the wheel."
+    },
+    {
+      "start": 85,
+      "end": 161,
+      "text": "A shape emerges."
+    }
+  ]
+}

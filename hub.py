@@ -167,6 +167,7 @@ def main():
         cmd = ["-m", "unittest", "discover", "-s", "tests", "-v"]
     else:
         commands = {
+            "video-production-studio": ["scripts/tool.py", "plan", "examples/case.json"],
             "android-root-guide":["scripts/preflight.py", "--compare", "examples/adb.json", "examples/fastboot.json"],
             "android-3d-game-developer":["scripts/frame_budget.py","examples/frames.csv"],
             "rooted-android-driver-engineer":["scripts/profile.py", "examples/gaming.json", "--summarize", "examples/samples.csv"],

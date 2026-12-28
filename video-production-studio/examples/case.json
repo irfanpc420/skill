@@ -1,0 +1,36 @@
+{
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "shots": [
+    {
+      "id": "rise",
+      "scene": "orbit",
+      "frames": 96,
+      "title": "FIRST LIGHT",
+      "kicker": "A SOLAR STUDY"
+    },
+    {
+      "id": "ridge",
+      "scene": "summit",
+      "frames": 96,
+      "transition": {
+        "type": "fade",
+        "frames": 18
+      }
+    },
+    {
+      "id": "water",
+      "scene": "lagoon",
+      "frames": 114,
+      "transition": {
+        "type": "fade",
+        "frames": 18
+      },
+      "title": "AFTERGLOW",
+      "kicker": "03    /    THE STILL WATER"
+    }
+  ]
+}

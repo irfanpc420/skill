@@ -43,5 +43,10 @@
     "observability-engineer",
     "reliability-engineer",
     "canary-release-engineer"
+  ],
+  "video": [
+    "video-production-studio",
+    "design-system-engineer",
+    "accessibility-engineer"
   ]
 }

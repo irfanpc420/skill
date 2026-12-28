@@ -5,10 +5,12 @@
 Use a POSIX development host with Python 3.10+, sh, awk and Godot 4 (tested with 4.7.2). Run from the repository root. Use a Python virtual environment. Install browser support once.
 
 ```sh
-python3 -m pip install "playwright>=1.44" pillow
+python3 -m pip install "playwright>=1.44" pillow numpy
 python3 -m playwright install chromium
 python3 -B verify.py --report results.json
 ```
+
+For the [video suite](video-production-studio/README.md) install FFmpeg with libx264, AAC and libass plus ffprobe and an available bold font. The suite renders temporary clips, exercises the audio mix, imports timed captions and verifies decoded frames. LTX-Video inference requires a separate compatible GPU and model. The suite checks request preparation only.
 
 Use a fresh report path. If using system executables, set `SKILL_CHROMIUM` and `GODOT_BIN` to their paths. The runner starts disposable local test services and invokes each discovered suite independently, exercises each demo and checks that repeated installations preserve the existing copy. It copies the game to temporary storage, checks its success marker, verifies a generated module ZIP and reads three browser metric fragments through the release analyzer. No connected phone, root access, cloud token or live website is required. A failed dependency or skipped suite prevents an all-green result.
 

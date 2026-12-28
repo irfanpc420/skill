@@ -1,0 +1,35 @@
+{
+  "size": "vertical",
+  "fps": 24,
+  "continuity": "One handmade cobalt-blue ceramic cup with a loop handle on its right. Pale travertine surface, warm morning side light from camera left, soft shadows, ivory backdrop. Natural texture. No lettering.",
+  "shots": [
+    {
+      "id": "detail",
+      "file": "takes/detail.mp4",
+      "frames": 72,
+      "prompt": "Macro close-up of the glazed rim. A small bead of water creeps down the blue ceramic and comes to rest. Fixed focus, one continuous shot, locked camera."
+    },
+    {
+      "id": "reveal",
+      "file": "takes/reveal.mp4",
+      "frames": 96,
+      "prompt": "Start on the same rim and slowly dolly back to a medium product view. The cup stays motionless and centered. Hold the final composition.",
+      "transition": {
+        "type": "fade",
+        "frames": 12
+      }
+    }
+  ],
+  "captions": [
+    {
+      "start": 12,
+      "end": 60,
+      "text": "Hand-thrown stoneware"
+    },
+    {
+      "start": 94,
+      "end": 149,
+      "text": "The Cobalt Collection"
+    }
+  ]
+}

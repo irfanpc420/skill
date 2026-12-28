@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Production Studio"
+  short_description: "Direct, generate, edit and verify original videos"
+  default_prompt: "Use $video-production-studio to turn my brief and available assets into a finished edit. Plan the shots, render it, inspect timing and audio, and deliver the video with editable project files."
