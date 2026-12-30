@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 53 developer skills for Codex and Hermes Agent"></p>
+<p align="center"><img src="assets/hub.svg" width="100%" alt="Skill Hub · 80 developer skills for Codex and Hermes Agent"></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -11,21 +11,13 @@
 
 # Skill Hub
 
-**53 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
+**80 standalone skills** for Codex and Hermes Agent. Each folder includes an English workflow, runnable source, example inputs, tests and Codex interface metadata. Install one skill or choose a set for your project.
 
-> **Version 10** · [Small-model comparison](evaluation/README.md) · [OpenAPI reference checks](api-contract-engineer/README.md) · [Product analytics](#product-analytics) · [Build an offline dashboard](ANALYTICS.md) · [53 field exercises](EXERCISES.md) · [Run a drill](#practice-and-evaluation)
+> **Version 11** · 27 new skills · 15 packs · [Command binding](#bind-a-real-input) · [Small-model evidence](evaluation/README.md) · [80 exercises](EXERCISES.md)
 >
-> Practice answers now live outside the installed skills. Run `python3 hub.py run api-contract-engineer api-contract-engineer/examples/references.json` to reproduce the local reference comparison.
+> [Agent reliability](#agent-reliability) · [Data integrity](#data-integrity) · [Backend services](#backend-services) · [Web quality](#web-quality) · [Release assurance](#release-assurance)
 >
-> **Microsoft Office** · [Eight Office skills](#microsoft-office) · [From Excel to PowerPoint and Word](OFFICE.md)
-
-> **Added in v6** · [Agent recovery](agent-recovery-engineer/) · [Streaming tools](streaming-tool-engineer/) · [MCP](mcp-server-developer/) · [Retrieval](retrieval-evaluation-engineer/) · [Offline web](offline-web-engineer/) · [Android frames](android-frame-engineer/) · [glTF](gltf-performance-engineer/) · [Subtitles](subtitle-timing-engineer/)
-
-> **Immersive web** · [Threshold Studio](threshold-studio/) · [Five original walk-in websites](https://github.com/irfanpc420/threshold-studio) · [Interactive tour testing](threshold-studio/references/acceptance.md)
-
-> **Video** · [Video Production Studio](video-production-studio/) · [Direction and generation](video-production-studio/references/direction.md) · [Editing template](video-production-studio/examples/edit.json)
-
-> **Added in v5** · [Browser actions](browser-interaction-engineer/) · [Tool calls](agent-tool-engineer/) · [LLM cache](llm-cache-engineer/) · [Android startup](android-startup-engineer/) · [Canary releases](canary-release-engineer/)
+> [Microsoft Office](OFFICE.md) · [Product analytics](ANALYTICS.md) · [OpenAPI checks](api-contract-engineer/README.md) · [Threshold Studio](threshold-studio/) · [Video production](video-production-studio/)
 
 ## Quick start
 
@@ -50,11 +42,26 @@ Start a fresh session in your project and try a specific request.
 
 > $agent-tool-engineer Reproduce the lost tool result in this local transcript. Fix the adapter and test out-of-order replies with fake tools.
 
-## Inspect one saved file
+## Bind a real input
 
-For smaller models, the host can pass a selected file directly to the hub. The hub chooses among five local tools and prints the selected name on stderr. Stdout contains the tool's JSON. No model or network connection is required.
+Use `hub.py bind` when a host already knows the skill. It prints a JSON argument array, working directory and a specific result check. With no input it selects the bundled example. With inputs it resolves each path in the caller’s directory. It never launches the tool. Review the plan before passing its argv directly to a process API with the returned cwd and shell disabled.
 
 ```sh
+python3 hub.py bind effect-journal-auditor
+python3 hub.py bind agent-tool-engineer "agent-tool-engineer/examples/case.json"
+python3 hub.py bind android-root-guide android-root-guide/examples/adb.json android-root-guide/examples/fastboot.json
+python3 hub.py bind senior-web-developer --out ./new-browser-report
+```
+
+All 80 folders include a portable `agents/commands.json` with ordered inputs and the supported workflow. The web journey needs a fresh output path. Use trusted local fixtures, especially for browser and SQL tools. See each README for dependencies, companion files and optional modes. The metadata is a Skill Hub convention. Hosts that only read SKILL.md can still install each folder independently.
+
+## Inspect one saved file
+
+For smaller models, the host can pass a selected file directly to the hub. The hub chooses among 33 local tools and prints the selected name on stderr. Stdout contains the tool's JSON. No model or network connection is required.
+
+```sh
+python3 hub.py inspect telegram-delivery-engineer/examples/case.json
+python3 hub.py inspect markdown-fidelity-engineer/examples/case.json
 python3 hub.py inspect api-contract-engineer/examples/references.json
 python3 hub.py inspect llm-cache-engineer/examples/case.json
 python3 hub.py inspect agent-recovery-engineer/examples/case.json
@@ -62,7 +69,7 @@ python3 hub.py inspect streaming-tool-engineer/examples/stream.sse
 python3 hub.py inspect android-frame-engineer/examples/case.json
 ```
 
-For a raw Android log use `python3 hub.py inspect frames.txt --hz 120` with the captured rate. Inputs must be local files up to 32 MiB. JSON selection uses before/after, usage/responses, policies, sse or dump. Unknown or overlapping formats stop before dispatch. Use `hub.py run NAME` for explicit control. Inspect findings even after a successful exit.
+For a raw Android log use `python3 hub.py inspect frames.txt --hz 120` with the captured rate. Inputs must be local files up to 32 MiB. The 27 new JSON tools accept up to 8 MiB each. JSON selection uses distinct top-level keys in the [routing table](hub.py), including route_cases, journal_events and context_blocks. Unknown or overlapping formats stop before dispatch. Use `hub.py run NAME` for explicit control. Inspect findings even after a successful exit.
 
 ## Practice and evaluation
 
@@ -81,6 +88,11 @@ The command reads [the evaluator guide](EXERCISES.md) in the checkout. Only `--a
 
 | Explore by task | Pack name | Skills |
 | --- | --- | ---: |
+| [Agent reliability](#agent-reliability) | `agent-ops` | 7 |
+| [Data integrity](#data-integrity) | `data-quality` | 5 |
+| [Backend services](#backend-services) | `services` | 5 |
+| [Web quality](#web-quality) | `web-qa` | 5 |
+| [Release assurance](#release-assurance) | `rollouts` | 5 |
 | [Product analytics](#product-analytics) | `analytics` | 5 |
 | [Microsoft Office](#microsoft-office) | `office` | 8 |
 | [Agents and browsers](#agents-and-browsers) | `agents` | 8 |
@@ -123,6 +135,58 @@ python3 hub.py install android-compose-developer android-localization-engineer o
 ```
 
 ## Catalog
+
+### Agent reliability
+
+| Skill | Use it to | Example |
+| --- | --- | --- |
+| [Agent Routing Engineer](agent-routing-engineer/) | Compare tool exposure against explicit per-turn permissions | [JSON](agent-routing-engineer/examples/case.json) |
+| [Effect Journal Auditor](effect-journal-auditor/) | Reconstruct writes and detect stale observations after restart | [JSON](effect-journal-auditor/examples/case.json) |
+| [Telegram Delivery Engineer](telegram-delivery-engineer/) | Replay update claims, completion order and final delivery | [JSON](telegram-delivery-engineer/examples/case.json) |
+| [Markdown Fidelity Engineer](markdown-fidelity-engineer/) | Compare literal code and arithmetic across rendered messages | [JSON](markdown-fidelity-engineer/examples/case.json) |
+| [Context Budget Engineer](context-budget-engineer/) | Keep tool exchanges intact within a measured context window | [JSON](context-budget-engineer/examples/case.json) |
+| [Multi-Agent Scheduler](multi-agent-scheduler/) | Schedule independent work while serializing shared edits | [JSON](multi-agent-scheduler/examples/case.json) |
+| [Model Routing Analyst](model-routing-analyst/) | Compare matched model runs under hard cost and latency limits | [JSON](model-routing-analyst/examples/case.json) |
+
+### Data integrity
+
+| Skill | Use it to | Example |
+| --- | --- | --- |
+| [Schema Drift Engineer](schema-drift-engineer/) | Compare field types, missing values and new nulls in JSON exports | [JSON](schema-drift-engineer/examples/case.json) |
+| [SCD History Engineer](scd-history-engineer/) | Locate overlapping history intervals and ambiguous as-of joins | [JSON](scd-history-engineer/examples/case.json) |
+| [Data Lineage Engineer](data-lineage-engineer/) | Trace changed datasets to downstream reports and owners | [JSON](data-lineage-engineer/examples/case.json) |
+| [Inventory Ledger Auditor](inventory-ledger-auditor/) | Reconcile on-hand stock, reservations and shipments | [JSON](inventory-ledger-auditor/examples/case.json) |
+| [Forecast Backtest Analyst](forecast-backtest-analyst/) | Check forecast leakage and compare errors by horizon | [JSON](forecast-backtest-analyst/examples/case.json) |
+
+### Backend services
+
+| Skill | Use it to | Example |
+| --- | --- | --- |
+| [HTTP Retry Engineer](http-retry-engineer/) | Bound retries by replay safety, deadlines and Retry-After | [JSON](http-retry-engineer/examples/case.json) |
+| [Rate Limit Engineer](rate-limit-engineer/) | Replay shared and per-tenant token buckets with exact refill | [JSON](rate-limit-engineer/examples/case.json) |
+| [Webhook Delivery Auditor](webhook-delivery-auditor/) | Distinguish repeated events from conflicting versions and gaps | [JSON](webhook-delivery-auditor/examples/case.json) |
+| [Pagination Contract Engineer](pagination-contract-engineer/) | Find cursor loops, duplicate rows and missing snapshot items | [JSON](pagination-contract-engineer/examples/case.json) |
+| [Connection Pool Engineer](connection-pool-engineer/) | Replay FIFO connection demand under a database-wide cap | [JSON](connection-pool-engineer/examples/case.json) |
+
+### Web quality
+
+| Skill | Use it to | Example |
+| --- | --- | --- |
+| [Redirect Map Engineer](redirect-map-engineer/) | Trace redirects to final routes and identify broken chains | [JSON](redirect-map-engineer/examples/case.json) |
+| [Web Vitals Analyst](web-vitals-analyst/) | Measure p75 LCP, INP and CLS by page and device class | [JSON](web-vitals-analyst/examples/case.json) |
+| [Responsive Layout Engineer](responsive-layout-engineer/) | Locate horizontal clipping and overlapping controls by viewport | [JSON](responsive-layout-engineer/examples/case.json) |
+| [Keyboard Focus Engineer](keyboard-focus-engineer/) | Replay modal tab order, reverse navigation and focus restoration | [JSON](keyboard-focus-engineer/examples/case.json) |
+| [Localization Catalog Engineer](localization-catalog-engineer/) | Audit named placeholders and fallback keys across locales | [JSON](localization-catalog-engineer/examples/case.json) |
+
+### Release assurance
+
+| Skill | Use it to | Example |
+| --- | --- | --- |
+| [Flaky Test Analyst](flaky-test-analyst/) | Separate first-run failures, retry masking and outcome flips | [JSON](flaky-test-analyst/examples/case.json) |
+| [Artifact Reproducibility Engineer](artifact-reproducibility-engineer/) | Compare two build manifests and isolate packaging drift | [JSON](artifact-reproducibility-engineer/examples/case.json) |
+| [Migration Rollout Engineer](migration-rollout-engineer/) | Check mixed-version reads, writes and rollback compatibility | [JSON](migration-rollout-engineer/examples/case.json) |
+| [Feature Flag Engineer](feature-flag-engineer/) | Audit progressive rollout cohorts and emergency shutoff behavior | [JSON](feature-flag-engineer/examples/case.json) |
+| [Backup Restore Auditor](backup-restore-auditor/) | Measure restore time, data loss and missing recovery checks | [JSON](backup-restore-auditor/examples/case.json) |
 
 ### Product analytics
 
@@ -253,6 +317,11 @@ This pack also includes [Browser Interaction Engineer](browser-interaction-engin
 
 ## Combine skills
 
+**Agent release rehearsal.** Start from the same labeled request IDs. Inspect the tool menu with [Agent Routing](agent-routing-engineer/), check a completed call with [Agent Tool](agent-tool-engineer/), then trace a lost reply with [Effect Journal](effect-journal-auditor/). Use receiver-confirmed outcomes in the [model comparison](model-routing-analyst/). A valid transcript can still have an unconfirmed effect.
+
+**Service migration.** Review [mixed versions](migration-rollout-engineer/), simulate [pool demand](connection-pool-engineer/) at peak replica count, then check [flag exposure](feature-flag-engineer/) and [restore readiness](backup-restore-auditor/). Match each artifact to the release revision.
+
+
 | Goal | Suggested order | Acceptance check |
 | --- | --- | --- |
 | Recover a lost tool reply | Streaming tools → Agent tool → Agent recovery | Reassemble both calls, reconcile results by ID and count durable writes after restart |
@@ -281,7 +350,7 @@ The full [verification runner](verify.py) needs the [Office packages](requiremen
 <details>
 <summary><strong>Adding a skill or upgrading the original Android installation</strong></summary>
 
-Create one top-level folder using the same name as the YAML metadata. Include `SKILL.md`, `README.md`, `agents/openai.yaml`, self-contained examples and tests. Add a group in [packs.json](packs.json) or join an existing one. Add a catalog row and ensure `hub.py demo` works without external credentials. Keep the hub root free of `SKILL.md`.
+Create one top-level folder using the same name as the YAML metadata. Include `SKILL.md`, `README.md`, `agents/openai.yaml`, `agents/commands.json`, self-contained examples and tests. Add a group in [packs.json](packs.json) or join an existing one. Add a catalog row and ensure `hub.py demo` works without external credentials. Keep the hub root free of `SKILL.md`.
 
 If the original single-skill repository is still cloned inside your agent's skills directory, move that checkout outside the directory first. Preserve local edits, update your clone and install individual folders from the current hub.
 

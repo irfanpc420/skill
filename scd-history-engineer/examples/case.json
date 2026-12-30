@@ -1,0 +1,23 @@
+{
+  "versions": [
+    {
+      "id": "a",
+      "key": "p",
+      "start": 0,
+      "end": 10
+    },
+    {
+      "id": "b",
+      "key": "p",
+      "start": 8,
+      "end": null
+    }
+  ],
+  "facts": [
+    {
+      "id": "f",
+      "key": "p",
+      "at": 9
+    }
+  ]
+}

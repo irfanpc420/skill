@@ -1,0 +1,4 @@
+interface:
+  display_name: "Localization Catalog Engineer"
+  short_description: "Audit named placeholders and fallback keys across locales"
+  default_prompt: "Use $localization-catalog-engineer to audit named placeholders and fallback keys across locales."

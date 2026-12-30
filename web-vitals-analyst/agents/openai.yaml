@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Vitals Analyst"
+  short_description: "Measure p75 LCP, INP and CLS by page and device class"
+  default_prompt: "Use $web-vitals-analyst to measure p75 LCP, INP and CLS by page and device class."

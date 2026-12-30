@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migration Rollout Engineer"
+  short_description: "Check mixed-version reads, writes and rollback compatibility"
+  default_prompt: "Use $migration-rollout-engineer to check mixed-version reads, writes and rollback compatibility."

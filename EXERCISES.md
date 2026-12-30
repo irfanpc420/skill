@@ -26,6 +26,14 @@ Compare the three bundled retry policies when the receiver committed before the 
 
 [Decision tests](agent-recovery-engineer/tests/test_decision.py) · `python3 hub.py drill agent-recovery-engineer --check`
 
+## [Agent Routing Engineer](agent-routing-engineer/SKILL.md)
+
+Repair the silent offline case, then expose an extra browser tool on the denied request.
+
+**Expected evidence** · First the offline regression clears. The extra tool then forces a hold even though calc is present.
+
+[Decision tests](agent-routing-engineer/tests/test_decision.py) · `python3 hub.py drill agent-routing-engineer --check`
+
 ## [Agent Tool Engineer](agent-tool-engineer/SKILL.md)
 
 Close the lookup argument object to additional fields, then insert an extra key in just the second call. Keep both replies.
@@ -98,6 +106,22 @@ In the sample 201 response add an inline JSON object that requires id only befor
 
 [Decision tests](api-contract-engineer/tests/test_decision.py) · `python3 hub.py drill api-contract-engineer --check`
 
+## [Artifact Reproducibility Engineer](artifact-reproducibility-engineer/SKILL.md)
+
+Restore executable permissions, then align timestamps. Finally change the content label only.
+
+**Expected evidence** · The mode change is material. After restoring mode only time differs. Equal size does not hide the new content identifier.
+
+[Decision tests](artifact-reproducibility-engineer/tests/test_decision.py) · `python3 hub.py drill artifact-reproducibility-engineer --check`
+
+## [Backup Restore Auditor](backup-restore-auditor/SKILL.md)
+
+Add a successful balance check and finish verification at 1560. Then remove one second of log coverage.
+
+**Expected evidence** · A 360 second recovery and 100 second loss meet the limits. A discontinuous delta makes loss unknown.
+
+[Decision tests](backup-restore-auditor/tests/test_decision.py) · `python3 hub.py drill backup-restore-auditor --check`
+
 ## [Browser Interaction Engineer](browser-interaction-engineer/SKILL.md)
 
 Use the local draft editor. Fill a second field that silently resets Title just before Save. Enable guard_fills.
@@ -138,6 +162,22 @@ Reconcile day 7 and day 14. Add a second edit for one existing returning user on
 
 [Decision tests](cohort-retention-analyst/tests/test_decision.py) · `python3 hub.py drill cohort-retention-analyst --check`
 
+## [Connection Pool Engineer](connection-pool-engineer/SKILL.md)
+
+Double the per-process pool size and compare timeouts with fleet headroom.
+
+**Expected evidence** · The single slot times out one arrival. Two slots eliminate the timeout but exceed the available five connections by one.
+
+[Decision tests](connection-pool-engineer/tests/test_decision.py) · `python3 hub.py drill connection-pool-engineer --check`
+
+## [Context Budget Engineer](context-budget-engineer/SKILL.md)
+
+Lower the context limit to 1149 and then increase it by one. Explain the difference in the selected blocks.
+
+**Expected evidence** · At 1149 mandatory input is one token over budget. At 1150 rules, call and now fit together, and old stays out.
+
+[Decision tests](context-budget-engineer/tests/test_decision.py) · `python3 hub.py drill context-budget-engineer --check`
+
 ## [Conversion Funnel Engineer](conversion-funnel-engineer/SKILL.md)
 
 Identify the largest absolute stage loss. Shorten the window from 48 hours to one hour. Reconcile the new eligible population and completions.
@@ -145,6 +185,14 @@ Identify the largest absolute stage loss. Shorten the window from 48 hours to on
 **Expected evidence** · Baseline counts are 120, 96, 64 and 44. Activation loses 32. One hour makes the late visitor eligible. Seven of 121 qualify as finishers because publishes must occur before minute 60.
 
 [Decision tests](conversion-funnel-engineer/tests/test_decision.py) · `python3 hub.py drill conversion-funnel-engineer --check`
+
+## [Data Lineage Engineer](data-lineage-engineer/SKILL.md)
+
+Add a direct orders input to board, then create a cycle through daily.
+
+**Expected evidence** · The witness shortens to orders then board but daily still precedes board. A cycle blocks the build.
+
+[Decision tests](data-lineage-engineer/tests/test_decision.py) · `python3 hub.py drill data-lineage-engineer --check`
 
 ## [Data Pipeline Engineer](data-pipeline-engineer/SKILL.md)
 
@@ -169,6 +217,14 @@ Override paper with #101112 for a night theme. Find a formerly readable foregrou
 **Expected evidence** · Identify ink on surface as a regression, verify its unrounded threshold and return the updated theme tokens for both platforms.
 
 [Decision tests](design-system-engineer/tests/test_decision.py) · `python3 hub.py drill design-system-engineer --check`
+
+## [Effect Journal Auditor](effect-journal-auditor/SKILL.md)
+
+Complete the interrupted save using a receiver receipt. Resolve a fresh reference, then replay the dispatch once.
+
+**Expected evidence** · A receipt alone leaves a stale reference finding. A fresh observation clears it. A second dispatch reopens the hold.
+
+[Decision tests](effect-journal-auditor/tests/test_decision.py) · `python3 hub.py drill effect-journal-auditor --check`
 
 ## [Event Log Auditor](event-log-auditor/SKILL.md)
 
@@ -202,6 +258,30 @@ Match the two example ledgers within one cent, then set tolerance to zero and co
 
 [Decision tests](excel-reconciliation-engineer/tests/test_decision.py) · `python3 hub.py drill excel-reconciliation-engineer --check`
 
+## [Feature Flag Engineer](feature-flag-engineer/SKILL.md)
+
+Correct the exact boundary and turn off all observed decisions. Then inspect subject stability.
+
+**Expected evidence** · Both decisions should be off. A bucket change from 1000 to 999 is still recorded after fixing the enabled values.
+
+[Decision tests](feature-flag-engineer/tests/test_decision.py) · `python3 hub.py drill feature-flag-engineer --check`
+
+## [Flaky Test Analyst](flaky-test-analyst/SKILL.md)
+
+Change the retry to fail as well. Remove the first attempt from the original run.
+
+**Expected evidence** · The retry no longer masks a failure. An attempt numbered two alone is rejected.
+
+[Decision tests](flaky-test-analyst/tests/test_decision.py) · `python3 hub.py drill flaky-test-analyst --check`
+
+## [Forecast Backtest Analyst](forecast-backtest-analyst/SKILL.md)
+
+Identify the horizon that got worse and move its training cutoff beyond the forecast origin.
+
+**Expected evidence** · The second horizon adds two units of error and has undefined WAPE. The pooled improvement cannot justify a leaked cutoff.
+
+[Decision tests](forecast-backtest-analyst/tests/test_decision.py) · `python3 hub.py drill forecast-backtest-analyst --check`
+
 ## [Frontend Performance Engineer](frontend-performance-engineer/SKILL.md)
 
 Cap the example at three requests overall and zero images. Keep the unknown image body size.
@@ -218,6 +298,22 @@ Compare both example scenes. Identify the mesh that should get the first LOD exp
 
 [Decision tests](gltf-performance-engineer/tests/test_decision.py) · `python3 hub.py drill gltf-performance-engineer --check`
 
+## [HTTP Retry Engineer](http-retry-engineer/SKILL.md)
+
+Set the budget to 949 ms. Then restore it and make the operation an unsafe write with a timeout.
+
+**Expected evidence** · A 700 ms server wait leaves too little room at 949 ms. An unsafe write requires reconciliation even with time left.
+
+[Decision tests](http-retry-engineer/tests/test_decision.py) · `python3 hub.py drill http-retry-engineer --check`
+
+## [Inventory Ledger Auditor](inventory-ledger-auditor/SKILL.md)
+
+Attempt another four-unit shipment with a different ID. Replay the original shipment as well.
+
+**Expected evidence** · Two units remain reserved. The four-unit overdraw and repeated event are rejected without reducing the final count of five.
+
+[Decision tests](inventory-ledger-auditor/tests/test_decision.py) · `python3 hub.py drill inventory-ledger-auditor --check`
+
 ## [Job Queue Engineer](job-queue-engineer/SKILL.md)
 
 Keep only enqueue and first claim in the example, renew generation one at time four and inspect snapshots at five and nine.
@@ -225,6 +321,14 @@ Keep only enqueue and first claim in the example, renew generation one at time f
 **Expected evidence** · The timer moves to nine. At nine the job is ready and the old lease has no future timer.
 
 [Decision tests](job-queue-engineer/tests/test_decision.py) · `python3 hub.py drill job-queue-engineer --check`
+
+## [Keyboard Focus Engineer](keyboard-focus-engineer/SKILL.md)
+
+Repair the escape, then remove both backward navigation events.
+
+**Expected evidence** · The forward wrap should focus cancel. Removing reverse events leaves two untested transitions even when the remaining observations match.
+
+[Decision tests](keyboard-focus-engineer/tests/test_decision.py) · `python3 hub.py drill keyboard-focus-engineer --check`
 
 ## [LLM Cache Engineer](llm-cache-engineer/SKILL.md)
 
@@ -234,6 +338,22 @@ Estimate total prompt reuse in the bundled OpenRouter example while preserving m
 
 [Decision tests](llm-cache-engineer/tests/test_decision.py) · `python3 hub.py drill llm-cache-engineer --check`
 
+## [Localization Catalog Engineer](localization-catalog-engineer/SKILL.md)
+
+Repair the greeting and remove its parent's count. Check the regional report.
+
+**Expected evidence** · The regional count is inherited until the parent key is removed. Both locales then lack count even with a valid greeting.
+
+[Decision tests](localization-catalog-engineer/tests/test_decision.py) · `python3 hub.py drill localization-catalog-engineer --check`
+
+## [Markdown Fidelity Engineer](markdown-fidelity-engineer/SKILL.md)
+
+Repair the inline expression, test the emoji with a one-unit limit and then request a second copy of the expression.
+
+**Expected evidence** · The corrected expression must retain both stars. An emoji occupies two UTF-16 units. One expression cannot satisfy two ordered checks.
+
+[Decision tests](markdown-fidelity-engineer/tests/test_decision.py) · `python3 hub.py drill markdown-fidelity-engineer --check`
+
 ## [MCP Server Developer](mcp-server-developer/SKILL.md)
 
 Discover the text tool, call it with Café and then send 10001 characters over local stdio.
@@ -241,6 +361,30 @@ Discover the text tool, call it with Café and then send 10001 characters over l
 **Expected evidence** · The first result has four code points and five bytes in both representations. The second is a tool error without successful structured output.
 
 [Decision tests](mcp-server-developer/tests/test_decision.py) · `python3 hub.py drill mcp-server-developer --check`
+
+## [Migration Rollout Engineer](migration-rollout-engineer/SKILL.md)
+
+Remove old from live and retain it for rollback. Then remove a from new writes.
+
+**Expected evidence** · A dual writer supports the old rollback reader, but a new writer of b alone leaves a stale for rollback.
+
+[Decision tests](migration-rollout-engineer/tests/test_decision.py) · `python3 hub.py drill migration-rollout-engineer --check`
+
+## [Model Routing Analyst](model-routing-analyst/SKILL.md)
+
+Hide one trial price, restore it and remove the trial's read task. Compare the result with the full fixture.
+
+**Expected evidence** · The free trial wins one paired task initially. An unknown price or an omitted task eliminates the trial and the critical failure still excludes the baseline.
+
+[Decision tests](model-routing-analyst/tests/test_decision.py) · `python3 hub.py drill model-routing-analyst --check`
+
+## [Multi-Agent Scheduler](multi-agent-scheduler/SKILL.md)
+
+Compare two workers sharing a schema reservation with two workers editing independent generated outputs. Then introduce a cycle.
+
+**Expected evidence** · Sharing the schema takes 12 seconds. Independent outputs take 9 with this tie-breaker. A dependency cycle must be rejected.
+
+[Decision tests](multi-agent-scheduler/tests/test_decision.py) · `python3 hub.py drill multi-agent-scheduler --check`
 
 ## [Observability Engineer](observability-engineer/SKILL.md)
 
@@ -265,6 +409,14 @@ Use the first public snapshot hashes as the baseline. Rebuild unchanged and then
 **Expected evidence** · First delta is zero. Second delta identifies only the stylesheet and changes the worker version. Confirm a network-disabled reload.
 
 [Decision tests](offline-web-engineer/tests/test_decision.py) · `python3 hub.py drill offline-web-engineer --check`
+
+## [Pagination Contract Engineer](pagination-contract-engineer/SKILL.md)
+
+Remove the repeated boundary item and point the last cursor back to n.
+
+**Expected evidence** · The duplicate disappears, but the cursor cycle and nonterminal chain still prevent completion.
+
+[Decision tests](pagination-contract-engineer/tests/test_decision.py) · `python3 hub.py drill pagination-contract-engineer --check`
 
 ## [PostgreSQL Query Engineer](postgres-query-engineer/SKILL.md)
 
@@ -306,6 +458,14 @@ Forbid imports from ui to pricing.rules in the sample. Find the shortest violati
 
 [Decision tests](python-architecture-engineer/tests/test_decision.py) · `python3 hub.py drill python-architecture-engineer --check`
 
+## [Rate Limit Engineer](rate-limit-engineer/SKILL.md)
+
+Check whether a rejected A blocks B. Move the last arrival to 1000 ms.
+
+**Expected evidence** · A's first rejection leaves a token for B. At 500 ms the global bucket still needs 500 ms. At 1000 ms A is admitted.
+
+[Decision tests](rate-limit-engineer/tests/test_decision.py) · `python3 hub.py drill rate-limit-engineer --check`
+
 ## [Recurring Revenue Analyst](recurring-revenue-analyst/SKILL.md)
 
 Reconcile the closing balance. Change the first new account to a prior payer and describe which values should change.
@@ -313,6 +473,14 @@ Reconcile the closing balance. Change the first new account to a prior payer and
 **Expected evidence** · Closing MRR is 6060.00, up 660.00. Opening customers close at 5160.00. Reclassification moves 700.00 from new to reactivation without affecting opening-customer retention.
 
 [Decision tests](recurring-revenue-analyst/tests/test_decision.py) · `python3 hub.py drill recurring-revenue-analyst --check`
+
+## [Redirect Map Engineer](redirect-map-engineer/SKILL.md)
+
+Flatten the old path and introduce a reverse edge on the intermediate path after removing its terminal destination.
+
+**Expected evidence** · A direct old path is within budget. The reverse edge creates a cycle and the missing entry remains a separate failure.
+
+[Decision tests](redirect-map-engineer/tests/test_decision.py) · `python3 hub.py drill redirect-map-engineer --check`
 
 ## [Release Engineer](release-engineer/SKILL.md)
 
@@ -330,6 +498,14 @@ Calculate how many future good events the sample needs to return to its cumulati
 
 [Decision tests](reliability-engineer/tests/test_decision.py) · `python3 hub.py drill reliability-engineer --check`
 
+## [Responsive Layout Engineer](responsive-layout-engineer/SKILL.md)
+
+Move help to x=132 and shrink it to 28 pixels. Restore a 48 pixel width.
+
+**Expected evidence** · The initial overlap is 480 square pixels and help exceeds the viewport. At x=132 a width of 28 is undersized. At width 48 the controls touch safely.
+
+[Decision tests](responsive-layout-engineer/tests/test_decision.py) · `python3 hub.py drill responsive-layout-engineer --check`
+
 ## [Retrieval Evaluation Engineer](retrieval-evaluation-engineer/SKILL.md)
 
 Explain the sample cancellation regression. Mark the displaced result's replacement explicitly irrelevant and rerun.
@@ -345,6 +521,22 @@ Summarize the existing gaming CSV with details and separate missing CPU readings
 **Expected evidence** · Show missing CPU sample 2 and battery temperature outside range at sample 3. Keep native units and avoid changing any device settings.
 
 [Decision tests](rooted-android-driver-engineer/tests/test_decision.py) · `python3 hub.py drill rooted-android-driver-engineer --check`
+
+## [SCD History Engineer](scd-history-engineer/SKILL.md)
+
+Resolve the overlapping boundary and move the fact to the exact boundary.
+
+**Expected evidence** · At time 9 both versions originally match. Moving b to 10 makes a fact at 10 match only b.
+
+[Decision tests](scd-history-engineer/tests/test_decision.py) · `python3 hub.py drill scd-history-engineer --check`
+
+## [Schema Drift Engineer](schema-drift-engineer/SKILL.md)
+
+Restore string IDs and prices. Keep the extra currency field.
+
+**Expected evidence** · The original mix introduces integer IDs, missing prices and nulls. Currency remains an addition after the risk flags clear.
+
+[Decision tests](schema-drift-engineer/tests/test_decision.py) · `python3 hub.py drill schema-drift-engineer --check`
 
 ## [Senior Web Developer](senior-web-developer/SKILL.md)
 
@@ -378,6 +570,14 @@ Align the sample at 20 characters per second. Find any cue that needs more room 
 
 [Decision tests](subtitle-timing-engineer/tests/test_decision.py) · `python3 hub.py drill subtitle-timing-engineer --check`
 
+## [Telegram Delivery Engineer](telegram-delivery-engineer/SKILL.md)
+
+Move the offset advance after both decisions. Remove the stale start and compare an unresolved send with one explicitly rejected before retry.
+
+**Expected evidence** · The offset stays at 41 until the first turn finishes. A repeat before a rejection is ambiguous. A rejected send may be retried and confirmed once.
+
+[Decision tests](telegram-delivery-engineer/tests/test_decision.py) · `python3 hub.py drill telegram-delivery-engineer --check`
+
 ## [Test Automation Engineer](test-automation-engineer/SKILL.md)
 
 Run the constrained sample at strength three. Verify coverage with an independent enumeration and keep the pinned row first.
@@ -409,6 +609,22 @@ Compare two sanitized local HARs with equal image counts but one missing image t
 **Expected evidence** · Show the count of timed and unknown image entries beside p95. Keep absent timings separate from zero and exclude URLs and headers from the report.
 
 [Decision tests](web-android-reverse-engineering/tests/test_decision.py) · `python3 hub.py drill web-android-reverse-engineering --check`
+
+## [Web Vitals Analyst](web-vitals-analyst/SKILL.md)
+
+Check p75 before and after replacing 2500 with 4001. Do not fill absent interaction records.
+
+**Expected evidence** · Initially LCP is good at 2500. The revised p75 is poor at 4001. INP remains insufficient.
+
+[Decision tests](web-vitals-analyst/tests/test_decision.py) · `python3 hub.py drill web-vitals-analyst --check`
+
+## [Webhook Delivery Auditor](webhook-delivery-auditor/SKILL.md)
+
+Fill versions 5 and 6, then change the payload of the repeated b event.
+
+**Expected evidence** · The contiguous watermark moves from 4 to 7. The changed payload forces a conflict instead of another duplicate.
+
+[Decision tests](webhook-delivery-auditor/tests/test_decision.py) · `python3 hub.py drill webhook-delivery-auditor --check`
 
 ## [Word Report Studio](word-report-studio/SKILL.md)
 

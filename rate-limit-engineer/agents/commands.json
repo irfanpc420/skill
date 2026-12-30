@@ -1,0 +1,14 @@
+{
+  "skill": "rate-limit-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify that rejecting one tenant preserves the shared quota available to others."
+}

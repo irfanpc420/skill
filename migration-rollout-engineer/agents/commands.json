@@ -1,0 +1,14 @@
+{
+  "skill": "migration-rollout-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check active and rollback reads against both backfill and current writer coverage."
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "connection-pool-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify fleet headroom during rollout and review timeout counts alongside admitted p95."
+}

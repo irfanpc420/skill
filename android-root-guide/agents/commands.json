@@ -1,0 +1,18 @@
+{
+  "skill": "android-root-guide",
+  "script": "scripts/preflight.py",
+  "inputs": [
+    "adb",
+    "fastboot"
+  ],
+  "examples": [
+    "examples/adb.json",
+    "examples/fastboot.json"
+  ],
+  "arguments": [
+    "--compare",
+    "{adb}",
+    "{fastboot}"
+  ],
+  "check": "Compare the saved product and boot state across both reports. Stop on a mismatch or unknown state."
+}

@@ -24,3 +24,5 @@ A successful exit indicates a completed analysis. Inspect the JSON findings befo
 Copy this complete folder to `~/.agents/skills/agent-tool-engineer` or the active Hermes profile's skills directory and start a fresh session.
 
 [Agent workflow](SKILL.md) · [Input](examples/case.json) · [Source](scripts/tool.py) · [Tests](tests/test_tool.py) · [License](LICENSE)
+
+The local schema subset includes nested fields, enum, const, numeric bounds, string lengths and list sizes. Resolve references and composition first. Use a complete validator for formats, patterns, custom keywords or provider-specific rules.

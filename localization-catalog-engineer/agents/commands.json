@@ -1,0 +1,14 @@
+{
+  "skill": "localization-catalog-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Resolve placeholder changes and blanks, then review inherited translations with native speakers."
+}

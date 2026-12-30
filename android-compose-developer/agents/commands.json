@@ -1,0 +1,14 @@
+{
+  "skill": "android-compose-developer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Trace every transition and identify uncovered states or invalid events."
+}

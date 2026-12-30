@@ -1,0 +1,14 @@
+{
+  "skill": "accessibility-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Resolve missing, duplicated and self-referential accessible IDs and verify actual keyboard access separately."
+}

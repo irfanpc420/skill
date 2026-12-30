@@ -1,0 +1,19 @@
+{
+  "replay_safe": true,
+  "budget_ms": 3000,
+  "base_ms": 100,
+  "cap_ms": 500,
+  "min_attempt_ms": 200,
+  "max_attempts": 3,
+  "retry_attempts": [
+    {
+      "status": 429,
+      "duration_ms": 50,
+      "retry_after_ms": 700
+    },
+    {
+      "status": 200,
+      "duration_ms": 100
+    }
+  ]
+}

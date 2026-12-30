@@ -1,0 +1,2 @@
+2026/01/01 12:00:00 app: chat 7: turn usage tokens=10200 prompt=10000 cached=800 provider=example model=alpha cache_reported=1 cache_covered=1000
+2026/01/01 12:01:00 app: chat 7: turn usage tokens=1200 prompt=1000 cached=0 provider=example model=alpha cache_reported=1 cache_prompt=0

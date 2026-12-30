@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forecast Backtest Analyst"
+  short_description: "Check forecast leakage and compare errors by horizon"
+  default_prompt: "Use $forecast-backtest-analyst to check forecast leakage and compare errors by horizon."

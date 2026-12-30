@@ -74,5 +74,42 @@
     "cohort-retention-analyst",
     "ab-test-analyst",
     "recurring-revenue-analyst"
+  ],
+  "agent-ops": [
+    "agent-routing-engineer",
+    "effect-journal-auditor",
+    "telegram-delivery-engineer",
+    "markdown-fidelity-engineer",
+    "context-budget-engineer",
+    "multi-agent-scheduler",
+    "model-routing-analyst"
+  ],
+  "data-quality": [
+    "schema-drift-engineer",
+    "scd-history-engineer",
+    "data-lineage-engineer",
+    "inventory-ledger-auditor",
+    "forecast-backtest-analyst"
+  ],
+  "services": [
+    "http-retry-engineer",
+    "rate-limit-engineer",
+    "webhook-delivery-auditor",
+    "pagination-contract-engineer",
+    "connection-pool-engineer"
+  ],
+  "web-qa": [
+    "redirect-map-engineer",
+    "web-vitals-analyst",
+    "responsive-layout-engineer",
+    "keyboard-focus-engineer",
+    "localization-catalog-engineer"
+  ],
+  "rollouts": [
+    "flaky-test-analyst",
+    "artifact-reproducibility-engineer",
+    "migration-rollout-engineer",
+    "feature-flag-engineer",
+    "backup-restore-auditor"
   ]
 }

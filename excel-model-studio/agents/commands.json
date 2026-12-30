@@ -1,0 +1,14 @@
+{
+  "skill": "excel-model-studio",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Recompute scenario totals from source inputs and check workbook formulas in a spreadsheet engine."
+}

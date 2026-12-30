@@ -10,6 +10,8 @@ from playwright.sync_api import Error, expect, sync_playwright
 def validate(case):
     if type(case.get("guard_fills", False)) is not bool:
         raise ValueError("guard_fills must be a boolean")
+    if type(case.get("verify_after_click", False)) is not bool:
+        raise ValueError("verify_after_click must be a boolean")
     steps = case["steps"]
     if not isinstance(steps, list) or not steps:
         raise ValueError("Expected actions")
@@ -59,7 +61,7 @@ def replay(browser, html, case, timeout=3000):
                     target.fill(step["value"])
                     phase = "readback"
                     expect(target).to_have_value(step["value"], timeout=timeout)
-                    if case.get("guard_fills"):
+                    if case.get("guard_fills") or case.get("verify_after_click"):
                         pending[step.get("frame"), step["name"]] = (target, step["value"])
                 else:
                     status = scope.get_by_role("status")
@@ -76,6 +78,11 @@ def replay(browser, html, case, timeout=3000):
                     phase = "confirm"
                     expect(status).to_have_text(step["status"], timeout=timeout)
                     expect(status).to_be_visible(timeout=timeout)
+                    if case.get("verify_after_click"):
+                        phase = "post_click"
+                        for field, expected in pending.values():
+                            if field.count() != 1 or not field.is_visible() or field.input_value() != expected:
+                                return dict(passed=False, step=index, phase=phase)
                     pending.clear()
             except (Error, AssertionError):
                 return dict(passed=False, step=index, phase=phase)

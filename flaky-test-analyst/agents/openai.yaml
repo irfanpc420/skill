@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flaky Test Analyst"
+  short_description: "Separate first-run failures, retry masking and outcome flips"
+  default_prompt: "Use $flaky-test-analyst to separate first-run failures, retry masking and outcome flips."

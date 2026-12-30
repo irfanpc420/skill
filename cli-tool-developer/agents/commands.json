@@ -1,0 +1,14 @@
+{
+  "skill": "cli-tool-developer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Confirm field selection and filters on empty, missing and matching values."
+}

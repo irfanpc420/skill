@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rate Limit Engineer"
+  short_description: "Replay shared and per-tenant token buckets with exact refill"
+  default_prompt: "Use $rate-limit-engineer to replay shared and per-tenant token buckets with exact refill."

@@ -1,0 +1,37 @@
+{
+  "min_samples": 3,
+  "vital_samples": [
+    {
+      "id": "0",
+      "page": "product",
+      "device": "mobile",
+      "lcp_ms": 900,
+      "inp_ms": 120,
+      "cls": 0.1
+    },
+    {
+      "id": "1",
+      "page": "product",
+      "device": "mobile",
+      "lcp_ms": 1100,
+      "inp_ms": 120,
+      "cls": 0.1
+    },
+    {
+      "id": "2",
+      "page": "product",
+      "device": "mobile",
+      "lcp_ms": 2500,
+      "inp_ms": null,
+      "cls": 0.1
+    },
+    {
+      "id": "3",
+      "page": "product",
+      "device": "mobile",
+      "lcp_ms": 6000,
+      "inp_ms": null,
+      "cls": 0.1
+    }
+  ]
+}

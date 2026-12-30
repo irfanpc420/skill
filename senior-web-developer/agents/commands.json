@@ -1,0 +1,18 @@
+{
+  "skill": "senior-web-developer",
+  "script": "scripts/journey.py",
+  "inputs": [
+    "scenario"
+  ],
+  "examples": [
+    "examples/form.json"
+  ],
+  "arguments": [
+    "--fixture",
+    "--spec",
+    "{scenario}",
+    "--out",
+    "{output}"
+  ],
+  "check": "Review saved screenshots and journey failures at every viewport before changing the baseline."
+}

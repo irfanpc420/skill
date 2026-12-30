@@ -1,0 +1,14 @@
+{
+  "skill": "powerpoint-layout-auditor",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Inspect bounds and overlaps, then review rendered slides for clipped text."
+}

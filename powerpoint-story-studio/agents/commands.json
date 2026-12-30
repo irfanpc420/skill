@@ -1,0 +1,14 @@
+{
+  "skill": "powerpoint-story-studio",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Match headline numbers to source data and verify the decision and next actions visually."
+}

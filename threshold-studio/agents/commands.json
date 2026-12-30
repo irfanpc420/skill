@@ -1,0 +1,14 @@
+{
+  "skill": "threshold-studio",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review scene stops and verify the mobile and reduced-motion paths on a rendered tour."
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "webhook-delivery-auditor",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Resolve competing versions and missing ranges before promoting a projection."
+}

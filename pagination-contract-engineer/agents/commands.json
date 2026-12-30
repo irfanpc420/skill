@@ -1,0 +1,14 @@
+{
+  "skill": "pagination-contract-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify the terminal cursor and exact ordered IDs against the frozen source snapshot."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Budget Engineer"
+  short_description: "Keep tool exchanges intact within a measured context window"
+  default_prompt: "Use $context-budget-engineer to fit a request into the context limit and explain which evidence was retained."

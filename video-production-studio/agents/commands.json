@@ -1,0 +1,15 @@
+{
+  "skill": "video-production-studio",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "plan"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "plan",
+    "{plan}"
+  ],
+  "check": "Check shot durations, source rights and caption timing before generating or rendering assets."
+}

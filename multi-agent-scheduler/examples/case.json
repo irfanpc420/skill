@@ -1,0 +1,39 @@
+{
+  "workers": 2,
+  "agent_jobs": [
+    {
+      "id": "api",
+      "seconds": 6,
+      "needs": [],
+      "locks": [
+        "schema"
+      ]
+    },
+    {
+      "id": "client",
+      "seconds": 4,
+      "needs": [],
+      "locks": [
+        "schema"
+      ]
+    },
+    {
+      "id": "copy",
+      "seconds": 3,
+      "needs": [],
+      "locks": [
+        "docs"
+      ]
+    },
+    {
+      "id": "test",
+      "seconds": 2,
+      "needs": [
+        "api",
+        "client",
+        "copy"
+      ],
+      "locks": []
+    }
+  ]
+}

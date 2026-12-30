@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Flag Engineer"
+  short_description: "Audit progressive rollout cohorts and emergency shutoff behavior"
+  default_prompt: "Use $feature-flag-engineer to audit progressive rollout cohorts and emergency shutoff behavior."

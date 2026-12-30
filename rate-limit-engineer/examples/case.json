@@ -1,0 +1,32 @@
+{
+  "global_bucket": {
+    "capacity": 3,
+    "per_second": 1
+  },
+  "tenant_bucket": {
+    "capacity": 2,
+    "per_second": 2
+  },
+  "arrivals": [
+    {
+      "tenant": "a",
+      "ms": 0,
+      "cost": 2
+    },
+    {
+      "tenant": "a",
+      "ms": 0,
+      "cost": 1
+    },
+    {
+      "tenant": "b",
+      "ms": 0,
+      "cost": 1
+    },
+    {
+      "tenant": "a",
+      "ms": 500,
+      "cost": 1
+    }
+  ]
+}

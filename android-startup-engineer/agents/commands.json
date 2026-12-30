@@ -1,0 +1,14 @@
+{
+  "skill": "android-startup-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare equivalent startup selections and outliers against the allowed increase."
+}

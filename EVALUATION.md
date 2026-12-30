@@ -19,6 +19,21 @@ For the [video suite](video-production-studio/README.md) install FFmpeg with lib
 
 Use a fresh report path. If using system executables, set `SKILL_CHROMIUM` and `GODOT_BIN` to their paths. The runner starts disposable local test services and invokes each discovered suite independently, exercises each demo and checks that repeated installations preserve the existing copy. It copies the game to temporary storage, checks its success marker, verifies a generated module ZIP and reads three browser metric fragments through the release analyzer. No connected phone, root access, cloud token or live website is required. A failed dependency or skipped suite prevents an all-green result.
 
+## Version 11 checks
+
+The runner validates each standalone command template against its packaged example. It executes the bound argument array directly in the skill directory, exercises a filename containing spaces and a shell metacharacter, rejects incomplete bindings, and compares 28 additional auto-routed exports to explicit runs. The earlier five routes retain their independent fixture checks.
+
+Run the new agent pack on a fresh installation and compare individual decisions. A tool that reports a hold can still exit successfully.
+
+```sh
+python3 hub.py drill --pack agent-ops --check
+python3 hub.py run llm-cache-engineer llm-cache-engineer/examples/turns.log --orion-log
+python3 hub.py test multi-agent-scheduler
+python3 hub.py test rate-limit-engineer
+```
+
+The scheduler rechecks 80 seeded dependency graphs for precedence, capacity and exclusive resource constraints. The rate limiter compares 500 seeded requests to a separate exact-fraction calculation. The [paired small-model results](evaluation/README.md) remain separate from these checks.
+
 ## Reproduce integration scenarios
 
 The suite launches every skill through its hub entry point and compares seven native file readers with their JSON cases using paths containing spaces. It checks a multi-skill install and a second batch containing an already installed target. Three browser runs exercise a form's accessible name and persisted value. Separate tools check the form references and the browser request counts.

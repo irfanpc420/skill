@@ -1,0 +1,14 @@
+{
+  "skill": "power-query-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Reconcile source rows, column types and duplicate keys across each input table."
+}

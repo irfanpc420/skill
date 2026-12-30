@@ -1,0 +1,39 @@
+{
+  "revisions": {
+    "old": {
+      "reads": [
+        "a"
+      ],
+      "writes": [
+        "a"
+      ]
+    },
+    "new": {
+      "reads": [
+        "b"
+      ],
+      "writes": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  "rollout_stages": [
+    {
+      "id": "switch",
+      "columns": [
+        "a",
+        "b"
+      ],
+      "backfilled": [
+        "a",
+        "b"
+      ],
+      "live": [
+        "old",
+        "new"
+      ],
+      "rollback": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "inventory-ledger-auditor",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Investigate the earliest invalid movement and reconcile closing stock against independent counts."
+}

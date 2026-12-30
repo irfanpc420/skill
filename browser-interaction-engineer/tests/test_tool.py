@@ -50,3 +50,12 @@ class WorkflowTests(unittest.TestCase):
         self.case["steps"][0]["action"] = "navigate"
         with self.assertRaises(ValueError):
             self.check(self.html)
+
+    def test_success_before_loss(self):
+        self.case["verify_after_click"] = True
+        html = self.html.replace(' + input.value }', ' + input.value; input.value = "" }')
+        self.assertEqual(self.check(html), {"passed":False,"step":2,"phase":"post_click"})
+
+    def test_reread_retained(self):
+        self.case["verify_after_click"] = True
+        self.assertTrue(self.check(self.html)["passed"])

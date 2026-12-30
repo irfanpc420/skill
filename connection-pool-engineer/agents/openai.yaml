@@ -1,0 +1,4 @@
+interface:
+  display_name: "Connection Pool Engineer"
+  short_description: "Replay FIFO connection demand under a database-wide cap"
+  default_prompt: "Use $connection-pool-engineer to replay FIFO connection demand under a database-wide cap."

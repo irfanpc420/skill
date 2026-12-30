@@ -1,0 +1,33 @@
+{
+  "limit_tokens": 1200,
+  "reserve_tokens": 300,
+  "overhead_tokens": 100,
+  "previous_ids": [
+    "rules",
+    "old",
+    "call"
+  ],
+  "context_blocks": [
+    {
+      "id": "rules",
+      "tokens": 200,
+      "pinned": true
+    },
+    {
+      "id": "old",
+      "tokens": 400
+    },
+    {
+      "id": "call",
+      "tokens": 350
+    },
+    {
+      "id": "now",
+      "tokens": 200,
+      "pinned": true,
+      "needs": [
+        "call"
+      ]
+    }
+  ]
+}

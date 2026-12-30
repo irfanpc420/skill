@@ -1,0 +1,14 @@
+{
+  "skill": "data-lineage-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Confirm the affected owners and rebuild stages against current dependency metadata."
+}

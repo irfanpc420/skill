@@ -1,0 +1,14 @@
+{
+  "skill": "context-budget-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check that pinned blocks and required dependencies fit after output and overhead reserves."
+}

@@ -1,0 +1,24 @@
+{
+  "opening_stock": {
+    "A": 8
+  },
+  "closing_stock": {
+    "A": 5
+  },
+  "movements": [
+    {
+      "id": "r",
+      "sku": "A",
+      "kind": "reserve",
+      "qty": 5,
+      "order": "q"
+    },
+    {
+      "id": "s",
+      "sku": "A",
+      "kind": "ship",
+      "qty": 3,
+      "order": "q"
+    }
+  ]
+}

@@ -65,11 +65,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path, help="Local Qwen2.5 Instruct GGUF")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--reliability", action="store_true", help="Use the seven v11 reliability guides")
     parser.add_argument("--first", action="store_true", help="Use the initial instruction snapshot")
     args = parser.parse_args()
     import llama_cpp
     import numpy as np
-    path = HERE / "cases.json"
+    snapshot = "reliability-drafts.json" if args.reliability else "first-guides.json"
+    path = HERE / ("reliability-cases.json" if args.reliability else "cases.json")
     tasks = json.loads(path.read_text(encoding="utf-8"))
     llm = llama_cpp.Llama(model_path=str(args.model), n_ctx=2048, n_batch=512, n_threads=2,
                           n_threads_batch=2, seed=42, verbose=False, n_gpu_layers=0)
@@ -99,7 +101,7 @@ def main():
             raise ValueError("Invalid scores")
         return "ABC"[int(np.argmax(scores))], int(llm.n_tokens)
 
-    guides = (json.loads((HERE / "first-guides.json").read_text(encoding="utf-8")) if args.first else
+    guides = (json.loads((HERE / snapshot).read_text(encoding="utf-8")) if args.first else
               {name: (ROOT / name / "SKILL.md").read_text(encoding="utf-8") for name in tasks})
     rows = evaluate(predict, tasks, guides)
     report = dict(runtime=llama_cpp.__version__, model_sha256=digest(args.model),

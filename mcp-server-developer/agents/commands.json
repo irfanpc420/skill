@@ -1,0 +1,14 @@
+{
+  "skill": "mcp-server-developer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify initialization, method errors, response IDs and advertised capabilities on the local transport."
+}

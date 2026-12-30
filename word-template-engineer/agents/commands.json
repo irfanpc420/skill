@@ -1,0 +1,14 @@
+{
+  "skill": "word-template-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check unresolved placeholders and preserve formatting across split runs and tables."
+}

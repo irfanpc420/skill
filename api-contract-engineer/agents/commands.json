@@ -1,0 +1,14 @@
+{
+  "skill": "api-contract-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Inspect request restrictions, required parameters and removed responses. Resolve unsupported references manually."
+}

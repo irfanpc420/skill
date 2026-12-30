@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backup Restore Auditor"
+  short_description: "Measure restore time, data loss and missing recovery checks"
+  default_prompt: "Use $backup-restore-auditor to measure restore time, data loss and missing recovery checks."

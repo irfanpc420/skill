@@ -1,0 +1,14 @@
+{
+  "skill": "model-routing-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Exclude unknown prices, critical failures and partial task coverage before comparing latency."
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "streaming-tool-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Require a complete stream and check each reconstructed call before any adapter dispatch."
+}

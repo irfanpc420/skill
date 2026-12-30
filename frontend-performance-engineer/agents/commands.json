@@ -1,0 +1,14 @@
+{
+  "skill": "frontend-performance-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Separate unknown body sizes from zero bytes and review each exceeded asset budget."
+}

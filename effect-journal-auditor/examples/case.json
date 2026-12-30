@@ -1,0 +1,25 @@
+{
+  "journal_events": [
+    {
+      "kind": "observe",
+      "ref": "r1"
+    },
+    {
+      "kind": "intent",
+      "op": "save",
+      "payload": "p1"
+    },
+    {
+      "kind": "dispatch",
+      "op": "save",
+      "payload": "p1"
+    },
+    {
+      "kind": "restart"
+    },
+    {
+      "kind": "reuse",
+      "ref": "r1"
+    }
+  ]
+}

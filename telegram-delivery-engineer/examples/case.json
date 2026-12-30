@@ -1,0 +1,33 @@
+{
+  "telegram_batch": [
+    41,
+    44
+  ],
+  "delivery_events": [
+    {
+      "kind": "start",
+      "id": 41
+    },
+    {
+      "kind": "start",
+      "id": 44
+    },
+    {
+      "kind": "decide",
+      "id": 44
+    },
+    {
+      "kind": "offset",
+      "next": 45
+    },
+    {
+      "kind": "start",
+      "id": 44
+    },
+    {
+      "kind": "send",
+      "id": 41,
+      "part": "a"
+    }
+  ]
+}

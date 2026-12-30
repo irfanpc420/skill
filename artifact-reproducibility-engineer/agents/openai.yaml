@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artifact Reproducibility Engineer"
+  short_description: "Compare two build manifests and isolate packaging drift"
+  default_prompt: "Use $artifact-reproducibility-engineer to compare two build manifests and isolate packaging drift."

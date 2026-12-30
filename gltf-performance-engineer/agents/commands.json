@@ -1,0 +1,14 @@
+{
+  "skill": "gltf-performance-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare scene counts and estimated resource costs with mobile limits and profile on target hardware."
+}

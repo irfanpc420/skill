@@ -1,0 +1,14 @@
+{
+  "skill": "android-3d-game-developer",
+  "script": "scripts/frame_budget.py",
+  "inputs": [
+    "frames"
+  ],
+  "examples": [
+    "examples/frames.csv"
+  ],
+  "arguments": [
+    "{frames}"
+  ],
+  "check": "Compare the frame tail with the requested FPS budget and verify sustained load on a device."
+}

@@ -1,0 +1,18 @@
+{
+  "skill": "browser-interaction-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "steps",
+    "fixture"
+  ],
+  "examples": [
+    "examples/case.json",
+    "examples/form.html"
+  ],
+  "arguments": [
+    "{steps}",
+    "--html",
+    "{fixture}"
+  ],
+  "check": "Require exact target resolution, value readback and distinct visible confirmation on a trusted fixture."
+}

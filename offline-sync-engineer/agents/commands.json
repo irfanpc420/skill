@@ -1,0 +1,14 @@
+{
+  "skill": "offline-sync-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review unresolved three-way conflicts before writing a merged record."
+}

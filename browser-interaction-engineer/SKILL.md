@@ -21,3 +21,5 @@ Use trusted self-contained HTML only. The replay uses a fresh Chromium context a
 ## Catch form drift before a click
 
 Enable `"guard_fills": true` in the JSON case. Every fill since the last confirmed click is read back again by frame and exact textbox name. A missing field, hidden field or changed value can stop the action at `pre_click`. Reproduce the rerender and inspect controlled state. A final read cannot guarantee atomic submission, so still verify the saved payload.
+
+For forms that must retain their fields set `verify_after_click` to true. Verify the saved record separately when a form intentionally clears.

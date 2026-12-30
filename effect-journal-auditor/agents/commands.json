@@ -1,0 +1,14 @@
+{
+  "skill": "effect-journal-auditor",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Reconcile unresolved effects with the receiver and refresh stale observations before resuming."
+}

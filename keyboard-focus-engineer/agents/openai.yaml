@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keyboard Focus Engineer"
+  short_description: "Replay modal tab order, reverse navigation and focus restoration"
+  default_prompt: "Use $keyboard-focus-engineer to replay modal tab order, reverse navigation and focus restoration."

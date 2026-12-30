@@ -1,0 +1,14 @@
+{
+  "skill": "excel-reconciliation-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Account for unmatched rows and duplicates on both sides before accepting totals."
+}

@@ -453,6 +453,63 @@ def probe_integrity():
     return f"{len(rows)} recorded pairs checked for provenance and scoring, no model inference"
 
 
+def command_checks(folder):
+    from hub import bind, entrypoint, EXPORT_KEYS, inspection
+    checks = set()
+    for skill in SKILLS:
+        meta = json.loads((skill/"agents/commands.json").read_text(encoding="utf-8"))
+        outputs = folder/"journey binding" if skill == WEB else None
+        plan = bind(skill, output=outputs)
+        require(meta["skill"] == skill.name and skill/meta["script"] == entrypoint(skill), skill.name)
+        require(plan["check"] and plan["check"] not in checks, "Missing distinct check " + skill.name)
+        checks.add(plan["check"])
+        require(len(meta["inputs"]) == len(set(meta["inputs"])) == len(meta["examples"]), skill.name)
+        for slot, path in zip(meta["inputs"],meta["examples"]):
+            require(meta["arguments"].count("{"+slot+"}") == 1 and str(skill/path) in plan["argv"],
+                    "Unbound input "+slot+" in "+skill.name)
+        run(Path(plan["cwd"]), plan["argv"])
+    # The file name must stay one literal argument on every platform.
+    file = folder / "-two words & echo.json"
+    file.write_text('{"usage":{"prompt_tokens":200}}',encoding="utf-8")
+    cli = PY + [str(ROOT/"hub.py"),"bind","llm-cache-engineer"]
+    bound = json.loads(run(folder, cli + ["--",file.name]))
+    require(not bound["example"] and bound["argv"][-1] == str(file.resolve()),"Unbound local path")
+    for invalid in (["missing"],[file.name,file.name],[file.name,"--out","unused"]):
+        proc = subprocess.run(cli+invalid,cwd=folder,capture_output=True,timeout=20)
+        require(proc.returncode==2 and not proc.stdout,"Bad binding accepted")
+    for name in [*EXPORT_KEYS,"agent-tool-engineer"]:
+        source = ROOT/name/"examples/case.json"
+        require(inspection(source)[0]==name, "Bad route for "+name)
+        direct = json.loads(run(ROOT,PY+["hub.py","run",name,str(source)]))
+        routed = subprocess.run(PY+[str(ROOT/"hub.py"),"inspect",str(source)],cwd=folder,
+                                text=True,capture_output=True,timeout=20)
+        require(routed.returncode==0 and routed.stderr.strip()=="Using "+name and
+                json.loads(routed.stdout)==direct, "Inspection mismatch "+name)
+    return f"{len(checks)} example bindings ran, {len(EXPORT_KEYS)+1} additional saved-file routes matched"
+
+
+def reliability_probes():
+    import hashlib
+    from evaluation.probe import HERE, digest, summarize, trials
+    cases = HERE/"reliability-cases.json"
+    tasks = json.loads(cases.read_text(encoding="utf-8"))
+    initial = json.loads((HERE/"reliability-drafts.json").read_text(encoding="utf-8"))
+    controls = []
+    expected = [(k, i, answer) for k, i, _, _, answer in trials(tasks)]
+    for first, file in ((True,"reliability-first.json"),(False,"reliability-results.json")):
+        data = json.loads((HERE/file).read_text(encoding="utf-8"))
+        guides = {k:hashlib.sha256(initial[k].encode()).hexdigest() if first
+                  else digest(ROOT/k/"SKILL.md") for k in tasks}
+        require(data["guides"]==guides and data["cases_sha256"]==digest(cases),file)
+        rows = data["rows"]
+        require(all(row[key] in ("A","B","C") for row in rows for key in ("without","with")),file)
+        require([(r["skill"],r["item"],r["correct"]) for r in rows]==expected and
+                summarize(rows)==data["summary"],file)
+        controls.append((data["model_sha256"],[r["without"] for r in rows]))
+    require(controls[0]==controls[1], "Nonmatching reliability controls")
+    return f"{len(tasks)} skills, {len(expected)} paired orders, two recorded guide versions"
+
+
 def main():
     from analytics_checks import run as analytics_checks
     parser = argparse.ArgumentParser(description=__doc__)
@@ -469,6 +526,8 @@ def main():
                   "release_scenarios": lambda: release_scenarios(folder),
                   "diagnostics": lambda: diagnostics(folder),
                   "probe_integrity": probe_integrity,
+                  "command_checks": lambda: command_checks(folder),
+                  "reliability_probes": reliability_probes,
                   "inspection": lambda: inspection_checks(folder),
                   "office": lambda: office_checks(folder),
                   "analytics": lambda: analytics_checks(folder),

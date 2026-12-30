@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTTP Retry Engineer"
+  short_description: "Bound retries by replay safety, deadlines and Retry-After"
+  default_prompt: "Use $http-retry-engineer to bound retries by replay safety, deadlines and Retry-After."

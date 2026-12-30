@@ -133,8 +133,39 @@ def drill(source, answers=False, check=False):
     return row
 
 
+EXPORT_KEYS = {
+    "agent-routing-engineer": "route_cases",
+    "effect-journal-auditor": "journal_events",
+    "telegram-delivery-engineer": "telegram_batch",
+    "markdown-fidelity-engineer": "literal_checks",
+    "context-budget-engineer": "context_blocks",
+    "multi-agent-scheduler": "agent_jobs",
+    "model-routing-analyst": "model_runs",
+    "schema-drift-engineer": "prior_rows",
+    "scd-history-engineer": "versions",
+    "data-lineage-engineer": "datasets",
+    "inventory-ledger-auditor": "opening_stock",
+    "forecast-backtest-analyst": "forecast_rows",
+    "http-retry-engineer": "retry_attempts",
+    "rate-limit-engineer": "global_bucket",
+    "webhook-delivery-auditor": "webhook_events",
+    "pagination-contract-engineer": "cursor_pages",
+    "connection-pool-engineer": "checkout_trace",
+    "redirect-map-engineer": "redirects",
+    "web-vitals-analyst": "vital_samples",
+    "responsive-layout-engineer": "layout_samples",
+    "keyboard-focus-engineer": "focus_order",
+    "localization-catalog-engineer": "source_strings",
+    "flaky-test-analyst": "test_attempts",
+    "artifact-reproducibility-engineer": "build_a",
+    "migration-rollout-engineer": "rollout_stages",
+    "feature-flag-engineer": "flag_stages",
+    "backup-restore-auditor": "backup_chain"
+}
+
+
 def inspection(path, hz=None):
-    """Map a small offline export to one of five fixed, local, non-dispatching CLIs."""
+    """Map a small offline export to one of the fixed, local, non-dispatching CLIs."""
     if not path.is_file() or path.stat().st_size > 32 * 1024 * 1024:
         raise ValueError("Choose a regular input file up to 32 MiB")
     path = path.resolve()
@@ -160,7 +191,10 @@ def inspection(path, hz=None):
         if not isinstance(data, dict):
             raise ValueError("Expected a JSON object")
         matches = {
-            "api-contract-engineer": "before" in data and "after" in data,
+            "api-contract-engineer": all(isinstance(data.get(k), dict) and "openapi" in data[k]
+                                         for k in ("before", "after")),
+            "agent-tool-engineer": "tools" in data and "messages" in data,
+            **{name: key in data for name, key in EXPORT_KEYS.items()},
             "agent-recovery-engineer": "policies" in data,
             "llm-cache-engineer": "usage" in data or "responses" in data,
             "streaming-tool-engineer": "sse" in data,
@@ -179,6 +213,37 @@ def inspection(path, hz=None):
     return name, [str(path), *extra]
 
 
+def bind(skill, files=(), output=None):
+    """Return a process plan only. No input contents become command options."""
+    plan = json.loads((skill / "agents" / "commands.json").read_text(encoding="utf-8"))
+    slots = plan["inputs"]
+    if files and len(files) != len(slots):
+        raise ValueError("Supply these files in order: " + ", ".join(slots))
+    examples = [skill / path for path in plan["examples"]]
+    if len(examples) != len(slots):
+        raise ValueError("Incomplete example mapping")
+    values = {}
+    for key, path in zip(slots, files or examples):
+        path = path.expanduser().resolve(strict=True)
+        if not path.is_file():
+            raise ValueError("Expected a regular file for " + key)
+        values["{" + key + "}"] = str(path)
+    if "{output}" in plan["arguments"]:
+        if output is None or output.expanduser().exists() or output.expanduser().is_symlink():
+            raise ValueError("Supply --out with a new directory")
+        values["{output}"] = str(output.expanduser().resolve())
+    elif output is not None:
+        raise ValueError("This binding does not take --out")
+    script = entrypoint(skill)
+    if not script.is_file() or script.is_symlink() or not script.resolve().is_relative_to(skill.resolve()):
+        raise ValueError("Invalid entrypoint")
+    argv = [sys.executable, "-B", str(script.resolve())]
+    for arg in plan["arguments"]:
+        argv.append(values[arg] if arg.startswith("{") else arg)
+    return dict(skill=skill.name, cwd=str(skill.resolve()), argv=argv, example=not files,
+                inputs=slots, check=plan["check"])
+
+
 def main():
     names = catalog()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -186,6 +251,10 @@ def main():
     listing = commands.add_parser("list", help="Search names and descriptions")
     listing.add_argument("keywords", nargs="*")
     listing.add_argument("--json", action="store_true", help="Print a machine-readable catalog")
+    binding = commands.add_parser("bind", help="Resolve a local input to argv without executing it")
+    binding.add_argument("skill", choices=names)
+    binding.add_argument("files", nargs="*", type=Path)
+    binding.add_argument("--out", type=Path, help="New browser journey output directory")
     inspect = commands.add_parser("inspect", help="Choose a local analysis tool from a saved export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--hz", type=float, help="Actual display rate for Android frames")
@@ -211,6 +280,12 @@ def main():
         if action == "install":
             sub.add_argument("--dry-run", action="store_true", help="Check paths without copying")
     args = parser.parse_args()
+    if args.action == "bind":
+        try:
+            print(json.dumps(bind(ROOT / args.skill, args.files, args.out), indent=2))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.action == "inspect":
         try:
             name, inputs = inspection(args.file, args.hz)

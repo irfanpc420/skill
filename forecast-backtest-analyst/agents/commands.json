@@ -1,0 +1,14 @@
+{
+  "skill": "forecast-backtest-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review absolute error, bias and percentage coverage for each forecast horizon."
+}

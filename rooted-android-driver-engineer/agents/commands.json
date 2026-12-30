@@ -1,0 +1,18 @@
+{
+  "skill": "rooted-android-driver-engineer",
+  "script": "scripts/profile.py",
+  "inputs": [
+    "profile",
+    "samples"
+  ],
+  "examples": [
+    "examples/gaming.json",
+    "examples/samples.csv"
+  ],
+  "arguments": [
+    "{profile}",
+    "--summarize",
+    "{samples}"
+  ],
+  "check": "Review profile settings against measured samples without applying device changes."
+}

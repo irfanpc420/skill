@@ -1,0 +1,14 @@
+{
+  "skill": "multi-agent-scheduler",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Inspect shared resource intervals and the dependency lower bound before assigning work."
+}

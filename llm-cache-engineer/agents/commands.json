@@ -1,0 +1,14 @@
+{
+  "skill": "llm-cache-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Report measured reuse, coverage and route changes separately. Unknown tokens are not cache misses."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inventory Ledger Auditor"
+  short_description: "Reconcile on-hand stock, reservations and shipments"
+  default_prompt: "Use $inventory-ledger-auditor to reconcile on-hand stock, reservations and shipments."

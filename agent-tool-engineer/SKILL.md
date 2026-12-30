@@ -21,3 +21,5 @@ The two calls in the sample finish in reverse order and both match. Delete the f
 ## Trace a schema mismatch
 
 If a call matches its reply but reports `argument_schema`, compare the captured declaration with the adapter immediately before serialization. Check nested required keys, closed objects, list items and JSON types, including null unions. Integer requires integer syntax. Run a complete provider schema validator for references, formats, enums and constraints outside this subset. Preserve the original call ID and redact argument values.
+
+The local schema subset includes nested fields, enum, const, numeric bounds, string lengths and list sizes. Resolve references and composition first. Use a complete validator for formats, patterns, custom keywords or provider-specific rules.

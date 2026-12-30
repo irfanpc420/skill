@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-Agent Scheduler"
+  short_description: "Schedule independent work while serializing shared edits"
+  default_prompt: "Use $multi-agent-scheduler to plan a merge-safe schedule, show the longest dependency chain and test the worker limit."

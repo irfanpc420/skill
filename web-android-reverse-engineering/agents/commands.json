@@ -1,0 +1,19 @@
+{
+  "skill": "web-android-reverse-engineering",
+  "script": "scripts/analyze.py",
+  "inputs": [
+    "before",
+    "after"
+  ],
+  "examples": [
+    "examples/before.har",
+    "examples/after.har"
+  ],
+  "arguments": [
+    "har",
+    "{before}",
+    "--compare",
+    "{after}"
+  ],
+  "check": "Compare authorized capture summaries and confirm attribution against the owned application."
+}

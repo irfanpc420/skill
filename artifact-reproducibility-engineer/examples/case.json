@@ -1,0 +1,20 @@
+{
+  "build_a": [
+    {
+      "path": "bin/run",
+      "digest": "d1",
+      "bytes": 22,
+      "mode": "0755",
+      "mtime": 1
+    }
+  ],
+  "build_b": [
+    {
+      "path": "bin/run",
+      "digest": "d1",
+      "bytes": 22,
+      "mode": "0644",
+      "mtime": 2
+    }
+  ]
+}

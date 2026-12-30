@@ -1,0 +1,14 @@
+{
+  "skill": "test-automation-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Confirm coverage of all feasible pairs and preserve pinned cases and exclusions."
+}

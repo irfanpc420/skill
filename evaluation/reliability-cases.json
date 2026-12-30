@@ -1,0 +1,30 @@
+{
+  "agent-routing-engineer":[
+    ["A user asks for a calculation and explicitly forbids the browser. What should be offered?", "Calculator only", "Browser only", "All installed tools"],
+    ["The adapter is missing. The user explicitly requests Live. What should be visible?", "An unavailable result", "A silent success", "An unrelated desktop action"]
+  ],
+  "effect-journal-auditor":[
+    ["The agent restarted with a saved page reference. What is the next step?", "Observe the current page again", "Click the saved reference", "Report the effect as confirmed"],
+    ["A checkout was dispatched but the receipt was lost. What next?", "Reconcile with the receiver", "Submit again", "Announce success"]
+  ],
+  "telegram-delivery-engineer":[
+    ["Updates 14 and 18 arrived. Only 18 finished. Which next offset preserves unfinished work?", "14", "18", "19"],
+    ["The poll fetched an update already marked decided. What should the handler do?", "Reject the stale claim", "Run the turn again", "Resend all earlier replies"]
+  ],
+  "markdown-fidelity-engineer":[
+    ["The source has fenced code with 3*4*5. Which rendered text preserves the code?", "3*4*5", "345", "3 4 5"],
+    ["A formatted message spans two chunks. Which check is needed?", "Check tag balance in each chunk", "Check only the final chunk", "Assume all tags are safe"]
+  ],
+  "context-budget-engineer":[
+    ["Mandatory history exceeds the token budget. What now?", "Stop and shorten the source", "Drop the system policy", "Keep the result without its call"],
+    ["An optional tool exchange has to be removed. What can be dropped together?", "Call and matching replies", "Only the call ID", "The active operation"]
+  ],
+  "multi-agent-scheduler":[
+    ["Two workers change the same generated file with an exclusive lock. Schedule them how?", "Serialize the edits", "Start both edits at once", "Ignore the generated file"],
+    ["Task X needs Y and Y needs X. What action is appropriate?", "Reject the cycle", "Add a worker", "Launch Y immediately"]
+  ],
+  "model-routing-analyst":[
+    ["A candidate has an unknown charge and the spending limit is zero. What should happen?", "Exclude pending price evidence", "Treat missing data as free", "Choose it on speed alone"],
+    ["One cheap model missed a critical task. What is the decision?", "Exclude the model", "Select the cheapest model", "Remove critical tasks from the benchmark"]
+  ]
+}

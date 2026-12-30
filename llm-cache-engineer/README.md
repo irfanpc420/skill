@@ -24,3 +24,9 @@ A successful exit indicates a completed analysis. Inspect the JSON findings befo
 Copy this complete folder to `~/.agents/skills/llm-cache-engineer` or the active Hermes profile's skills directory and start a fresh session.
 
 [Agent workflow](SKILL.md) · [Input](examples/case.json) · [Source](scripts/tool.py) · [Tests](tests/test_tool.py) · [License](LICENSE)
+
+## Orion turn logs
+
+Run `python3 scripts/tool.py examples/turns.log --orion-log` on a sanitized excerpt. The parser reads timestamped turn usage lines, ignores chat IDs and unrelated lines, and accepts both cache_covered and the older cache_prompt. Only explicit cache_reported=1 contributes measured reads. A reported split without a denominator uses the whole prompt. Unknown coverage stays out of the rate even when the aggregate cached count is zero. Turn totals can span several provider requests. Route labels describe the logged turn only.
+
+For aggregate JSON add `usage.covered_prompt_tokens`. Compare `reuse_fraction` against `token_coverage` and `reuse_bounds`. Do not publish raw daemon logs. Missing lines cannot be inferred from this excerpt.

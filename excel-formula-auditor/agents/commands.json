@@ -1,0 +1,14 @@
+{
+  "skill": "excel-formula-auditor",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Investigate inconsistent fill patterns and independent control totals before trusting formulas."
+}

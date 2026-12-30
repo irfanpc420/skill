@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redirect Map Engineer"
+  short_description: "Trace redirects to final routes and identify broken chains"
+  default_prompt: "Use $redirect-map-engineer to trace redirects to final routes and identify broken chains."

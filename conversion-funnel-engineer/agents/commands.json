@@ -1,0 +1,14 @@
+{
+  "skill": "conversion-funnel-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review ordered conversion within the window and late or unobserved funnel entries."
+}

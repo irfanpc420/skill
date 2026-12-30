@@ -1,0 +1,18 @@
+{
+  "source_strings": {
+    "hello": "Welcome {user}",
+    "count": "{n} items"
+  },
+  "locales": {
+    "fr": {
+      "hello": "Bonjour {user}",
+      "count": "{n} articles"
+    },
+    "fr-CA": {
+      "hello": "Allô {name}"
+    }
+  },
+  "fallbacks": {
+    "fr-CA": "fr"
+  }
+}

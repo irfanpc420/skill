@@ -1,0 +1,14 @@
+{
+  "skill": "postgres-query-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare estimated and actual rows and inspect repeated inner loops before choosing indexes."
+}

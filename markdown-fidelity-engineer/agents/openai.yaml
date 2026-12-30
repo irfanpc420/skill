@@ -1,0 +1,4 @@
+interface:
+  display_name: "Markdown Fidelity Engineer"
+  short_description: "Compare literal code and arithmetic across rendered messages"
+  default_prompt: "Use $markdown-fidelity-engineer to verify that a formatter preserves operators, shell comments and chunk boundaries."

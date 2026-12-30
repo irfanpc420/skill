@@ -1,0 +1,26 @@
+{
+  "incident": 1200,
+  "verified_at": 1600,
+  "max_loss_s": 120,
+  "max_restore_s": 360,
+  "backup_chain": [
+    {
+      "kind": "full",
+      "end": 900
+    },
+    {
+      "kind": "delta",
+      "start": 900,
+      "end": 1100
+    }
+  ],
+  "required_checks": [
+    "read",
+    "write",
+    "balance"
+  ],
+  "checks": {
+    "read": true,
+    "write": true
+  }
+}

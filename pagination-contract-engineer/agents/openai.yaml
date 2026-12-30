@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pagination Contract Engineer"
+  short_description: "Find cursor loops, duplicate rows and missing snapshot items"
+  default_prompt: "Use $pagination-contract-engineer to find cursor loops, duplicate rows and missing snapshot items."

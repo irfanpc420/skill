@@ -3,11 +3,43 @@ import json
 import math
 
 
+def same(a, b):
+    # Python bool is an int subclass. JSON true cannot satisfy an enum of 1.
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same(x,y) for x,y in zip(a,b))
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    return a == b
+
+
 def conforms(value, schema):
     if type(schema) is bool:
         return schema
     if not isinstance(schema, dict):
         raise ValueError("Invalid property schema")
+    if "const" in schema and not same(value, schema["const"]):
+        return False
+    if "enum" in schema:
+        if not isinstance(schema["enum"], list) or not schema["enum"]:
+            raise ValueError("Expected a nonempty enum")
+        if not any(same(value, option) for option in schema["enum"]):
+            return False
+    if any(k in schema for k in ("$ref","allOf","anyOf","oneOf","not","if")):
+        raise ValueError("Resolve schema references or composition before transcript validation")
+    if type(value) in (float, int):
+        for key, op in (("minimum", lambda x,y: x >= y), ("maximum", lambda x,y: x <= y),
+                        ("exclusiveMinimum",lambda x,y: x > y),("exclusiveMaximum",lambda x,y: x < y)):
+            if key in schema and (type(schema[key]) not in (float,int) or not op(value,schema[key])):
+                return False
+    suffix = "Length" if isinstance(value,str) else "Items" if isinstance(value,list) else None
+    if suffix:
+        lo, hi = schema.get("min"+suffix,0), schema.get("max"+suffix, len(value))
+        if type(lo) is not int or type(hi) is not int or lo < 0 or hi < 0:
+            raise ValueError("Invalid length bound")
+        if not lo <= len(value) <= hi:
+            return False
     kinds = {"string": str, "number": (int, float), "integer": int, "boolean": bool,
              "array": list, "object": dict, "null": type(None)}
     kind = schema.get("type")

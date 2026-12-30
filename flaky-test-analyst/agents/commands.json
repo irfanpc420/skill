@@ -1,0 +1,14 @@
+{
+  "skill": "flaky-test-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare first-attempt and final failure rates and retain masked failures for diagnosis."
+}

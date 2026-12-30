@@ -1,0 +1,42 @@
+{
+  "route_cases": [
+    {
+      "id": "deny",
+      "language": "en",
+      "prompt": "Do not browse. Calculate 7 plus 2.",
+      "allowed": [
+        "calc"
+      ],
+      "required": [
+        "calc"
+      ],
+      "before": {
+        "tools": [
+          "live.click"
+        ],
+        "unavailable": false
+      },
+      "after": {
+        "tools": [
+          "calc"
+        ],
+        "unavailable": false
+      }
+    },
+    {
+      "id": "offline",
+      "language": "bn",
+      "expect_unavailable": true,
+      "required": [],
+      "allowed": [],
+      "before": {
+        "tools": [],
+        "unavailable": true
+      },
+      "after": {
+        "tools": [],
+        "unavailable": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "web-vitals-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify coverage and p75 for each metric per device and page before pooling."
+}

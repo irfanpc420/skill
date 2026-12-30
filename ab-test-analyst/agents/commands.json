@@ -1,0 +1,14 @@
+{
+  "skill": "ab-test-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check assignment imbalance and confidence bounds against the prespecified lift threshold."
+}

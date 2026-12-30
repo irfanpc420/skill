@@ -1,0 +1,14 @@
+{
+  "skill": "dependency-review-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review added and removed packages, source changes and version constraints in the two manifests."
+}

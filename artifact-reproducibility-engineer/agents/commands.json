@@ -1,0 +1,14 @@
+{
+  "skill": "artifact-reproducibility-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Separate mode and content changes from timestamp-only drift and verify the final archive independently."
+}

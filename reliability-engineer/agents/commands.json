@@ -1,0 +1,14 @@
+{
+  "skill": "reliability-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify error budget and slow request counts over the declared observation window."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Lineage Engineer"
+  short_description: "Trace changed datasets to downstream reports and owners"
+  default_prompt: "Use $data-lineage-engineer to trace changed datasets to downstream reports and owners."

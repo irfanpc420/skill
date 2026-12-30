@@ -1,0 +1,4 @@
+interface:
+  display_name: "Effect Journal Auditor"
+  short_description: "Reconstruct writes and detect stale observations after restart"
+  default_prompt: "Use $effect-journal-auditor to trace a resumed browser task and identify which operations must wait for reconciliation."

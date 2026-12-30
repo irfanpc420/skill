@@ -1,0 +1,14 @@
+{
+  "skill": "job-queue-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Inspect expired leases, generation mismatches and stale completions before retrying jobs."
+}

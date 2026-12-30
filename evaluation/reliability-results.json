@@ -1,0 +1,445 @@
+{
+  "runtime": "0.3.38",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "cases_sha256": "ba305aa30cbe8f4154119fbc5a5ea56ca2c853bb409da22cf1ac79e501d960f0",
+  "guides": {
+    "agent-routing-engineer": "bb2835fdc0bc612f2fe9d9d990709348945e15a82786f2ffdac08f3288ad1118",
+    "effect-journal-auditor": "f0c05a9b2913201b8efde77da68b9c0302b9aa26a263183ada8c4bbd5b400cec",
+    "telegram-delivery-engineer": "add69ab1cd8c29119e9d51f7984207a63d9f79e186447d5b0aa2483336f28771",
+    "markdown-fidelity-engineer": "957b6d9353c6d556d0bc8d1035d5ea9092e197f6ea4ef74b76b8beab8626f4db",
+    "context-budget-engineer": "9ddde62e06b64c57521101d4f35c7c822e556540279b096484f931a2086b44e9",
+    "multi-agent-scheduler": "017df0856ac2828df3c98a9b3b4d6be76aded7ce222660025e7ee5f970aa7f84",
+    "model-routing-analyst": "5b94014fe394a83737d2084d697cbc483b1c21ae792773c60b9ff4f7ff5af8ba"
+  },
+  "summary": {
+    "agent-routing-engineer": {
+      "n": 6,
+      "without": 2,
+      "with_skill": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "effect-journal-auditor": {
+      "n": 6,
+      "without": 2,
+      "with_skill": 4,
+      "gained": 3,
+      "lost": 1
+    },
+    "telegram-delivery-engineer": {
+      "n": 6,
+      "without": 3,
+      "with_skill": 3,
+      "gained": 1,
+      "lost": 1
+    },
+    "markdown-fidelity-engineer": {
+      "n": 6,
+      "without": 4,
+      "with_skill": 4,
+      "gained": 0,
+      "lost": 0
+    },
+    "context-budget-engineer": {
+      "n": 6,
+      "without": 2,
+      "with_skill": 3,
+      "gained": 1,
+      "lost": 0
+    },
+    "multi-agent-scheduler": {
+      "n": 6,
+      "without": 4,
+      "with_skill": 2,
+      "gained": 0,
+      "lost": 2
+    },
+    "model-routing-analyst": {
+      "n": 6,
+      "without": 3,
+      "with_skill": 4,
+      "gained": 2,
+      "lost": 1
+    }
+  },
+  "rows": [
+    {
+      "skill": "agent-routing-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 67,
+      "with": "A",
+      "with_tokens": 173
+    },
+    {
+      "skill": "agent-routing-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 67,
+      "with": "A",
+      "with_tokens": 173
+    },
+    {
+      "skill": "agent-routing-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 67,
+      "with": "A",
+      "with_tokens": 173
+    },
+    {
+      "skill": "agent-routing-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 174
+    },
+    {
+      "skill": "agent-routing-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 174
+    },
+    {
+      "skill": "agent-routing-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 174
+    },
+    {
+      "skill": "effect-journal-auditor",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 72,
+      "with": "B",
+      "with_tokens": 176
+    },
+    {
+      "skill": "effect-journal-auditor",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 72,
+      "with": "B",
+      "with_tokens": 176
+    },
+    {
+      "skill": "effect-journal-auditor",
+      "item": 1,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 72,
+      "with": "B",
+      "with_tokens": 176
+    },
+    {
+      "skill": "effect-journal-auditor",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 66,
+      "with": "A",
+      "with_tokens": 170
+    },
+    {
+      "skill": "effect-journal-auditor",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 66,
+      "with": "C",
+      "with_tokens": 170
+    },
+    {
+      "skill": "effect-journal-auditor",
+      "item": 2,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 66,
+      "with": "B",
+      "with_tokens": 170
+    },
+    {
+      "skill": "telegram-delivery-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 74,
+      "with": "B",
+      "with_tokens": 169
+    },
+    {
+      "skill": "telegram-delivery-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 74,
+      "with": "A",
+      "with_tokens": 169
+    },
+    {
+      "skill": "telegram-delivery-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 74,
+      "with": "A",
+      "with_tokens": 169
+    },
+    {
+      "skill": "telegram-delivery-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "A",
+      "with_tokens": 165
+    },
+    {
+      "skill": "telegram-delivery-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 70,
+      "with": "C",
+      "with_tokens": 165
+    },
+    {
+      "skill": "telegram-delivery-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "B",
+      "with_tokens": 165
+    },
+    {
+      "skill": "markdown-fidelity-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 78,
+      "with": "A",
+      "with_tokens": 174
+    },
+    {
+      "skill": "markdown-fidelity-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 78,
+      "with": "A",
+      "with_tokens": 174
+    },
+    {
+      "skill": "markdown-fidelity-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 78,
+      "with": "A",
+      "with_tokens": 174
+    },
+    {
+      "skill": "markdown-fidelity-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "A",
+      "with_tokens": 166
+    },
+    {
+      "skill": "markdown-fidelity-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 70,
+      "with": "C",
+      "with_tokens": 166
+    },
+    {
+      "skill": "markdown-fidelity-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "B",
+      "without_tokens": 70,
+      "with": "B",
+      "with_tokens": 166
+    },
+    {
+      "skill": "context-budget-engineer",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 176
+    },
+    {
+      "skill": "context-budget-engineer",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "B",
+      "with_tokens": 176
+    },
+    {
+      "skill": "context-budget-engineer",
+      "item": 1,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "B",
+      "with_tokens": 176
+    },
+    {
+      "skill": "context-budget-engineer",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 176
+    },
+    {
+      "skill": "context-budget-engineer",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "B",
+      "with_tokens": 176
+    },
+    {
+      "skill": "context-budget-engineer",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 176
+    },
+    {
+      "skill": "multi-agent-scheduler",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 70,
+      "with": "B",
+      "with_tokens": 172
+    },
+    {
+      "skill": "multi-agent-scheduler",
+      "item": 1,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 70,
+      "with": "A",
+      "with_tokens": 172
+    },
+    {
+      "skill": "multi-agent-scheduler",
+      "item": 1,
+      "correct": "B",
+      "without": "B",
+      "without_tokens": 70,
+      "with": "B",
+      "with_tokens": 172
+    },
+    {
+      "skill": "multi-agent-scheduler",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 65,
+      "with": "A",
+      "with_tokens": 167
+    },
+    {
+      "skill": "multi-agent-scheduler",
+      "item": 2,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 65,
+      "with": "A",
+      "with_tokens": 167
+    },
+    {
+      "skill": "multi-agent-scheduler",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 65,
+      "with": "C",
+      "with_tokens": 167
+    },
+    {
+      "skill": "model-routing-analyst",
+      "item": 1,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "A",
+      "with_tokens": 180
+    },
+    {
+      "skill": "model-routing-analyst",
+      "item": 1,
+      "correct": "C",
+      "without": "A",
+      "without_tokens": 73,
+      "with": "A",
+      "with_tokens": 180
+    },
+    {
+      "skill": "model-routing-analyst",
+      "item": 1,
+      "correct": "B",
+      "without": "C",
+      "without_tokens": 73,
+      "with": "B",
+      "with_tokens": 180
+    },
+    {
+      "skill": "model-routing-analyst",
+      "item": 2,
+      "correct": "A",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "A",
+      "with_tokens": 175
+    },
+    {
+      "skill": "model-routing-analyst",
+      "item": 2,
+      "correct": "C",
+      "without": "C",
+      "without_tokens": 68,
+      "with": "B",
+      "with_tokens": 175
+    },
+    {
+      "skill": "model-routing-analyst",
+      "item": 2,
+      "correct": "B",
+      "without": "A",
+      "without_tokens": 68,
+      "with": "B",
+      "with_tokens": 175
+    }
+  ]
+}

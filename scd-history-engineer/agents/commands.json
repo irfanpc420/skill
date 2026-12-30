@@ -1,0 +1,14 @@
+{
+  "skill": "scd-history-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Quarantine facts with multiple or missing versions and inspect gaps by business key."
+}

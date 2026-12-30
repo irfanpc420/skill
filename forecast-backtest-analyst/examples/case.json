@@ -1,0 +1,22 @@
+{
+  "forecast_rows": [
+    {
+      "series": "a",
+      "origin": 1,
+      "cutoff": 1,
+      "target": 2,
+      "actual": 10,
+      "baseline": 6,
+      "candidate": 9
+    },
+    {
+      "series": "a",
+      "origin": 1,
+      "cutoff": 1,
+      "target": 3,
+      "actual": 0,
+      "baseline": 0,
+      "candidate": 2
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Schema Drift Engineer"
+  short_description: "Compare field types, missing values and new nulls in JSON exports"
+  default_prompt: "Use $schema-drift-engineer to compare field types, missing values and new nulls in JSON exports."

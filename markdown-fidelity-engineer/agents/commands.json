@@ -1,0 +1,14 @@
+{
+  "skill": "markdown-fidelity-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check literal order, code boundaries and per-message UTF-16 sizes without executing snippets."
+}

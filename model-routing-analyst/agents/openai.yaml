@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model Routing Analyst"
+  short_description: "Compare matched model runs under hard cost and latency limits"
+  default_prompt: "Use $model-routing-analyst to compare provider routes on a matched benchmark and explain which routes are eligible."

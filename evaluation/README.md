@@ -1,5 +1,33 @@
 # What changed on a small model?
 
+## Version 11 · Agent reliability
+
+We ran [14 new questions](reliability-cases.json) in three cyclic answer orders each on the same local Qwen2.5 0.5B Instruct Q4_K_M model. This is a decision probe. It does not run agent tasks. Each row below covers two questions and six presentations.
+
+| Guide | No guide | [First draft](reliability-first.json) | [Compact guide](reliability-results.json) |
+| --- | ---: | ---: | ---: |
+| Agent routing | 2 | 3 | 2 |
+| Effect journal | 2 | 2 | 4 |
+| Telegram delivery | 3 | 3 | 3 |
+| Markdown fidelity | 4 | 4 | 4 |
+| Context budget | 2 | 2 | 3 |
+| Multi-agent scheduler | 4 | 2 | 2 |
+| Model routing | 3 | 3 | 4 |
+| **Total** | **20/42** | **20/42** | **22/42** |
+
+Compact guides gained seven correct decisions and lost five against the control. Only 3 of 14 items were correct in all rotations with the compact guide, compared with 2 without. The model chose A on 33 control presentations and 23 compact presentations. Rotations are correlated. The first results informed the shorter guides, so this is development evidence. General improvements are unproven. Scheduling regressed. Verify the actual dependency and lock intervals with [the scheduler](../multi-agent-scheduler/README.md) before using a plan.
+
+The [first guide snapshots](reliability-drafts.json) preserve the exact inputs. Both runs use the same weights, tasks and baseline predictions. To reproduce with the runtime below, use fresh paths.
+
+```sh
+python3 evaluation/probe.py ../model.gguf --reliability --first --out ../reliability-draft.json
+python3 evaluation/probe.py ../model.gguf --reliability --out ../reliability-compact.json
+```
+
+The separate `hub.py bind` check supplies file paths deterministically. All 80 example workflows are tested with the resulting argument arrays. This is a host integration check and cannot establish independent model tool selection.
+
+## Version 10 · Five technical guides
+
 A local **Qwen2.5 0.5B Instruct Q4_K_M** run answered 23 of 60 presentations correctly with no guide, 27 with the first drafts and 33 with the final guides. These are 20 questions presented in three answer orders. They cover five selected skills. The comparisons do not establish that an agent completes projects more reliably.
 
 | Skill | No guide | First draft | Final | Added prompt tokens, draft → final |

@@ -1,0 +1,22 @@
+{
+  "prior_rows": [
+    {
+      "id": "001",
+      "price": 2
+    },
+    {
+      "id": "002",
+      "price": 1
+    }
+  ],
+  "current_rows": [
+    {
+      "id": 1,
+      "price": null
+    },
+    {
+      "id": "002",
+      "currency": "USD"
+    }
+  ]
+}

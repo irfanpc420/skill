@@ -1,0 +1,14 @@
+{
+  "skill": "android-frame-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Confirm the actual refresh rate and inspect missed frame deadlines and slow percentiles."
+}

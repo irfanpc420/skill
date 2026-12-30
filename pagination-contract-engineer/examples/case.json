@@ -1,0 +1,25 @@
+{
+  "snapshot_ids": [
+    "a",
+    "b",
+    "c"
+  ],
+  "cursor_pages": [
+    {
+      "cursor": null,
+      "next": "n",
+      "ids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "cursor": "n",
+      "next": null,
+      "ids": [
+        "b",
+        "c"
+      ]
+    }
+  ]
+}

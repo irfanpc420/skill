@@ -1,0 +1,14 @@
+{
+  "skill": "android-localization-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Preserve formatting arguments, placeholders and plural resources across translations."
+}

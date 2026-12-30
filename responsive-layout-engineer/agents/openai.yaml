@@ -1,0 +1,4 @@
+interface:
+  display_name: "Responsive Layout Engineer"
+  short_description: "Locate horizontal clipping and overlapping controls by viewport"
+  default_prompt: "Use $responsive-layout-engineer to locate horizontal clipping and overlapping controls by viewport."

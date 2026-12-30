@@ -1,0 +1,14 @@
+{
+  "skill": "word-report-studio",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare reported figures to the source and inspect pagination in a rendered document."
+}

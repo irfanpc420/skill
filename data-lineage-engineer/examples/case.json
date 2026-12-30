@@ -1,0 +1,31 @@
+{
+  "changed": [
+    "orders"
+  ],
+  "datasets": [
+    {
+      "id": "orders",
+      "owner": "ops",
+      "inputs": []
+    },
+    {
+      "id": "daily",
+      "owner": "bi",
+      "inputs": [
+        "orders"
+      ]
+    },
+    {
+      "id": "board",
+      "owner": "finance",
+      "inputs": [
+        "daily"
+      ]
+    },
+    {
+      "id": "other",
+      "owner": "hr",
+      "inputs": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "surface": "telegram",
+  "literal_checks": [
+    "a*b*c",
+    "🙂",
+    "echo &"
+  ],
+  "chunks": [
+    "<code>a<i>b</i>c</code>🙂",
+    "<pre>echo &amp;</pre>"
+  ]
+}

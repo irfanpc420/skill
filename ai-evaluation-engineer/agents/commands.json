@@ -1,0 +1,14 @@
+{
+  "skill": "ai-evaluation-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Inspect critical case losses and slice deltas alongside the paired interval."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webhook Delivery Auditor"
+  short_description: "Distinguish repeated events from conflicting versions and gaps"
+  default_prompt: "Use $webhook-delivery-auditor to distinguish repeated events from conflicting versions and gaps."

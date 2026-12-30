@@ -1,0 +1,14 @@
+{
+  "skill": "recurring-revenue-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Reconcile opening balances, movements, closing totals and expected account count."
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "observability-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare span unions with parent duration to separate overlap from unexplained gaps."
+}

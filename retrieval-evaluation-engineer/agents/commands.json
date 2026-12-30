@@ -1,0 +1,14 @@
+{
+  "skill": "retrieval-evaluation-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Inspect per-query retrieval regressions and judgment coverage before selecting a ranking."
+}

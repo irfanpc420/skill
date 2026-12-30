@@ -1,0 +1,14 @@
+{
+  "skill": "subtitle-timing-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review cue order, drift and overlap after timing corrections."
+}

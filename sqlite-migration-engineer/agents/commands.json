@@ -1,0 +1,14 @@
+{
+  "skill": "sqlite-migration-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify upgrade checks, write probes and rollback behavior on a disposable database."
+}

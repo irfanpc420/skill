@@ -1,0 +1,14 @@
+{
+  "skill": "data-pipeline-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Reconcile input, accepted and rejected rows and inspect duplicate business keys."
+}

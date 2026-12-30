@@ -1,0 +1,33 @@
+{
+  "trigger": "open",
+  "focus_order": [
+    "cancel",
+    "ok"
+  ],
+  "focus_trace": [
+    {
+      "action": "open",
+      "focus": "cancel"
+    },
+    {
+      "action": "tab",
+      "focus": "ok"
+    },
+    {
+      "action": "tab",
+      "focus": "outside"
+    },
+    {
+      "action": "backtab",
+      "focus": "ok"
+    },
+    {
+      "action": "backtab",
+      "focus": "cancel"
+    },
+    {
+      "action": "close",
+      "focus": "open"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "skill": "release-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare archive entries and sizes against the intended release inventory."
+}

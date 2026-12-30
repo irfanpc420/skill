@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCD History Engineer"
+  short_description: "Locate overlapping history intervals and ambiguous as-of joins"
+  default_prompt: "Use $scd-history-engineer to locate overlapping history intervals and ambiguous as-of joins."

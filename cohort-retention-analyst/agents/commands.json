@@ -1,0 +1,14 @@
+{
+  "skill": "cohort-retention-analyst",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Exclude immature cohorts before interpreting retention at each horizon."
+}

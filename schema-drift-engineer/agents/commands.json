@@ -1,0 +1,14 @@
+{
+  "skill": "schema-drift-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review type additions, lost keys and new null or missing values independently."
+}

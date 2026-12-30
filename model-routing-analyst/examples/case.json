@@ -1,0 +1,47 @@
+{
+  "benchmark_tasks": [
+    "read",
+    "write"
+  ],
+  "critical": [
+    "write"
+  ],
+  "budget_micro_usd": 0,
+  "p95_limit_ms": 2500,
+  "min_success_pct": 100,
+  "baseline": "base",
+  "model_runs": [
+    {
+      "route": "base",
+      "task": "read",
+      "verified": true,
+      "attempts": 1,
+      "ms": 500,
+      "micro_usd": 0
+    },
+    {
+      "route": "base",
+      "task": "write",
+      "verified": false,
+      "attempts": 1,
+      "ms": 500,
+      "micro_usd": 0
+    },
+    {
+      "route": "trial",
+      "task": "read",
+      "verified": true,
+      "attempts": 1,
+      "ms": 1700,
+      "micro_usd": 0
+    },
+    {
+      "route": "trial",
+      "task": "write",
+      "verified": true,
+      "attempts": 1,
+      "ms": 1700,
+      "micro_usd": 0
+    }
+  ]
+}

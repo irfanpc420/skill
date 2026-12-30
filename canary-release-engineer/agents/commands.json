@@ -1,0 +1,14 @@
+{
+  "skill": "canary-release-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Compare baseline and candidate failure rates with minimum traffic before increasing exposure."
+}

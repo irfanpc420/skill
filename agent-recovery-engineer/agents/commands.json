@@ -1,0 +1,14 @@
+{
+  "skill": "agent-recovery-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check every crash point for a single receiver write and a matching durable receipt."
+}

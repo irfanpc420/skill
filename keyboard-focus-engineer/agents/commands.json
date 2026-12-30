@@ -1,0 +1,14 @@
+{
+  "skill": "keyboard-focus-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Verify both wrap directions and return focus after dialog dismissal."
+}

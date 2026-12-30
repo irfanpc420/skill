@@ -1,0 +1,14 @@
+{
+  "skill": "python-architecture-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review import cycles and transitive impact before selecting the regression suite."
+}

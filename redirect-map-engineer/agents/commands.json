@@ -1,0 +1,14 @@
+{
+  "skill": "redirect-map-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Check every old path for loops, unpublished terminals and excessive redirects."
+}

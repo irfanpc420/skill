@@ -25,3 +25,7 @@ Pass `--html path/to/form.html` to change the page. The default is [form.html](e
 Copy this complete folder to `~/.agents/skills/browser-interaction-engineer` or the active Hermes profile's skills directory and start a fresh session.
 
 [Agent workflow](SKILL.md) · [Input](examples/case.json) · [Source](scripts/tool.py) · [Tests](tests/test_tool.py) · [License](LICENSE)
+
+## Detect a false success after clicking
+
+Set `verify_after_click` to true on forms that must keep their values. The check repeats guarded reads when the status appears, so a green banner cannot conceal a field reset in the same handler. Inspect `pre_click` and `post_click` separately. Keep this option off for forms designed to clear on submit. Verify a separate saved-state view in that case. A single read cannot detect an arbitrarily late rollback.

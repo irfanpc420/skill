@@ -1,0 +1,4 @@
+interface:
+  display_name: "Telegram Delivery Engineer"
+  short_description: "Replay update claims, completion order and final delivery"
+  default_prompt: "Use $telegram-delivery-engineer to locate a duplicate Telegram turn and separate offset progress from confirmed delivery."

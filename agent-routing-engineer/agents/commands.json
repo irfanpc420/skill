@@ -1,0 +1,14 @@
+{
+  "skill": "agent-routing-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Review unexpected exposure, missing tools and language regressions before enabling a route."
+}

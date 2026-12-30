@@ -1,0 +1,14 @@
+{
+  "redirects": {
+    "/old": "/next",
+    "/next": "/shop"
+  },
+  "published": [
+    "/shop"
+  ],
+  "entry_paths": [
+    "/old",
+    "/lost"
+  ],
+  "max_hops": 1
+}

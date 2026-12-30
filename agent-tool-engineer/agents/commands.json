@@ -1,0 +1,14 @@
+{
+  "skill": "agent-tool-engineer",
+  "script": "scripts/tool.py",
+  "inputs": [
+    "case"
+  ],
+  "examples": [
+    "examples/case.json"
+  ],
+  "arguments": [
+    "{case}"
+  ],
+  "check": "Require one result per call ID and no schema or ordering issues before crediting tool use."
+}
